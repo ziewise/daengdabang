@@ -129,7 +129,7 @@ export default function ProductCard({
                             playsInline
                             preload="none"
                             {...videoEvents}
-                            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 pointer-events-none ${videoActive ? "opacity-100" : "opacity-0"}`}
+                            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:duration-100 pointer-events-none ${videoActive ? "opacity-100" : "opacity-0"}`}
                         />
                     )}
                     {hasVideo && videoActive && <VideoBrandOverlay src={p.video} forceOverlay={hoverVideoFraming(p.video)?.restoreBrandOverlay} />}

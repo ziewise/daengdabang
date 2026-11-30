@@ -13,15 +13,77 @@ type Entry = {
     preview: boolean;
 };
 
+/** Prepare only the opening frames of a settled desktop row. Hover still owns playback. */
+function desktopPreviewWarmup(win: Window, doc: Document) {
+    const visible = new Set<HTMLVideoElement>();
+    const loading = new Map<HTMLVideoElement, () => void>();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    function allowed() {
+        const connection = (win.navigator as Navigator & {
+            connection?: { saveData?: boolean; effectiveType?: string };
+        } | undefined)?.connection;
+        return !doc.hidden && !isProductVideoTouch(win) && doc.documentElement?.dataset.ddbNativeApp !== "true"
+            && !doc.documentElement?.classList?.contains("ddb-app-mode")
+            && !connection?.saveData && !["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+    }
+
+    function prepare() {
+        if (!allowed()) return;
+        // A wide viewport can contain dozens of tiles. Limit both the row budget
+        // and concurrent reads so the original photos and an actual hover take priority.
+        for (const video of Array.from(visible).slice(0, 4)) {
+            if (loading.size >= 2) break;
+            if (video.preload !== "none" || video.readyState > 0 || !video.getAttribute("src")) continue;
+            const finish = () => {
+                clearTimeout(deadline);
+                for (const event of events) video.removeEventListener(event, finish);
+                loading.delete(video);
+                schedule();
+            };
+            const events = ["loadeddata", "suspend", "error", "emptied"];
+            const deadline = setTimeout(finish, 4000);
+            loading.set(video, finish);
+            for (const event of events) video.addEventListener(event, finish);
+            video.preload = "metadata";
+        }
+    }
+
+    function schedule() {
+        clearTimeout(timer);
+        if (visible.size && allowed()) timer = setTimeout(prepare, 120);
+    }
+
+    return {
+        intersections(changes: IntersectionObserverEntry[]) {
+            for (const change of changes) {
+                const video = change.target as HTMLVideoElement;
+                if (change.isIntersecting && change.intersectionRatio >= 0.5) visible.add(video);
+                else visible.delete(video);
+            }
+            if (changes.length) schedule();
+        },
+        forget(element: HTMLElement) {
+            const video = element as HTMLVideoElement;
+            visible.delete(video);
+            loading.get(video)?.();
+            if (!visible.size) clearTimeout(timer);
+        },
+        schedule,
+    };
+}
+
 /** One observer and scroll listener for every product grid on the page. */
 export function createProductVideoViewport(win: Window, doc: Document) {
     const entries = new Map<HTMLElement, Entry>();
+    const warmup = desktopPreviewWarmup(win, doc);
     const mobile = win.matchMedia(TOUCH_MEDIA);
     const native = doc.documentElement?.dataset.ddbNativeApp === "true";
     let timer: ReturnType<typeof setTimeout> | undefined;
     let scrolling = false;
     let touching = false;
     let mounted = false;
+    let touchPlayback = false;
 
     const send = (entry: Entry, action: VideoAction, retry = false) => {
         if (entry.action === action && !retry) return;
@@ -35,21 +97,26 @@ export function createProductVideoViewport(win: Window, doc: Document) {
         return rect.width > 0 && rect.height > 0 && width * height >= rect.width * rect.height * 0.5;
     };
     const update = (retry = false) => {
-        const touch = isProductVideoTouch(win);
+        if (!isProductVideoTouch(win)) {
+            // Desktop hovers are handled by the card. Only reset on a switch from touch.
+            if (touchPlayback) for (const entry of entries.values()) send(entry, "reset");
+            touchPlayback = false;
+            return;
+        }
+        touchPlayback = true;
         // Read the fixed chrome once, not once per product on every scroll.
         const header = doc.querySelector(native ? ".app-bar" : "[data-site-header]")?.getBoundingClientRect();
         const top = Math.max(0, header?.bottom ?? 0);
         const tabbar = native ? doc.querySelector(".app-tabbar")?.getBoundingClientRect() : undefined;
         const bottom = Math.min(win.innerHeight, tabbar?.top ?? win.innerHeight);
-        const shown = new Set([...entries.values()].filter(entry => touch && !doc.hidden && visible(entry.element, top, bottom)));
+        const shown = new Set([...entries.values()].filter(entry => !doc.hidden && visible(entry.element, top, bottom)));
         // Android was decoding four 1080px videos at once while loading photos.
         // Keep one preview playing and leave the other products as photographs.
         const selected = native ? [...shown].find(entry => !entry.preview && entry.action === "play")
             ?? [...shown].find(entry => !entry.preview) : undefined;
         for (const entry of entries.values()) {
             if (!shown.has(entry) || (native && entry !== selected)) {
-                // Leave desktop hover playback to the card.
-                if (touch || entry.action !== "reset") send(entry, "reset");
+                send(entry, "reset");
             } else if (entry.preview) {
                 send(entry, "reset");
             } else if (scrolling) {
@@ -93,8 +160,12 @@ export function createProductVideoViewport(win: Window, doc: Document) {
         scrolling = false;
         clearTimeout(timer);
         update(true);
+        warmup.schedule();
     };
-    const observer = new IntersectionObserver(() => update(), { threshold: [0, 0.5, 1] });
+    const observer = new IntersectionObserver((changes = []) => {
+        warmup.intersections(changes.filter(change => entries.has(change.target as HTMLElement)));
+        update();
+    }, { threshold: [0, 0.5, 1] });
     const mount = () => {
         if (mounted) return;
         mounted = true;
@@ -139,6 +210,7 @@ export function createProductVideoViewport(win: Window, doc: Document) {
                 unregister() {
                     send(entry, "reset");
                     observer.unobserve(element);
+                    warmup.forget(element);
                     entries.delete(element);
                     unmount();
                 },

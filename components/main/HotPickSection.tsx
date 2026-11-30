@@ -63,7 +63,7 @@ function Face({ p, rank, back, shown, ghost }: { p: CatalogProduct; rank: number
                 onMouseEnter={videoSrc ? activate : undefined}
                 onMouseLeave={videoSrc ? deactivate : undefined}
             >
-                {productCardImage(p) && <ProductColorImage src={productCardImage(p)!} alt={name} sizes="(max-width: 1024px) 46vw, 260px" className={`object-contain p-2 transition-opacity duration-300 ${videoActive ? "opacity-0" : "opacity-100"}`} />}
+                {productCardImage(p) && <ProductColorImage src={productCardImage(p)!} alt={name} sizes="(max-width: 1024px) 46vw, 260px" className={`object-contain p-2 transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:duration-100 ${videoActive ? "opacity-0" : "opacity-100"}`} />}
                 {videoSrc && (
                     <video
                         ref={videoRef}
@@ -75,7 +75,7 @@ function Face({ p, rank, back, shown, ghost }: { p: CatalogProduct; rank: number
                         playsInline
                         preload="none"
                         {...videoEvents}
-                        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${videoActive ? "opacity-100" : "opacity-0"}`}
+                        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:duration-100 ${videoActive ? "opacity-100" : "opacity-0"}`}
                     />
                 )}
                 {videoSrc && videoActive && <VideoBrandOverlay src={videoSrc} forceOverlay={hoverVideoFraming(videoSrc)?.restoreBrandOverlay} />}

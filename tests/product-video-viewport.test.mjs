@@ -25,7 +25,19 @@ function setup(t, touch = true, native = false) {
         t.after(() => control.unregister());
         return { rect, events, control };
     };
-    return { win, doc, media, card, observe: () => observed(), settle: () => t.mock.timers.tick(160), scroll: () => doc.dispatchEvent(new Event("scroll")) };
+    const video = () => {
+        const element = Object.assign(new EventTarget(), { preload: "none", readyState: 0,
+            getAttribute: () => "/preview.mp4",
+            getBoundingClientRect: () => ({ top: 100, bottom: 280, left: 10, right: 190, width: 180, height: 180 }),
+        });
+        const events = [];
+        const control = controller.register(element, action => events.push(action));
+        t.after(() => control.unregister());
+        return { element, events, control, intersection: ratio => ({
+            target: element, isIntersecting: ratio > 0, intersectionRatio: ratio,
+        }) };
+    };
+    return { win, doc, media, card, video, observe: (changes = []) => observed(changes), settle: () => t.mock.timers.tick(160), scroll: () => doc.dispatchEvent(new Event("scroll")) };
 }
 
 test("all visible mobile cards autoplay without a tap; offscreen cards stay stopped", t => {
@@ -146,4 +158,58 @@ test("native previews covered by the tabbar remain stopped", t => {
     s.doc.querySelector = selector => ({ getBoundingClientRect: () => selector === '.app-tabbar' ? {top:700} : {bottom:80} });
     const covered = s.card(680); s.settle();
     assert.deepEqual(covered.events, []);
+});
+
+test("desktop prepares at most four visible previews, two at a time, without playing them", t => {
+    const s = setup(t, false);
+    const cards = Array.from({ length: 7 }, () => s.video());
+    s.observe(cards.map((card, i) => card.intersection(i < 6 ? 0.8 : 0.15)));
+    t.mock.timers.tick(119);
+    assert.ok(cards.every(c => c.element.preload === "none"));
+    t.mock.timers.tick(1);
+    assert.deepEqual(cards.map(c => c.element.preload), ["metadata","metadata","none","none","none","none","none"]);
+    cards[0].element.dispatchEvent(new Event("loadeddata"));
+    cards[1].element.dispatchEvent(new Event("suspend"));
+    s.settle();
+    assert.deepEqual(cards.map(c => c.element.preload), ["metadata","metadata","metadata","metadata","none","none","none"]);
+    cards[2].element.dispatchEvent(new Event("error"));
+    cards[3].element.dispatchEvent(new Event("loadeddata"));
+    s.settle();
+    assert.equal(cards[4].element.preload, "none");
+    assert.ok(cards.every(c => c.events.length === 0));
+    s.observe(cards.slice(0, 4).map(c => c.intersection(0)));
+    s.settle();
+    assert.equal(cards[4].element.preload, "metadata");
+    assert.equal(cards[6].element.preload, "none");
+});
+
+test("warmup skips fleeting and unmounted tiles, touch devices, background tabs and metered networks", t => {
+    const s = setup(t, false);
+    const gone = s.video(), brief = s.video(), candidate = s.video();
+    s.observe([gone.intersection(1), brief.intersection(1)]);
+    gone.control.unregister();
+    s.observe([brief.intersection(0), gone.intersection(1)]);
+    s.settle();
+    assert.equal(gone.element.preload, "none");
+    assert.equal(brief.element.preload, "none");
+    s.doc.hidden = true;
+    s.observe([candidate.intersection(1)]);
+    s.settle();
+    assert.equal(candidate.element.preload, "none");
+    s.doc.hidden = false;
+    s.win.navigator = { connection: { saveData: true } };
+    s.doc.dispatchEvent(new Event("visibilitychange"));
+    s.settle();
+    assert.equal(candidate.element.preload, "none");
+    s.win.navigator.connection = { effectiveType: "3g" };
+    s.observe([candidate.intersection(1)]); s.settle();
+    assert.equal(candidate.element.preload, "none");
+    s.win.navigator.connection = {};
+    s.media.matches = true;
+    s.observe([candidate.intersection(1)]); s.settle();
+    assert.equal(candidate.element.preload, "none");
+    s.media.matches = false;
+    s.doc.documentElement.dataset.ddbNativeApp = "true";
+    s.observe([candidate.intersection(1)]); s.settle();
+    assert.equal(candidate.element.preload, "none");
 });
