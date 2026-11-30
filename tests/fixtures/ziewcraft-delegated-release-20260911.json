@@ -1398,5 +1398,9 @@
   "soopa_dental_bananapeanut": {
     "productId": "p_477",
     "sha256": "ee144d50f5806cdf6506e9a91cc70c7bf1bc77771ba70dadb1476dd212105b48"
+  },
+  "ot_beastmojo_harness": {
+    "productId": "p_479",
+    "sha256": "9b996628ef92ee0297c0126aa93498f4f00537a5b2c19faf937fe722c0221e55"
   }
 }

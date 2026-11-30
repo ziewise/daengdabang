@@ -19714,5 +19714,51 @@
     "videoReviewClass": null,
     "videoTrimIdentity": null,
     "videoDeliveryCommit": "f332ba4908e73e05ec4f612c772c5d3f252610fd"
+  },
+  "ot_beastmojo_harness": {
+    "video": "/images/products/catalog/ot_beastmojo_harness/videos/9b996628ef92ee0297c0126aa93498f4f00537a5b2c19faf937fe722c0221e55/hover.mp4",
+    "videoProvider": "ziewcraft",
+    "videoQuality": "approved_dog_wearing",
+    "videoJobId": "b54bf37240543521c8684502dcbbf558",
+    "videoZiewcraftIdentity": {
+      "kind": "ziewcraft_owner_delegated_ai.v1",
+      "jobId": "b54bf37240543521c8684502dcbbf558",
+      "reviewId": "be578259eca36e242c4b85c42edb7a57",
+      "policyId": "ddb-owner-ai-qa-20260911-v1",
+      "finalSha256": "9b996628ef92ee0297c0126aa93498f4f00537a5b2c19faf937fe722c0221e55",
+      "seconds": 8,
+      "source": {
+        "no": 479,
+        "folder": "ot_beastmojo_harness",
+        "name": "원티그리스 비스트모조 스몰 K9 하네스",
+        "brandEn": "OneTigris",
+        "isFood": false,
+        "image": "/images/products/catalog/ot_beastmojo_harness/ot_beastmojo_harness.webp",
+        "sourceUrl": "https://smartstore.naver.com/ltdo/products/5396484678",
+        "gallery": [],
+        "details": [
+          "/images/products/catalog/ot_beastmojo_harness/details/official-visual-1.webp",
+          "/images/products/catalog/ot_beastmojo_harness/details/official-visual-2.webp"
+        ]
+      },
+      "artifact": {
+        "artifact_id": "a6ada17ef3834e2046c6da5e21cfc2f0",
+        "sha256": "9b996628ef92ee0297c0126aa93498f4f00537a5b2c19faf937fe722c0221e55"
+      },
+      "scopeId": "5e8df0827d1ab2679eae87573dd1b95bf6e336af2a95d2629a630f9f78445a4c",
+      "scopeRegistrationSha256": "a0db8229fb12085d9385b39eb281b66d558e5d968e18a79121438a9c545a9199",
+      "aiEvidenceSha256": "335ecc31549ab2a4a367db6f76bb0bc526c13237c3bf2fdf4b3dcfd4ac0a151f",
+      "receiptSha256": "fb238aef6b304f2c017444e85c7c650eb977b52ecd90f0e00701459e27d6124a",
+      "eligibilitySha256": "ec30a10735b21f08239b1cebb7343cfb66ce1ca39a0f5c4f9ad046536d8543ac",
+      "evidenceManifestSha256": "fa101fa7b9d71a3c90d72de96154828c82a00b2a57415f9ecffe61a55659b2c4"
+    },
+    "videoReviewSha256": "ba7cbb248b8d3965988fa5075bf575e08df0fbefe0ab9d5a67886a672bd80f77",
+    "videoPlaybackMode": "once_hold_last_frame",
+    "videoDelivery": "jsdelivr_commit_cdn",
+    "videoGenerationIdentity": null,
+    "videoEditIdentity": null,
+    "videoReviewClass": null,
+    "videoTrimIdentity": null,
+    "videoDeliveryCommit": "e3b2fcfa74360b7b66830058a1f7d590b38649dd"
   }
 }
