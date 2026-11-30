@@ -1,17 +1,16 @@
 import Image from "next/image";
-import { storefrontOfficialVisualUrl } from "@/lib/catalog/data";
 import type { GuidePhoto, GuideText, ManufacturerGuide } from "@/lib/catalog/manufacturer-guide";
 import styles from "./ManufacturerProductGuide.module.css";
 
-function Photo({ photo, lang }: { photo: GuidePhoto; lang: keyof GuideText }) {
-    return <Image src={storefrontOfficialVisualUrl(photo.src)} width={photo.width} height={photo.height}
-        alt={photo.caption[lang]} sizes="(max-width: 700px) 94vw, 480px"
-        className={styles.photo} />;
-}
-
-export default function ManufacturerProductGuide({ guide, lang, name, source }: {
-    guide: ManufacturerGuide; lang: keyof GuideText; name: string; source: string;
+export default function ManufacturerProductGuide({ guide, lang, name, source, detailPhotos }: {
+    guide: ManufacturerGuide; lang: keyof GuideText; name: string; source: string; detailPhotos: string[];
 }) {
+    function renderPhoto(photo: GuidePhoto) {
+        // Product details already carry the deployed CDN URL for official visuals.
+        const src = detailPhotos.find(url => url.endsWith(photo.src)) ?? photo.src;
+        return <Image src={src} width={photo.width} height={photo.height}
+            alt={photo.caption[lang]} sizes="(max-width: 700px) 94vw, 480px" className={styles.photo} />;
+    }
     return (
         <article lang={lang} data-product-detail-copy="" data-manufacturer-guide={guide.style}
             className={styles.guide}>
@@ -21,7 +20,7 @@ export default function ManufacturerProductGuide({ guide, lang, name, source }: 
                     <h3>{name}</h3>
                     <p>{guide.intro[lang]}</p>
                 </div>
-                <div className={styles.heroImage}><Photo photo={guide.hero} lang={lang} /></div>
+                <div className={styles.heroImage}>{renderPhoto(guide.hero)}</div>
             </header>
             {guide.sections.map(section => {
                 const single = section.photos?.length === 1 && !section.table;
@@ -30,7 +29,7 @@ export default function ManufacturerProductGuide({ guide, lang, name, source }: 
                         <h4>{section.title[lang]}</h4>
                         {section.body && <p>{section.body[lang]}</p>}
                     </div>
-                    {single && <figure><Photo photo={section.photos![0]} lang={lang} /></figure>}
+                    {single && <figure>{renderPhoto(section.photos![0])}</figure>}
                     {section.table && <table className={styles.table} aria-label={section.title[lang]}>
                         <thead><tr>{section.table.headings.map(cell => <th scope="col" key={cell.en}>{cell[lang]}</th>)}</tr></thead>
                         <tbody>{section.table.rows.map(row => <tr key={row[0].en}>
@@ -40,7 +39,7 @@ export default function ManufacturerProductGuide({ guide, lang, name, source }: 
                     </table>}
                     {!single && !!section.photos?.length && <div className={styles.gallery}>
                         {section.photos.map(photo => <figure key={photo.src}>
-                            <Photo photo={photo} lang={lang} />
+                            {renderPhoto(photo)}
                             <figcaption>{photo.caption[lang]}</figcaption>
                         </figure>)}
                     </div>}

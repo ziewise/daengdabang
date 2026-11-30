@@ -183,7 +183,7 @@ function DetailContent({ product: p }: { product: CatalogProduct }) {
 
     const guide = original?.guide;
     if (guide && (!isEnglish || translation?.description === guideDescription(guide, "en"))) {
-        return <ManufacturerProductGuide guide={guide} lang={locale} name={displayName} source={original.sourceUrl} />;
+        return <ManufacturerProductGuide guide={guide} lang={locale} name={displayName} source={original.sourceUrl} detailPhotos={details} />;
     }
 
     if (supplierOriginal && !isEnglish) {

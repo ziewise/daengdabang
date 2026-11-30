@@ -68,7 +68,6 @@ function renderDetails(product, content, locale = "ko", translation) {
     const lookups = [];
     const guide = loadModule("components/products/detail/ManufacturerProductGuide.tsx", {
         "next/image": imageStub, "./ManufacturerProductGuide.module.css": {},
-        "@/lib/catalog/data": { storefrontOfficialVisualUrl: src => src },
     });
     const { default: ProductTabs } = loadModule("components/products/detail/ProductTabs.tsx", {
         './ProductReviewPanel': () => React.createElement('div', { 'data-review-panel': true }),
@@ -246,7 +245,11 @@ test("the four illustrated product guides keep measurements and photos in both l
         const content = details[folder], translation = edition[folder];
         assert.equal(translation.description, guideDescription(content.guide, "en"));
         for (const locale of ["ko", "en"]) {
-            const { html } = renderDetails({ ...baseProduct, folder }, content, locale, translation);
+            const photos = [content.guide.hero, ...content.guide.sections.flatMap(s => s.photos ?? [])];
+            const pinned = photos.filter(p => p.src.includes("/details/official-visual-"))
+                .map(p => "https://cdn.jsdelivr.net/gh/ziewise/daengdabang@" + "a".repeat(40) + "/public" + p.src);
+            const { html } = renderDetails({ ...baseProduct, folder, details: pinned }, content, locale, translation);
+            for (const src of pinned) assert.ok(html.includes(src));
             assert.match(html, /data-manufacturer-guide=/);
             assert.match(html, /<table/);
             for (const section of content.guide.sections) {
