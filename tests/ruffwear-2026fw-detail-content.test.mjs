@@ -128,6 +128,8 @@ test("all approved JSK details bypass legacy editorial indices and render every 
             if (id === "react/jsx-runtime") return require(id);
             if (id === "next/image") return "source-image";
             if (id === "next/link") return "a";
+            if (id === "./ManufacturerProductGuide") return () => { throw new Error("Supplier originals must render their own images"); };
+            if (id === "@/lib/catalog/manufacturer-guide") return { guideDescription() { throw new Error("Supplier originals must use their own description"); } };
             if (id === "./ProductReviewPanel") return () => null;
             if (id === "@/lib/catalog/english-detail-sections") return englishDetail;
             if (id === "@/lib/i18n") return { useI18n: () => ({ locale: "ko", menuLabel: text => text, englishProduct: () => undefined, optionName: (_folder, value) => value, t: (value) => value, productName: (p) => p.name }) };
