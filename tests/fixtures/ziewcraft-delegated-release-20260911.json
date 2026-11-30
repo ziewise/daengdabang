@@ -1390,5 +1390,9 @@
   "packt_endeavor_leash_3m": {
     "productId": "p_480",
     "sha256": "37ba83cb256d2c77e077f578010c9d84f7c4bbdaff40b623ee2647d4a6452cd5"
+  },
+  "soopa_healthybites_bananapeanut": {
+    "productId": "p_478",
+    "sha256": "2619df1d9abe5e4c9fe4965a90454ec87b9c8712228a4161eee1c7cd78dd416a"
   }
 }

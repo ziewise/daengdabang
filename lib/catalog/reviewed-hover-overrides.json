@@ -19624,5 +19624,49 @@
     "videoReviewClass": null,
     "videoTrimIdentity": null,
     "videoDeliveryCommit": "ea14f27a01b3611cb8c5e6d1b4013b358236c777"
+  },
+  "soopa_healthybites_bananapeanut": {
+    "video": "/images/products/catalog/soopa_healthybites_bananapeanut/videos/2619df1d9abe5e4c9fe4965a90454ec87b9c8712228a4161eee1c7cd78dd416a/hover.mp4",
+    "videoProvider": "ziewcraft",
+    "videoQuality": "approved_product_contents",
+    "videoJobId": "3bda0d8383922b26cfc2298009d546ae",
+    "videoZiewcraftIdentity": {
+      "kind": "ziewcraft_owner_delegated_ai.v1",
+      "jobId": "3bda0d8383922b26cfc2298009d546ae",
+      "reviewId": "5e656e36a4bc0ba7c11fcb04db6ca1d1",
+      "policyId": "ddb-owner-ai-qa-20260911-v1",
+      "finalSha256": "2619df1d9abe5e4c9fe4965a90454ec87b9c8712228a4161eee1c7cd78dd416a",
+      "seconds": 4,
+      "source": {
+        "no": 478,
+        "folder": "soopa_healthybites_bananapeanut",
+        "name": "수파 바나나 & 땅콩버터 헬시바이트 50g",
+        "brandEn": "Soopa",
+        "isFood": true,
+        "image": "/images/products/catalog/soopa_healthybites_bananapeanut/soopa_healthybites_bananapeanut.webp",
+        "sourceUrl": "https://soopapetskorea.com/product/detail.html?product_no=104",
+        "gallery": [],
+        "details": [
+          "/images/products/catalog/soopa_healthybites_bananapeanut/details/official-visual-1.webp"
+        ]
+      },
+      "artifact": {
+        "artifact_id": "30f7d8850706602186286f2051f19b51",
+        "sha256": "2619df1d9abe5e4c9fe4965a90454ec87b9c8712228a4161eee1c7cd78dd416a"
+      },
+      "scopeId": "ac5ccb6b56ee465b4e11a73bf2fb5c40e81baa689e51d3a8b5fafcba43df5024",
+      "scopeRegistrationSha256": "09269b7b42212128c43dfb4181115ec7af9c3d4ded9ff451170b208884f9d574",
+      "aiEvidenceSha256": "6b8b9783865a8b85932a9ee9c5a22b5bbe47cc941e7cf21042e6b16b023f57cb",
+      "receiptSha256": "520ae44aaedf39cd97a2b0dd6f586c5e378293f84cb0e23dd549c5c511f88bb5",
+      "eligibilitySha256": "b18d8ae4ff5763cc5c8a6d41240aa4b61208bfdbc78543d99d7585973f6cdf59",
+      "evidenceManifestSha256": "8af3e19502736ed47277c9bcac24b19ed9b7e12f6e20672099ce26bc1b7248dd"
+    },
+    "videoReviewSha256": "c1f951c972acd9a9082a67c318d70c0fd3728bc73a492db5c34a31312379a170",
+    "videoPlaybackMode": "once_hold_last_frame",
+    "videoDelivery": "same_origin",
+    "videoGenerationIdentity": null,
+    "videoEditIdentity": null,
+    "videoReviewClass": null,
+    "videoTrimIdentity": null
   }
 }
