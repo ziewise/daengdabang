@@ -68,9 +68,10 @@ test("visible routes retain the first current product without merging anonymous 
     const noFolderA = Object.freeze({ id: "unfoldered-a" });
     const noFolderB = Object.freeze({ id: "unfoldered-b" });
     const distinct = Object.freeze({ id: "distinct", folder: "other" });
-    const source = Object.freeze([historical, canonical, duplicate, noFolderA, noFolderB, distinct]);
+    const withdrawn = Object.freeze({ id: "archived", folder: "withdrawn", assortmentWithdrawn: true });
+    const source = Object.freeze([historical, canonical, duplicate, noFolderA, noFolderB, distinct, withdrawn]);
     assert.deepEqual(visibleCatalogProducts(source), [canonical, noFolderA, noFolderB, distinct]);
-    assert.equal(source.length, 6);
+    assert.equal(source.length, 7);
     assert.equal(visibleCatalogProducts(source)[0], canonical);
 });
 

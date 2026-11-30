@@ -44,7 +44,8 @@ test("contracted Ruffwear and Rex Specs are excluded from every discounted bundl
 test("unrelated bundle definitions, price calculations and historical source records stay intact", () => {
     const mod = loadBundles();
     assert.equal(mod.BUNDLE_DEFINITIONS.length, definitions.length);
-    assert.equal(mod.BUNDLES.length, 5);
+    assert.equal(mod.BUNDLES.length, 4);
+    assert.equal(mod.getBundleBySlug("crunch-snack"), undefined);
     for (const bundle of mod.BUNDLES) {
         const original = definitions.find((b) => b.slug === bundle.slug);
         assert.equal(bundle.discountRate, original.discountRate);

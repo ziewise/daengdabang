@@ -279,6 +279,7 @@ function buildCatalog(): CatalogProduct[] {
             supplierCatalogSource: row.supplierCatalogSource,
             supplierGoodsNo: row.supplierGoodsNo,
             supplierCatalogHistorical: row.supplierCatalogHistorical,
+            assortmentWithdrawn: row.assortmentWithdrawn,
             supplierDetailImages: row.supplierDetailImages?.map((image) => ({
                 src: storefrontOfficialVisualUrl(image.src),
                 width: image.width,
@@ -301,7 +302,7 @@ function buildCatalog(): CatalogProduct[] {
             reviewGroup: group ? {
                 key: group.key,
                 canonical: group.canonical,
-                variants: variantRows.filter(source => source.supplierCatalogHistorical !== true).map(source => ({
+                variants: variantRows.filter(source => source.supplierCatalogHistorical !== true && !source.assortmentWithdrawn).map(source => ({
                     folder: source.folder!, name: source.name,
                     colors: buildColors(source.folder)?.map(color => color.name) ?? [],
                     sizes: buildSizes(source.folder)?.map(size => size.name) ?? [],

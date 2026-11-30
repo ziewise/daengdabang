@@ -53,7 +53,7 @@ export const BUNDLES: Bundle[] = definitions
     .filter((bundle) => {
         const products = resolveProducts(bundle.productIds);
         return products.length === bundle.productIds.length
-            && products.every((product) => product.supplierCatalogHistorical !== true)
+            && products.every((product) => !product.supplierCatalogHistorical && !product.assortmentWithdrawn)
             && (bundle.discountRate <= 0 || products.every(allowsBundleDiscount));
     })
     .map((bundle) => {

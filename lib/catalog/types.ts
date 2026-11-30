@@ -61,6 +61,7 @@ export interface CatalogRow {
     supplierGoodsNo?: string;
     /** Retain old routes and order references while excluding this product from sale. */
     supplierCatalogHistorical?: boolean;
+    assortmentWithdrawn?: boolean;
     supplierDetailImages?: SupplierDetailImage[];
     /** Source plain text only. HTML is never executed by the detail renderer. */
     supplierDetailText?: string;
@@ -169,6 +170,7 @@ export interface CatalogProduct {
     supplierCatalogSource?: "jsk_approved_account";
     supplierGoodsNo?: string;
     supplierCatalogHistorical?: boolean;
+    assortmentWithdrawn?: boolean;
     supplierDetailImages?: SupplierDetailImage[];
     supplierDetailText?: string;
     detailImageLabels?: Record<string, string>;
