@@ -25,10 +25,10 @@ function setup(t, touch = true, native = false) {
         t.after(() => control.unregister());
         return { rect, events, control };
     };
-    const video = (top = 100) => {
+    const video = (top = 100, src = "/preview.mp4") => {
         const rect = { top, bottom: top + 180, left: 10, right: 190, width: 180, height: 180 };
         const element = Object.assign(new EventTarget(), { preload: "none", readyState: 0, paused: true, loads: 0,
-            getAttribute: () => "/preview.mp4", load() { this.loads++; },
+            getAttribute: () => src, load() { this.loads++; },
             getBoundingClientRect: () => rect,
         });
         const events = [];
@@ -175,6 +175,22 @@ test("desktop drains every visible column before preparing approaching rows, wit
     assert.equal(cards[6].element.preload, "metadata");
     assert.equal(cards[7].element.preload, "none");
     assert.ok(cards.every(c => !c.events.length));
+});
+
+test("compact videos reach the far column of the next row while large originals stay bounded", t => {
+    const s = setup(t, false);
+    const originals = Array.from({ length: 4 }, () => s.video());
+    const compact = Array.from({ length: 10 }, () => s.video(950, "/media/desktop-hover-v1/test.mp4"));
+    const outside = s.video(2500, "/media/desktop-hover-v1/far.mp4");
+    s.observe([...originals, ...compact, outside].map(c => c.intersection(1)));
+    t.mock.timers.tick(80);
+    assert.equal(originals.filter(c => c.element.preload === "metadata").length, 2);
+    assert.equal(compact.filter(c => c.element.preload === "metadata").length, 8);
+    for (const card of compact.slice(0, 2)) card.element.dispatchEvent(new Event("loadeddata"));
+    t.mock.timers.tick(80);
+    assert.ok(compact.every(c => c.element.preload === "metadata"));
+    assert.equal(outside.element.preload, "none");
+    assert.ok([...originals, ...compact].every(c => !c.events.length));
 });
 
 test("wheel activity cannot starve the queue and reversing direction releases obsolete reads", t => {

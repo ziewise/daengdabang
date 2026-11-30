@@ -61,6 +61,10 @@ function desktopPreviewWarmup(win: Window, doc: Document) {
         video.preload = "metadata";
     }
 
+    function isCompact(video: HTMLVideoElement) {
+        return video.getAttribute("src")?.startsWith("/media/desktop-hover-v1/");
+    }
+
     function prepare() {
         timer = undefined;
         if (!allowed()) return;
@@ -81,8 +85,20 @@ function desktopPreviewWarmup(win: Window, doc: Document) {
         }
         // Fill freed slots from unprepared cards, including the fifth column and later rows.
         candidates.sort((a, b) => a.distance - b.distance);
-        const slots = (hasScrolled ? 4 : 2) - loading.size;
-        for (const { video } of candidates.slice(0, Math.max(0, slots))) start(video);
+        // The desktop grid has five columns. Let two rows of small renditions start
+        // together so a cold first column cannot block the last tile in the next row.
+        // Full-size originals keep their separate, lower network limit.
+        const originalLimit = hasScrolled ? 4 : 2;
+        let originals = 0;
+        for (const video of loading.keys()) if (!isCompact(video)) originals++;
+        for (const { video } of candidates) {
+            if (loading.size >= 10) break;
+            if (!isCompact(video)) {
+                if (originals >= originalLimit) continue;
+                originals++;
+            }
+            start(video);
+        }
     }
 
     function forget(element: HTMLElement) {
