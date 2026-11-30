@@ -21,7 +21,7 @@ const STOREFRONT_ASSET_COMMIT_SHA = process.env.NEXT_PUBLIC_STOREFRONT_ASSET_COM
 const STOREFRONT_ASSET_COMMIT_RE = /^[0-9a-f]{40}$/i;
 const STOREFRONT_ASSET_CDN_ROOT = "https://cdn.jsdelivr.net/gh/ziewise/daengdabang";
 
-function storefrontOfficialVisualUrl(value: string): string {
+export function storefrontOfficialVisualUrl(value: string): string {
     if (
         !STOREFRONT_ASSET_COMMIT_RE.test(STOREFRONT_ASSET_COMMIT_SHA) ||
         !/^\/images\/products\/catalog\/[A-Za-z0-9_.-]+\/details\/official-visual-\d+\.webp$/.test(value)

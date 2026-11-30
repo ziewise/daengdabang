@@ -1,3 +1,4 @@
+import { guideDescription } from "../lib/catalog/manufacturer-guide.ts";
 import * as englishDetail from "../lib/catalog/english-detail-sections.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -63,13 +64,19 @@ const baseProduct = {
     image: "/hero.jpg", details: ["/detail-b.jpg", "/detail-a.jpg"], ph: 1,
 };
 
-function renderDetails(product, content) {
+function renderDetails(product, content, locale = "ko", translation) {
     const lookups = [];
+    const guide = loadModule("components/products/detail/ManufacturerProductGuide.tsx", {
+        "next/image": imageStub, "./ManufacturerProductGuide.module.css": {},
+        "@/lib/catalog/data": { storefrontOfficialVisualUrl: src => src },
+    });
     const { default: ProductTabs } = loadModule("components/products/detail/ProductTabs.tsx", {
         './ProductReviewPanel': () => React.createElement('div', { 'data-review-panel': true }),
+        "./ManufacturerProductGuide": guide,
+        "@/lib/catalog/manufacturer-guide": { guideDescription },
         "next/image": imageStub,
         "@/lib/catalog/english-detail-sections": englishDetail,
-        "@/lib/i18n": { useI18n: () => ({ t: (key) => key, productName: (p) => p.name, locale: "ko", menuLabel: text => text, englishProduct: () => undefined, optionName: (_folder, value) => value }) },
+        "@/lib/i18n": { useI18n: () => ({ t: (key) => key, productName: (p) => p.name, locale, menuLabel: text => text, englishProduct: () => translation, optionName: (_folder, value) => value }) },
         "@/lib/chat-widget-events": { openChatWidget() {} },
         "@/components/products/detail/ProductDeliveryReturnPolicy": () => React.createElement("div", { "data-store-policy": true }),
         "@/lib/catalog/product-detail-content": { getProductDetailContent(folder) { lookups.push(folder); return content; } },
@@ -230,4 +237,24 @@ test("a selected color starts the gallery while an explicit thumbnail remains se
     wrapper = nextWrapper;
     state = [];
     assert.equal(render().props.children[0].props.children[0].props.src, "/another-color.jpg");
+});
+
+test("the four illustrated product guides keep measurements and photos in both languages", () => {
+    const details = JSON.parse(readFileSync(new URL("../lib/catalog/product-detail-content.generated.json", import.meta.url)));
+    const edition = JSON.parse(readFileSync(new URL("../lib/catalog/storefront-english.generated.json", import.meta.url))).products;
+    for (const folder of ["soopa_dental_bananapeanut", "soopa_healthybites_bananapeanut", "ot_beastmojo_harness", "packt_endeavor_leash_3m"]) {
+        const content = details[folder], translation = edition[folder];
+        assert.equal(translation.description, guideDescription(content.guide, "en"));
+        for (const locale of ["ko", "en"]) {
+            const { html } = renderDetails({ ...baseProduct, folder }, content, locale, translation);
+            assert.match(html, /data-manufacturer-guide=/);
+            assert.match(html, /<table/);
+            for (const section of content.guide.sections) {
+                assert.ok(html.includes(section.title[locale].replaceAll("&", "&amp;")), section.title[locale]);
+            }
+        }
+        const edited = renderDetails({ ...baseProduct, folder }, content, "en", { ...translation, description: "Current store edition." });
+        assert.match(edited.html, /Current store edition/);
+        assert.doesNotMatch(edited.html, /data-manufacturer-guide=/);
+    }
 });

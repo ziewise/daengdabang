@@ -11744,17 +11744,21 @@
     ]
   },
   "soopa_dental_bananapeanut": {
-    "summary": "바나나와 땅콩버터를 사용한 그레인프리 강아지 간식입니다. 씹을 수 있는 길쭉한 스틱을 한 봉지에 담았습니다.",
+    "summary": "바나나와 땅콩버터를 더한 아일랜드산 식물성 덴탈스틱입니다. 길게 홈이 난 스틱을 반려견이 앞발로 잡고 씹을 수 있습니다. 한 봉에 4개, 총 100g입니다.",
     "features": [
-      "바나나·땅콩버터 식물성 레시피",
-      "곡물을 사용하지 않은 씹는 스틱"
+      "스틱 옆면을 따라 길게 이어지는 홈이 씹는 면을 넓혀 줍니다. 입이 작은 반려견은 아래 급여표에 맞게 스틱을 나누어 주세요.",
+      "곡물을 넣지 않은 식물성 간식"
     ],
     "specifications": [
-      "중량 100g",
-      "단품 1봉"
+      "내용량 100g · 4개입",
+      "제조국 아일랜드"
     ],
-    "composition": [],
-    "usage": [],
+    "composition": [
+      "본사 현행 레시피에는 통감자가루, 비팜유 식물성 글리세린, 타피오카전분, 병아리콩가루, 유기농 바나나분말(4%), 셀룰로스 섬유, 효모 제품, 유기농 코코넛오일(2.5%), 땅콩버터(2%), 사과 당밀이 들어갑니다. 땅콩버터에는 팜유와 자일리톨이 들어가지 않습니다."
+    ],
+    "usage": [
+      "생후 6개월 이상 기준입니다. 본사 안내 열량은 스틱 1개당 79 kcal입니다. 실제 급여 시 구매하신 포장의 표시를 우선 확인해 주세요."
+    ],
     "care": [],
     "cautions": [],
     "sourceUrl": "https://soopapets.com/products/banana-peanut-butter-dental-sticks",
@@ -11763,20 +11767,228 @@
     "sourceEvidenceSha256": "74fe3ac4bb6e26ff30bcb18e65afb2b01f4663047b8945c9070962e3c225ef9c",
     "visualDetailIndices": [
       0
-    ]
+    ],
+    "guide": {
+      "style": "soopa",
+      "brand": "Soopa",
+      "intro": {
+        "ko": "바나나와 땅콩버터를 더한 아일랜드산 식물성 덴탈스틱입니다. 길게 홈이 난 스틱을 반려견이 앞발로 잡고 씹을 수 있습니다. 한 봉에 4개, 총 100g입니다.",
+        "en": "An Irish-made, plant-based chew flavoured with banana and peanut butter. The long, ridged shape gives dogs a surface to grip and chew. Each 100 g pouch contains four sticks."
+      },
+      "hero": {
+        "src": "/images/products/catalog/soopa_dental_bananapeanut/guide/pack.webp",
+        "width": 850,
+        "height": 850,
+        "caption": {
+          "ko": "수파 바나나·땅콩버터 덴탈스틱 100g 포장",
+          "en": "Soopa Banana & Peanut Butter Dental Sticks 100 g pouch"
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "ko": "씹는 표면을 따라 난 홈",
+            "en": "A closer look at the chew"
+          },
+          "body": {
+            "ko": "스틱 옆면을 따라 길게 이어지는 홈이 씹는 면을 넓혀 줍니다. 입이 작은 반려견은 아래 급여표에 맞게 스틱을 나누어 주세요.",
+            "en": "Grooves run along the length of each stick, giving the teeth a textured surface to work against. For a small dog, divide the stick using the serving guide below."
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/soopa_dental_bananapeanut/details/official-visual-1.webp",
+              "width": 1100,
+              "height": 1100,
+              "caption": {
+                "ko": "덴탈스틱을 씹는 반려견과 바나나·땅콩버터 포장",
+                "en": "A dog chewing the dental stick beside the banana and peanut butter pack"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ko": "원료와 배합",
+            "en": "Inside the recipe"
+          },
+          "body": {
+            "ko": "본사 현행 레시피에는 통감자가루, 비팜유 식물성 글리세린, 타피오카전분, 병아리콩가루, 유기농 바나나분말(4%), 셀룰로스 섬유, 효모 제품, 유기농 코코넛오일(2.5%), 땅콩버터(2%), 사과 당밀이 들어갑니다. 땅콩버터에는 팜유와 자일리톨이 들어가지 않습니다.",
+            "en": "The current manufacturer recipe uses whole-potato flour, plant glycerine from a non-palm source, tapioca starch, chickpea flour, organic banana powder (4%), cellulose fibre, yeast products, organic coconut oil (2.5%), peanut butter (2%) and apple molasses. The peanut butter contains neither palm oil nor xylitol."
+          }
+        },
+        {
+          "title": {
+            "ko": "분석 성분",
+            "en": "Analytical constituents"
+          },
+          "table": {
+            "headings": [
+              {
+                "ko": "성분",
+                "en": "Constituent"
+              },
+              {
+                "ko": "본사 표시값",
+                "en": "Manufacturer’s analysis"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "ko": "조단백질",
+                  "en": "Crude protein"
+                },
+                {
+                  "ko": "6.63%",
+                  "en": "6.63%"
+                }
+              ],
+              [
+                {
+                  "ko": "조지방",
+                  "en": "Crude fat"
+                },
+                {
+                  "ko": "4.29%",
+                  "en": "4.29%"
+                }
+              ],
+              [
+                {
+                  "ko": "조섬유",
+                  "en": "Crude fibre"
+                },
+                {
+                  "ko": "2.30%",
+                  "en": "2.30%"
+                }
+              ],
+              [
+                {
+                  "ko": "조회분",
+                  "en": "Crude ash"
+                },
+                {
+                  "ko": "1.57%",
+                  "en": "1.57%"
+                }
+              ],
+              [
+                {
+                  "ko": "수분",
+                  "en": "Moisture"
+                },
+                {
+                  "ko": "11.4%",
+                  "en": "11.4%"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "title": {
+            "ko": "체중별 하루 급여 가이드",
+            "en": "Daily feeding guide"
+          },
+          "body": {
+            "ko": "생후 6개월 이상 기준입니다. 본사 안내 열량은 스틱 1개당 79 kcal입니다. 실제 급여 시 구매하신 포장의 표시를 우선 확인해 주세요.",
+            "en": "For dogs aged six months and up. Soopa lists 79 kcal per stick. Follow the label on your own pack when serving."
+          },
+          "table": {
+            "headings": [
+              {
+                "ko": "반려견 체중",
+                "en": "Dog’s weight"
+              },
+              {
+                "ko": "하루 급여량",
+                "en": "Daily serving"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "ko": "10kg 미만",
+                  "en": "Under 10 kg"
+                },
+                {
+                  "ko": "스틱 ½개",
+                  "en": "½ stick"
+                }
+              ],
+              [
+                {
+                  "ko": "10–25kg",
+                  "en": "10–25 kg"
+                },
+                {
+                  "ko": "스틱 1개",
+                  "en": "1 stick"
+                }
+              ],
+              [
+                {
+                  "ko": "25kg 초과",
+                  "en": "Over 25 kg"
+                },
+                {
+                  "ko": "스틱 2개",
+                  "en": "2 sticks"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "title": {
+            "ko": "제품 사진",
+            "en": "The product in use"
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/soopa_dental_bananapeanut/guide/lifestyle-1.webp",
+              "width": 860,
+              "height": 860,
+              "caption": {
+                "ko": "덴탈스틱 봉지를 물고 있는 반려견",
+                "en": "A dog holding the dental sticks pack"
+              }
+            },
+            {
+              "src": "/images/products/catalog/soopa_dental_bananapeanut/guide/lifestyle-3.webp",
+              "width": 860,
+              "height": 860,
+              "caption": {
+                "ko": "야외에서 본 100g 덴탈스틱 포장",
+                "en": "The dental sticks pouch outdoors"
+              }
+            }
+          ]
+        }
+      ],
+      "sourceName": {
+        "ko": "수파 본사 상품 정보",
+        "en": "Soopa product information"
+      }
+    }
   },
   "soopa_healthybites_bananapeanut": {
-    "summary": "바나나와 땅콩버터를 사용한 그레인프리 강아지 간식입니다. 훈련이나 산책 중 보상으로 주기 좋은 한입 크기 간식입니다.",
+    "summary": "바나나와 땅콩버터를 한입 크기로 만든 식물성 간식입니다. 산책 중 이름을 부르거나 새로운 동작을 연습할 때 한 조각씩 건네기 좋습니다. 한 봉에 50g입니다.",
     "features": [
-      "작은 꽃 모양의 훈련 보상 간식",
-      "바나나·땅콩버터를 사용한 그레인프리 레시피"
+      "작고 납작한 꽃 모양이라 손가락으로 한 조각씩 집기 쉽습니다. 하루 분량을 미리 덜어 두면 여러 차례 나누어 보상할 수 있습니다.",
+      "곡물을 넣지 않은 식물성 간식"
     ],
     "specifications": [
-      "중량 50g",
-      "단품 1봉"
+      "내용량 50g",
+      "제조국 아일랜드"
     ],
-    "composition": [],
-    "usage": [],
+    "composition": [
+      "본사 현행 레시피에는 통감자가루, 비팜유 식물성 글리세린, 타피오카전분, 병아리콩가루, 유기농 바나나분말(4%), 셀룰로스 섬유, 효모 제품, 유기농 코코넛오일(2.5%), 땅콩버터(2%), 사과 당밀이 들어갑니다. 땅콩버터에는 팜유와 자일리톨이 들어가지 않습니다."
+    ],
+    "usage": [
+      "생후 6개월 이상 기준입니다. 본사 안내 열량은 1조각당 3 kcal입니다. 실제 급여 시 구매하신 포장의 표시를 우선 확인해 주세요."
+    ],
     "care": [],
     "cautions": [],
     "sourceUrl": "https://soopapets.com/products/banana-peanut-butter-healthy-bites",
@@ -11785,22 +11997,232 @@
     "sourceEvidenceSha256": "7412451c3f2be1ab3010d0922807bf10426078fd669544179ab2eab78dda670c",
     "visualDetailIndices": [
       0
-    ]
+    ],
+    "guide": {
+      "style": "soopa",
+      "brand": "Soopa",
+      "intro": {
+        "ko": "바나나와 땅콩버터를 한입 크기로 만든 식물성 간식입니다. 산책 중 이름을 부르거나 새로운 동작을 연습할 때 한 조각씩 건네기 좋습니다. 한 봉에 50g입니다.",
+        "en": "Banana and peanut butter in a small plant-based training treat. Offer one piece when your dog comes when called or learns a new cue. Each pouch contains 50 g."
+      },
+      "hero": {
+        "src": "/images/products/catalog/soopa_healthybites_bananapeanut/guide/pack.webp",
+        "width": 850,
+        "height": 850,
+        "caption": {
+          "ko": "수파 바나나·땅콩버터 헬시바이트 50g 포장",
+          "en": "Soopa Banana & Peanut Butter Healthy Bites 50 g pouch"
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "ko": "한 번에 한 조각씩",
+            "en": "A reward for each repetition"
+          },
+          "body": {
+            "ko": "작고 납작한 꽃 모양이라 손가락으로 한 조각씩 집기 쉽습니다. 하루 분량을 미리 덜어 두면 여러 차례 나누어 보상할 수 있습니다.",
+            "en": "The small, flat, flower-shaped pieces are easy to pick up individually. Set aside a daily portion so you can reward several short training sessions."
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/soopa_healthybites_bananapeanut/details/official-visual-1.webp",
+              "width": 1100,
+              "height": 1100,
+              "caption": {
+                "ko": "앞발 위에 놓인 꽃 모양 헬시바이트 두 조각",
+                "en": "Two flower-shaped Healthy Bites resting on a dog’s paw"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ko": "원료와 배합",
+            "en": "Inside the recipe"
+          },
+          "body": {
+            "ko": "본사 현행 레시피에는 통감자가루, 비팜유 식물성 글리세린, 타피오카전분, 병아리콩가루, 유기농 바나나분말(4%), 셀룰로스 섬유, 효모 제품, 유기농 코코넛오일(2.5%), 땅콩버터(2%), 사과 당밀이 들어갑니다. 땅콩버터에는 팜유와 자일리톨이 들어가지 않습니다.",
+            "en": "The current manufacturer recipe uses whole-potato flour, plant glycerine from a non-palm source, tapioca starch, chickpea flour, organic banana powder (4%), cellulose fibre, yeast products, organic coconut oil (2.5%), peanut butter (2%) and apple molasses. The peanut butter contains neither palm oil nor xylitol."
+          }
+        },
+        {
+          "title": {
+            "ko": "분석 성분",
+            "en": "Analytical constituents"
+          },
+          "table": {
+            "headings": [
+              {
+                "ko": "성분",
+                "en": "Constituent"
+              },
+              {
+                "ko": "본사 표시값",
+                "en": "Manufacturer’s analysis"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "ko": "조단백질",
+                  "en": "Crude protein"
+                },
+                {
+                  "ko": "6.63%",
+                  "en": "6.63%"
+                }
+              ],
+              [
+                {
+                  "ko": "조지방",
+                  "en": "Crude fat"
+                },
+                {
+                  "ko": "4.29%",
+                  "en": "4.29%"
+                }
+              ],
+              [
+                {
+                  "ko": "조섬유",
+                  "en": "Crude fibre"
+                },
+                {
+                  "ko": "2.30%",
+                  "en": "2.30%"
+                }
+              ],
+              [
+                {
+                  "ko": "조회분",
+                  "en": "Crude ash"
+                },
+                {
+                  "ko": "1.57%",
+                  "en": "1.57%"
+                }
+              ],
+              [
+                {
+                  "ko": "수분",
+                  "en": "Moisture"
+                },
+                {
+                  "ko": "11.4%",
+                  "en": "11.4%"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "title": {
+            "ko": "체중별 하루 급여 가이드",
+            "en": "Daily feeding guide"
+          },
+          "body": {
+            "ko": "생후 6개월 이상 기준입니다. 본사 안내 열량은 1조각당 3 kcal입니다. 실제 급여 시 구매하신 포장의 표시를 우선 확인해 주세요.",
+            "en": "For dogs aged six months and up. Soopa lists 3 kcal per bite. Follow the label on your own pack when serving."
+          },
+          "table": {
+            "headings": [
+              {
+                "ko": "반려견 체중",
+                "en": "Dog’s weight"
+              },
+              {
+                "ko": "하루 급여량",
+                "en": "Daily serving"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "ko": "10kg 미만",
+                  "en": "Under 10 kg"
+                },
+                {
+                  "ko": "5조각",
+                  "en": "5 bites"
+                }
+              ],
+              [
+                {
+                  "ko": "10–25kg",
+                  "en": "10–25 kg"
+                },
+                {
+                  "ko": "10조각",
+                  "en": "10 bites"
+                }
+              ],
+              [
+                {
+                  "ko": "25kg 초과",
+                  "en": "Over 25 kg"
+                },
+                {
+                  "ko": "15조각",
+                  "en": "15 bites"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "title": {
+            "ko": "제품 사진",
+            "en": "The product in use"
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/soopa_healthybites_bananapeanut/guide/lifestyle-2.webp",
+              "width": 860,
+              "height": 860,
+              "caption": {
+                "ko": "산책길에서 본 헬시바이트 포장",
+                "en": "The Healthy Bites pack on a woodland walk"
+              }
+            },
+            {
+              "src": "/images/products/catalog/soopa_healthybites_bananapeanut/guide/lifestyle-6.webp",
+              "width": 860,
+              "height": 860,
+              "caption": {
+                "ko": "손에 들어오는 50g 헬시바이트 포장",
+                "en": "The 50 g training treat pouch held in one hand"
+              }
+            }
+          ]
+        }
+      ],
+      "sourceName": {
+        "ko": "수파 본사 상품 정보",
+        "en": "Soopa product information"
+      }
+    }
   },
   "ot_beastmojo_harness": {
-    "summary": "작은 반려견의 몸에 맞춰 끈 길이를 조절할 수 있는 나일론 하네스입니다. 가슴 앞쪽에는 플리스 패딩이 있고 등에는 손잡이와 리드줄 연결 고리가 있습니다.",
+    "summary": "작은 반려견을 위한 비스트모조 하네스입니다. 앞가슴을 감싸는 플리스 패딩, 옆면 버클, 등 손잡이와 리드줄 고리를 한 몸체에 배치했습니다.",
     "features": [
-      "몸에 맞게 조절하는 스트랩",
-      "앞가슴 플리스 패딩과 등 손잡이"
+      "앞가슴 플리스 패딩과 등 손잡이",
+      "UTX-Duraflex® 버클과 등 리드 연결 고리",
+      "MOLLE 호환 루프 웨빙"
     ],
     "specifications": [
-      "소재 1000D 나일론",
-      "가슴둘레 XXS 33–46cm, XS 38–56cm",
-      "중성 세제로 손세탁 후 자연 건조"
+      "목·가슴·배·등 네 부위 실측표",
+      "XXS, XS"
     ],
-    "composition": [],
-    "usage": [],
-    "care": [],
+    "composition": [
+      "1000D 나일론"
+    ],
+    "usage": [
+      "본사는 체중 4.5kg 초과 반려견을 대상으로 안내합니다. 주문 전 목·가슴·배 둘레와 등길이를 재고 아래 실측 범위와 비교해 주세요."
+    ],
+    "care": [
+      "순한 비누나 중성세제로 손세탁하고 자연 건조하세요. 보관할 때는 서늘하고 건조한 곳에 두고, 날카로운 물건이나 반려견이 씹을 수 있는 곳을 피하세요."
+    ],
     "cautions": [],
     "sourceUrl": "https://doggear.onetigris.com/products/beast-mojo-tactical-dog-harness",
     "sourceTitle": "OneTigris BEAST MOJO Small K9 Harness",
@@ -11809,19 +12231,195 @@
     "visualDetailIndices": [
       0,
       1
-    ]
+    ],
+    "guide": {
+      "style": "onetigris",
+      "brand": "OneTigris",
+      "intro": {
+        "ko": "작은 반려견을 위한 비스트모조 하네스입니다. 앞가슴을 감싸는 플리스 패딩, 옆면 버클, 등 손잡이와 리드줄 고리를 한 몸체에 배치했습니다.",
+        "en": "The BEAST MOJO pairs a fleece-lined chest strap with a back handle and leash attachment in a compact harness for small dogs. Side-release buckles let you fasten the vest after slipping the front over the head."
+      },
+      "hero": {
+        "src": "/images/products/catalog/ot_beastmojo_harness/details/official-visual-1.webp",
+        "width": 800,
+        "height": 800,
+        "caption": {
+          "ko": "블랙 비스트모조 하네스를 착용한 소형견의 옆모습",
+          "en": "Side view of a small dog wearing the black BEAST MOJO harness"
+        }
+      },
+      "sourceName": {
+        "ko": "원티그리스 본사 상품 정보",
+        "en": "OneTigris product information"
+      },
+      "sections": [
+        {
+          "title": {
+            "ko": "손잡이, 연결 고리와 버클",
+            "en": "Handle, leash ring and buckles"
+          },
+          "body": {
+            "ko": "리드줄은 등 쪽 고리에 연결합니다. 바로 옆의 손잡이는 반려견을 가까이에서 이끌 때 잡기 좋습니다. 앞가슴 스트랩 안쪽에는 플리스를 덧댔고, 옆면의 UTX-Duraflex® 버클로 착용을 마무리합니다.",
+            "en": "Clip the leash to the ring on the back. The neighbouring grab handle gives you a close point of control. Fleece cushions the front strap, and UTX-Duraflex® side buckles fasten the harness."
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/ot_beastmojo_harness/ot_beastmojo_harness.webp",
+              "width": 800,
+              "height": 800,
+              "caption": {
+                "ko": "등 손잡이와 옆면 버클이 보이는 블랙 하네스",
+                "en": "Black harness showing the top handle and side buckles"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ko": "사이즈 선택",
+            "en": "Find the right size"
+          },
+          "body": {
+            "ko": "본사는 체중 4.5kg 초과 반려견을 대상으로 안내합니다. 주문 전 목·가슴·배 둘레와 등길이를 재고 아래 실측 범위와 비교해 주세요.",
+            "en": "OneTigris specifies this model for dogs over 4.5 kg. Measure the neck, chest, waist and back before choosing between XXS and XS."
+          },
+          "table": {
+            "headings": [
+              {
+                "ko": "측정 부위",
+                "en": "Measurement"
+              },
+              {
+                "ko": "XXS",
+                "en": "XXS"
+              },
+              {
+                "ko": "XS",
+                "en": "XS"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "ko": "목둘레",
+                  "en": "Neck girth"
+                },
+                {
+                  "ko": "20–33 cm",
+                  "en": "20–33 cm"
+                },
+                {
+                  "ko": "28–45 cm",
+                  "en": "28–45 cm"
+                }
+              ],
+              [
+                {
+                  "ko": "가슴둘레",
+                  "en": "Chest girth"
+                },
+                {
+                  "ko": "33–46 cm",
+                  "en": "33–46 cm"
+                },
+                {
+                  "ko": "38–56 cm",
+                  "en": "38–56 cm"
+                }
+              ],
+              [
+                {
+                  "ko": "배둘레",
+                  "en": "Waist girth"
+                },
+                {
+                  "ko": "33–46 cm",
+                  "en": "33–46 cm"
+                },
+                {
+                  "ko": "38–56 cm",
+                  "en": "38–56 cm"
+                }
+              ],
+              [
+                {
+                  "ko": "등길이",
+                  "en": "Back length"
+                },
+                {
+                  "ko": "18 cm",
+                  "en": "18 cm"
+                },
+                {
+                  "ko": "22 cm",
+                  "en": "22 cm"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "title": {
+            "ko": "소재와 구성품",
+            "en": "Materials and what’s included"
+          },
+          "body": {
+            "ko": "1000D 나일론 바탕에 네 줄의 루프 웨빙이 있어 로고 패치나 MOLLE 호환 파우치를 달 수 있습니다. 기본 구성은 하네스 1개와 빨간색 원티그리스 로고 패치 1개입니다.",
+            "en": "Four rows of loop-faced webbing on the 1000D nylon body take patches or MOLLE-compatible pouches. The box contains one harness and one red OneTigris logo patch."
+          }
+        },
+        {
+          "title": {
+            "ko": "국내 판매 색상",
+            "en": "Colours in this store"
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/ot_beastmojo_harness/colors/black.webp",
+              "width": 800,
+              "height": 800,
+              "caption": {
+                "ko": "블랙",
+                "en": "Black"
+              }
+            },
+            {
+              "src": "/images/products/catalog/ot_beastmojo_harness/colors/coyote-brown.webp",
+              "width": 800,
+              "height": 800,
+              "caption": {
+                "ko": "코요태브라운",
+                "en": "Coyote Brown"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ko": "세탁과 보관",
+            "en": "Washing and storage"
+          },
+          "body": {
+            "ko": "순한 비누나 중성세제로 손세탁하고 자연 건조하세요. 보관할 때는 서늘하고 건조한 곳에 두고, 날카로운 물건이나 반려견이 씹을 수 있는 곳을 피하세요.",
+            "en": "Wash by hand with mild soap or a neutral detergent, then let the harness air-dry. Store it somewhere cool and dry, away from sharp edges and out of chewing reach."
+          }
+        }
+      ]
+    }
   },
   "packt_endeavor_leash_3m": {
-    "summary": "미국에서 만든 팩트 엔데버 방수 리드줄입니다. 길이 3m이며 클립으로 목줄이나 하네스에 연결합니다.",
+    "summary": "엔데버 올테란은 물과 오염에 강한 코팅 웨빙을 사용한 미국 수제 리드줄입니다. 이 상품은 길이 3m, 폭 1.8cm 모델입니다.",
     "features": [
-      "방수 스트랩",
-      "손잡이 옆 링과 리드줄 클립"
+      "미국 수제 방수 리드줄",
+      "손잡이 링과 회전식 볼트 스냅"
     ],
     "specifications": [
-      "길이 3m",
-      "제조국 미국"
+      "길이 3m, 폭 1.8cm",
+      "국내 판매 색상 7가지"
     ],
-    "composition": [],
+    "composition": [
+      "비닐 코팅 SuperFLEX 나일론 트윌, 분체 도장 금속 부품"
+    ],
     "usage": [],
     "care": [],
     "cautions": [],
@@ -11829,6 +12427,201 @@
     "sourceTitle": "PACKT Endeavor All-Terrain Waterproof Leash, 3 m",
     "sourceLabel": "JSK GLOBAL 공식 상품 정보",
     "sourceEvidenceSha256": "7aa0300e495a48c0711a5b315fcc44b28dc45621b6de033da53c4c7a640c3f48",
-    "visualDetailIndices": []
+    "visualDetailIndices": [],
+    "guide": {
+      "style": "packt",
+      "brand": "PACKT",
+      "intro": {
+        "ko": "엔데버 올테란은 물과 오염에 강한 코팅 웨빙을 사용한 미국 수제 리드줄입니다. 이 상품은 길이 3m, 폭 1.8cm 모델입니다.",
+        "en": "The Endeavor All-Terrain is a US-made leash with coated webbing for wet and muddy walks. This edition measures 3 m long and 1.8 cm wide."
+      },
+      "hero": {
+        "src": "/images/products/catalog/packt_endeavor_leash_3m/guide/blue-leash.webp",
+        "width": 760,
+        "height": 365,
+        "caption": {
+          "ko": "코팅 스트랩과 검은색 연결 고리가 보이는 리드줄",
+          "en": "The coated strap and black snap of the Endeavor leash"
+        }
+      },
+      "sourceName": {
+        "ko": "JSK GLOBAL 공식 수입사 상세 자료",
+        "en": "JSK Global distributor’s product sheet (Korean)"
+      },
+      "sections": [
+        {
+          "title": {
+            "ko": "젖은 산책길을 위한 웨빙",
+            "en": "Webbing for wet walks"
+          },
+          "body": {
+            "ko": "미국산 SuperFLEX 나일론 트윌 웨빙을 비닐로 코팅했습니다. 매끄러운 표면은 물기를 흡수하기 어려워 젖은 산책 후 냄새가 배는 것을 줄여 줍니다.",
+            "en": "A vinyl coating covers the US-made SuperFLEX nylon twill. Its smooth surface resists moisture and helps keep odours from settling into the strap."
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/guide/beach-walk.webp",
+              "width": 760,
+              "height": 638,
+              "caption": {
+                "ko": "해변에서 팩트 리드줄을 착용한 반려견",
+                "en": "A dog at the beach wearing a PACKT leash"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ko": "손잡이와 회전식 스냅",
+            "en": "Handle ring and swivel snap"
+          },
+          "body": {
+            "ko": "고리형 손잡이 옆에는 검은색 분체 도장 금속 링이 달려 있습니다. 반대쪽의 회전식 볼트 스냅은 목줄이나 하네스의 연결 고리에 걸어 사용합니다.",
+            "en": "A black powder-coated metal ring sits beside the loop handle. At the other end, a swivel bolt snap clips onto the attachment ring of a collar or harness."
+          }
+        },
+        {
+          "title": {
+            "ko": "일곱 가지 색상",
+            "en": "Seven colour options"
+          },
+          "photos": [
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/colors/ocean.webp",
+              "width": 760,
+              "height": 262,
+              "caption": {
+                "ko": "오션",
+                "en": "Ocean"
+              }
+            },
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/colors/crimson.webp",
+              "width": 760,
+              "height": 245,
+              "caption": {
+                "ko": "크림슨",
+                "en": "Crimson"
+              }
+            },
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/colors/watermelon.webp",
+              "width": 760,
+              "height": 249,
+              "caption": {
+                "ko": "워터멜론",
+                "en": "Watermelon"
+              }
+            },
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/colors/frost.webp",
+              "width": 760,
+              "height": 215,
+              "caption": {
+                "ko": "프로스트",
+                "en": "Frost"
+              }
+            },
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/colors/tangerine.webp",
+              "width": 760,
+              "height": 220,
+              "caption": {
+                "ko": "탠저린",
+                "en": "Tangerine"
+              }
+            },
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/colors/midnight.webp",
+              "width": 760,
+              "height": 255,
+              "caption": {
+                "ko": "미드나잇",
+                "en": "Midnight"
+              }
+            },
+            {
+              "src": "/images/products/catalog/packt_endeavor_leash_3m/colors/plum.webp",
+              "width": 760,
+              "height": 267,
+              "caption": {
+                "ko": "플럼",
+                "en": "Plum"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "ko": "규격과 소재",
+            "en": "Dimensions and materials"
+          },
+          "table": {
+            "headings": [
+              {
+                "ko": "항목",
+                "en": "Specification"
+              },
+              {
+                "ko": "3m 모델",
+                "en": "3 m edition"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "ko": "길이",
+                  "en": "Length"
+                },
+                {
+                  "ko": "3 m",
+                  "en": "3 m"
+                }
+              ],
+              [
+                {
+                  "ko": "폭",
+                  "en": "Width"
+                },
+                {
+                  "ko": "1.8 cm",
+                  "en": "1.8 cm"
+                }
+              ],
+              [
+                {
+                  "ko": "스트랩",
+                  "en": "Webbing"
+                },
+                {
+                  "ko": "비닐 코팅 SuperFLEX 나일론 트윌",
+                  "en": "Vinyl-coated SuperFLEX nylon twill"
+                }
+              ],
+              [
+                {
+                  "ko": "연결 부품",
+                  "en": "Hardware"
+                },
+                {
+                  "ko": "분체 도장 금속 링 및 회전식 볼트 스냅",
+                  "en": "Powder-coated metal ring and swivel bolt snap"
+                }
+              ],
+              [
+                {
+                  "ko": "제조",
+                  "en": "Manufacture"
+                },
+                {
+                  "ko": "미국 수제",
+                  "en": "Handmade in the USA"
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    }
   }
 }

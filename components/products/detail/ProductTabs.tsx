@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link";
 import ProductReviewPanel from "./ProductReviewPanel";
 import Image from "next/image";
+import ManufacturerProductGuide from "./ManufacturerProductGuide";
+import { guideDescription } from "@/lib/catalog/manufacturer-guide";
 import type { CatalogProduct } from "@/lib/catalog";
 import { useI18n } from "@/lib/i18n";
 import { openChatWidget } from "@/lib/chat-widget-events";
@@ -178,6 +180,11 @@ function DetailContent({ product: p }: { product: CatalogProduct }) {
     const specifications = content?.specifications ?? content?.specs ?? [];
     const careItems = typeof content?.care === "string" ? [content.care] : (content?.care ?? []);
     const cautionItems = [...(content?.cautions ?? []), ...(content?.safety ? [content.safety] : [])];
+
+    const guide = original?.guide;
+    if (guide && (!isEnglish || translation?.description === guideDescription(guide, "en"))) {
+        return <ManufacturerProductGuide guide={guide} lang={locale} name={displayName} source={original.sourceUrl} />;
+    }
 
     if (supplierOriginal && !isEnglish) {
         return <SupplierDetailContent product={p} />;

@@ -1,6 +1,8 @@
+import type { ManufacturerGuide } from "./manufacturer-guide";
 import generatedDetailContent from "./product-detail-content.generated.json" with { type: "json" };
 
 export interface ProductDetailContent {
+    guide?: ManufacturerGuide;
     summary: string;
     features: readonly string[];
     specs?: readonly string[];
