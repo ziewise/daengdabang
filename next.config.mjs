@@ -34,6 +34,7 @@ const nextConfig = {
     // reliably. Declare it in Next config so every rendered video URL is tied to
     // the immutable commit that contains the reviewed media.
     env: {
+        NEXT_PUBLIC_DESKTOP_HOVER_PREVIEWS: process.env.CF_PAGES_COMMIT_SHA || process.env.NEXT_PUBLIC_DESKTOP_HOVER_PREVIEWS === "1" ? "1" : "0",
         NEXT_PUBLIC_STOREFRONT_ASSET_COMMIT_SHA: storefrontAssetCommitSha,
         // Cache-bust the exported CSS without shipping/building its 440 KB
         // string in the client bundle just to calculate a version hash.

@@ -10,6 +10,7 @@
     "dev": "next dev -p 4000",
     "prebuild": "node scripts/gen-home-styles.mjs && node scripts/gen-runtime-catalog.mjs && node scripts/gen-hero-manifest.mjs && node scripts/verify-pet-companion-assets.mjs && node scripts/verify-tryon-model.mjs && node scripts/sync-tryon-runtime.mjs",
     "build": "next build",
+    "postbuild": "node scripts/prepare-desktop-hover.mjs",
     "start": "next start",
     "lint": "eslint",
     "pretest": "node scripts/gen-runtime-catalog.mjs",
