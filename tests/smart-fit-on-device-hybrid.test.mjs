@@ -133,8 +133,11 @@ test("native projects bind the same digest to NNAPI and Core ML providers", asyn
     assert.match(ios, /modelDigest/);
     assert.match(ios, /CGImageSourceCreateThumbnailAtIndex/);
     assert.match(project, /relativePath = OnnxRuntime/);
-    assert.match(iosRuntime, /pod-archive-onnxruntime-c-1\.24\.2\.zip/);
-    assert.match(iosRuntime, /f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54/);
+    assert.match(iosRuntime, /Artifacts\/onnxruntime\.xcframework\.zip/);
+    const iosPrepare = await source("scripts/prepare-ios-onnxruntime.py");
+    assert.match(nativePrepare, /prepare-ios-onnxruntime\.py/);
+    assert.match(iosPrepare, /microsoft\.ml\.onnxruntime\.1\.24\.2\.nupkg/);
+    assert.match(iosPrepare, /a161fe8628ed3bf8d97915bd34063fe115f58a1b9b0f4f0baec78c62487ac3ee/);
     assert.match(bridge, /registerPlugin<OnDeviceTryOnPlugin>/);
     assert.match(nativePrepare, /"ai\/tryon"/);
 });

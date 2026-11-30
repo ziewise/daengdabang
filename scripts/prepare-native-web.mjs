@@ -10,12 +10,16 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { resolveAndroidVersion } from "./android-release-version.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDirectory, "..");
 const exportRoot = path.join(projectRoot, "out");
 const nativeRoot = path.join(projectRoot, "native", "www");
+if (process.platform === "darwin") {
+    execFileSync("python3", [path.join(scriptDirectory, "prepare-ios-onnxruntime.py")], { stdio: "inherit" });
+}
 
 const bundledRoutes = [
     "app",

@@ -103,3 +103,4 @@ public/images/products/catalog/**/colors/*.png
 
 # 색상 칩 분할 작업 산출물(미리보기/샘플)
 data/chips_*.png
+/ios/App/OnnxRuntime/Artifacts/
