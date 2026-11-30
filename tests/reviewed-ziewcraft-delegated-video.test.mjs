@@ -122,6 +122,17 @@ test('actual owner-delegated AI receipts activate exact product video bytes with
     }
 });
 
+test('the corrected Everest bed cover title remains bound to its reviewed SKU and imagery', () => {
+    const f = fixture('rw_everest_coat_25fw');
+    assert.equal(f.product.raw.name, '러프웨어 마운틴 에베레스트 인슐레이티드 도그 침대 커버 (2025FW)');
+    assert.equal(valid(f.product, f.records), true);
+    for (const [key, changed] of Object.entries({ name: 'Another cover', image: '/other.png', supplierGoodsNo: '1000001288' })) {
+        const copy = structuredClone(f.product);
+        copy.raw[key] = changed;
+        assert.equal(valid(copy, f.records), false, key);
+    }
+});
+
 test('the reviewed Everest bed retains its complete dog-using video and exact review scope', () => {
     const f = fixture('rw_everest_coat');
     f.product.subcategory = 'bed';
