@@ -16085,6 +16085,106 @@
           "fulfillment": "supplier_request"
         }
       ]
+    },
+    "soopa_dental_bananapeanut": {
+      "sourceDate": "2026-11-30",
+      "options": [
+        {
+          "color": "",
+          "size": "",
+          "availability": "unknown",
+          "fulfillment": "supplier_request"
+        }
+      ],
+      "status": "unverified"
+    },
+    "soopa_healthybites_bananapeanut": {
+      "sourceDate": "2026-11-30",
+      "options": [
+        {
+          "color": "",
+          "size": "",
+          "availability": "unknown",
+          "fulfillment": "supplier_request"
+        }
+      ],
+      "status": "unverified"
+    },
+    "ot_beastmojo_harness": {
+      "sourceDate": "2026-11-30",
+      "options": [
+        {
+          "color": "블랙",
+          "size": "XXS",
+          "availability": "sold_out",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "블랙",
+          "size": "XS",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "코요태브라운",
+          "size": "XXS",
+          "availability": "sold_out",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "코요태브라운",
+          "size": "XS",
+          "availability": "sold_out",
+          "fulfillment": "supplier_request"
+        }
+      ]
+    },
+    "packt_endeavor_leash_3m": {
+      "sourceDate": "2026-11-30",
+      "options": [
+        {
+          "color": "오션",
+          "size": "",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "크림슨",
+          "size": "",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "워터멜론",
+          "size": "",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "프로스트",
+          "size": "",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "탠저린",
+          "size": "",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "미드나잇",
+          "size": "",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        },
+        {
+          "color": "플럼",
+          "size": "",
+          "availability": "available",
+          "fulfillment": "supplier_request"
+        }
+      ]
     }
   }
 }

@@ -11742,5 +11742,81 @@
       2,
       5
     ]
+  },
+  "soopa_dental_bananapeanut": {
+    "summary": "바나나와 땅콩버터를 사용한 그레인프리 강아지 간식입니다. 씹을 수 있는 길쭉한 스틱을 한 봉지에 담았습니다.",
+    "features": [],
+    "specifications": [
+      "중량 100g",
+      "단품 1봉"
+    ],
+    "composition": [],
+    "usage": [],
+    "care": [],
+    "cautions": [],
+    "sourceUrl": "https://soopapets.com/products/banana-peanut-butter-dental-sticks",
+    "sourceTitle": "Soopa Banana & Peanut Butter Dental Sticks (100 g)",
+    "sourceLabel": "Soopa 공식 상품 정보",
+    "sourceEvidenceSha256": "74fe3ac4bb6e26ff30bcb18e65afb2b01f4663047b8945c9070962e3c225ef9c",
+    "visualDetailIndices": [
+      0
+    ]
+  },
+  "soopa_healthybites_bananapeanut": {
+    "summary": "바나나와 땅콩버터를 사용한 그레인프리 강아지 간식입니다. 훈련이나 산책 중 보상으로 주기 좋은 한입 크기 간식입니다.",
+    "features": [],
+    "specifications": [
+      "중량 50g",
+      "단품 1봉"
+    ],
+    "composition": [],
+    "usage": [],
+    "care": [],
+    "cautions": [],
+    "sourceUrl": "https://soopapets.com/products/banana-peanut-butter-healthy-bites",
+    "sourceTitle": "Soopa Banana & Peanut Butter Healthy Bites (50 g)",
+    "sourceLabel": "Soopa 공식 상품 정보",
+    "sourceEvidenceSha256": "7412451c3f2be1ab3010d0922807bf10426078fd669544179ab2eab78dda670c",
+    "visualDetailIndices": [
+      0
+    ]
+  },
+  "ot_beastmojo_harness": {
+    "summary": "작은 반려견의 몸에 맞춰 끈 길이를 조절할 수 있는 나일론 하네스입니다. 가슴 앞쪽에는 플리스 패딩이 있고 등에는 손잡이와 리드줄 연결 고리가 있습니다.",
+    "features": [],
+    "specifications": [
+      "소재 1000D 나일론",
+      "가슴둘레 XXS 33–46cm, XS 38–56cm",
+      "중성 세제로 손세탁 후 자연 건조"
+    ],
+    "composition": [],
+    "usage": [],
+    "care": [],
+    "cautions": [],
+    "sourceUrl": "https://doggear.onetigris.com/products/beast-mojo-tactical-dog-harness",
+    "sourceTitle": "OneTigris BEAST MOJO Small K9 Harness",
+    "sourceLabel": "OneTigris 공식 상품 정보",
+    "sourceEvidenceSha256": "cd96bf103d0a5577bad5ce99fb4149ac832941471f677c563769ef39c4d83f4d",
+    "visualDetailIndices": [
+      0,
+      1
+    ]
+  },
+  "packt_endeavor_leash_3m": {
+    "summary": "미국에서 만든 팩트 엔데버 방수 리드줄입니다. 길이 3m이며 클립으로 목줄이나 하네스에 연결합니다.",
+    "features": [],
+    "specifications": [
+      "길이 3m",
+      "제조국 미국"
+    ],
+    "composition": [],
+    "usage": [],
+    "care": [],
+    "cautions": [],
+    "sourceUrl": "http://www.jskglobalbiz.co.kr/goods/goods_view.php?goodsNo=1000000881",
+    "sourceTitle": "PACKT Endeavor All-Terrain Waterproof Leash, 3 m",
+    "sourceLabel": "JSK GLOBAL 공급사 상품 정보",
+    "sourceEvidenceSha256": "7aa0300e495a48c0711a5b315fcc44b28dc45621b6de033da53c4c7a640c3f48",
+    "visualDetailIndices": []
   }
 }
