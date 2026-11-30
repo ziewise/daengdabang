@@ -19669,5 +19669,50 @@
     "videoReviewClass": null,
     "videoTrimIdentity": null,
     "videoDeliveryCommit": "3d19439f2870960bdf2756cc4c5e1774e6591d1a"
+  },
+  "soopa_dental_bananapeanut": {
+    "video": "/images/products/catalog/soopa_dental_bananapeanut/videos/ee144d50f5806cdf6506e9a91cc70c7bf1bc77771ba70dadb1476dd212105b48/hover.mp4",
+    "videoProvider": "ziewcraft",
+    "videoQuality": "approved_product_contents",
+    "videoJobId": "0323a0773bda79ee10b5d10f85ece22c",
+    "videoZiewcraftIdentity": {
+      "kind": "ziewcraft_owner_delegated_ai.v1",
+      "jobId": "0323a0773bda79ee10b5d10f85ece22c",
+      "reviewId": "d1bc3f8798b2c9d7c052b5b90ddaefdf",
+      "policyId": "ddb-owner-ai-qa-20260911-v1",
+      "finalSha256": "ee144d50f5806cdf6506e9a91cc70c7bf1bc77771ba70dadb1476dd212105b48",
+      "seconds": 4,
+      "source": {
+        "no": 477,
+        "folder": "soopa_dental_bananapeanut",
+        "name": "수파 바나나 & 땅콩버터 덴탈스틱 100g",
+        "brandEn": "Soopa",
+        "isFood": true,
+        "image": "/images/products/catalog/soopa_dental_bananapeanut/soopa_dental_bananapeanut.webp",
+        "sourceUrl": "https://soopapetskorea.com/product/detail.html?product_no=20",
+        "gallery": [],
+        "details": [
+          "/images/products/catalog/soopa_dental_bananapeanut/details/official-visual-1.webp"
+        ]
+      },
+      "artifact": {
+        "artifact_id": "061ab2b9fc7d944eb385684f8379d036",
+        "sha256": "ee144d50f5806cdf6506e9a91cc70c7bf1bc77771ba70dadb1476dd212105b48"
+      },
+      "scopeId": "a141e0bdb0ddc011bd585b49ba2f93587b6dd3363c964c5b68d14c0487d2cb2c",
+      "scopeRegistrationSha256": "68d99a9c1f6a3aa5f7ea343d2db566e4690858d8a8cc53fc5816aabcd652d850",
+      "aiEvidenceSha256": "8e4b7f511ec769e0dbb8928369286b6513e857599de5a48d6942c34628bb4b9e",
+      "receiptSha256": "728331528f3d19eec281dc1c807b1b65400fe62a0e03c3402f50ee9a5da81114",
+      "eligibilitySha256": "de119eacbdd3849155ee4a49cac4d57578bb9df02c0ec82366af4142f26ef0ef",
+      "evidenceManifestSha256": "a31a8c946f18436c85c47ed721cca209f71bce5343784f7a5c692ef6e11bab52"
+    },
+    "videoReviewSha256": "7f0dffccca27ef6470c13073550bac05c0df82abec53e9d42bc421bf50bd32f6",
+    "videoPlaybackMode": "once_hold_last_frame",
+    "videoDelivery": "jsdelivr_commit_cdn",
+    "videoGenerationIdentity": null,
+    "videoEditIdentity": null,
+    "videoReviewClass": null,
+    "videoTrimIdentity": null,
+    "videoDeliveryCommit": "f332ba4908e73e05ec4f612c772c5d3f252610fd"
   }
 }

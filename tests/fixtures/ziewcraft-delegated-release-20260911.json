@@ -1394,5 +1394,9 @@
   "soopa_healthybites_bananapeanut": {
     "productId": "p_478",
     "sha256": "2619df1d9abe5e4c9fe4965a90454ec87b9c8712228a4161eee1c7cd78dd416a"
+  },
+  "soopa_dental_bananapeanut": {
+    "productId": "p_477",
+    "sha256": "ee144d50f5806cdf6506e9a91cc70c7bf1bc77771ba70dadb1476dd212105b48"
   }
 }
