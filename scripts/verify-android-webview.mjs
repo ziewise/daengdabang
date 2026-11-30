@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { closeSync, openSync } from "node:fs";
 
 const devtoolsEndpoint = "http://127.0.0.1:9222/json";
 // 2026-10-18: 앱은 /app/index.html 로 시작한 뒤 앱 틀(AppShell)이 새 앱 홈(/app/home-1/)으로 보낸다.
@@ -128,10 +128,14 @@ async function verifyPetCompanion(socket) {
 }
 
 async function verifyShoppingMedia(socket) {
-    const screenshot = (name) => writeFileSync(
-        `android/app/build/outputs/apk/debug/app-debug-${name}.png`,
-        execFileSync("adb", ["exec-out", "screencap", "-p"]),
-    );
+    const screenshot = (name) => {
+        const file = openSync(`android/app/build/outputs/apk/debug/app-debug-${name}.png`, "w");
+        try {
+            execFileSync("adb", ["exec-out", "screencap", "-p"], { stdio: ["ignore", file, "inherit"], timeout: 15000 });
+        } finally {
+            closeSync(file);
+        }
+    };
     const posterLoaded = await evaluateDocument(socket, `new Promise(resolve => {
         window.scrollTo({top: 0, behavior: 'instant'});
         const image = new Image();
@@ -279,9 +283,15 @@ async function verifyOnDemandInference(socket) {
 
 let lastState;
 let lastError;
+const appPid = () => execFileSync("adb", ["shell", "pidof", "com.daengdabang.app"], { encoding: "utf8", timeout: 5000 }).trim();
+const initialPid = appPid();
+if (!/^\d+$/.test(initialPid)) throw new Error("Expected a running DaengDaBang app process");
+let reconnects = 0;
+let returnToHome = false;
 
 for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
     let socket;
+    let testingFeatures = false;
     try {
         const targets = await fetch(devtoolsEndpoint).then((response) => {
             if (!response.ok) throw new Error(`DevTools target request failed (${response.status}).`);
@@ -292,6 +302,13 @@ for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
 
         socket = await connect(target.webSocketDebuggerUrl);
         lastState = await evaluateDocument(socket);
+        if (returnToHome && new URL(lastState.url).origin === "https://localhost") {
+            returnToHome = false;
+            await evaluateDocument(socket, 'setTimeout(() => location.replace("/app/home-1/"), 0); true');
+            socket.close();
+            await delay(1000);
+            continue;
+        }
 
         if (
             lastState?.readyState === "complete"
@@ -302,6 +319,7 @@ for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
             && lastState.tabInteractive
             && Number.isFinite(lastState.nativeInteractiveMs)
         ) {
+            testingFeatures = true;
             lastState.companion = await verifyPetCompanion(socket);
             lastState.permissionBridges = await verifyPermissionBridges(socket);
             lastState.media = await verifyShoppingMedia(socket);
@@ -312,8 +330,20 @@ for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
         }
         socket.close();
     } catch (error) {
+        const disconnected = socket && socket.readyState !== WebSocket.OPEN;
         socket?.close();
         lastError = error;
+        if (testingFeatures) {
+            // An ADB reconnect drops port forwarding while the original app keeps running.
+            // Replay every check on that same PID. Propagate application failures immediately.
+            if (!disconnected || reconnects >= 2) throw error;
+            execFileSync("adb", ["wait-for-device"], { timeout: 10000 });
+            if (appPid() !== initialPid) throw new Error("App process changed during WebView validation", { cause: error });
+            execFileSync("adb", ["forward", "tcp:9222", `localabstract:webview_devtools_remote_${initialPid}`], { timeout: 5000 });
+            reconnects++;
+            returnToHome = true;
+            process.stderr.write("Restored WebView port forwarding. Repeating full app checks.\n");
+        }
     }
 
     await delay(1_000);
