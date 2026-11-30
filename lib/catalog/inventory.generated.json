@@ -16093,7 +16093,7 @@
           "color": "",
           "size": "",
           "availability": "unknown",
-          "fulfillment": "supplier_request"
+          "fulfillment": null
         }
       ],
       "status": "unverified"
@@ -16105,7 +16105,7 @@
           "color": "",
           "size": "",
           "availability": "unknown",
-          "fulfillment": "supplier_request"
+          "fulfillment": null
         }
       ],
       "status": "unverified"
@@ -16117,7 +16117,7 @@
           "color": "블랙",
           "size": "XXS",
           "availability": "sold_out",
-          "fulfillment": "supplier_request"
+          "fulfillment": null
         },
         {
           "color": "블랙",
@@ -16129,13 +16129,13 @@
           "color": "코요태브라운",
           "size": "XXS",
           "availability": "sold_out",
-          "fulfillment": "supplier_request"
+          "fulfillment": null
         },
         {
           "color": "코요태브라운",
           "size": "XS",
           "availability": "sold_out",
-          "fulfillment": "supplier_request"
+          "fulfillment": null
         }
       ]
     },

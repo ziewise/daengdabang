@@ -97,7 +97,7 @@ test("all manufacturer stories expose safe visual-detail image selections", asyn
     const raw = JSON.parse(await readFile(new URL("../lib/catalog/raw.json", import.meta.url), "utf8"));
     const byFolder = new Map(raw.map((row) => [row.folder, row]));
 
-    assert.equal(Object.keys(generated).length, 249);
+    assert.equal(Object.keys(generated).length, 253);
     for (const [folder, content] of Object.entries(generated)) {
         const row = byFolder.get(folder);
         assert.ok(row, `${folder} must exist in the catalog`);

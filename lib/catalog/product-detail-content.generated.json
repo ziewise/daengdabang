@@ -11745,7 +11745,10 @@
   },
   "soopa_dental_bananapeanut": {
     "summary": "바나나와 땅콩버터를 사용한 그레인프리 강아지 간식입니다. 씹을 수 있는 길쭉한 스틱을 한 봉지에 담았습니다.",
-    "features": [],
+    "features": [
+      "바나나·땅콩버터 식물성 레시피",
+      "곡물을 사용하지 않은 씹는 스틱"
+    ],
     "specifications": [
       "중량 100g",
       "단품 1봉"
@@ -11764,7 +11767,10 @@
   },
   "soopa_healthybites_bananapeanut": {
     "summary": "바나나와 땅콩버터를 사용한 그레인프리 강아지 간식입니다. 훈련이나 산책 중 보상으로 주기 좋은 한입 크기 간식입니다.",
-    "features": [],
+    "features": [
+      "작은 꽃 모양의 훈련 보상 간식",
+      "바나나·땅콩버터를 사용한 그레인프리 레시피"
+    ],
     "specifications": [
       "중량 50g",
       "단품 1봉"
@@ -11783,7 +11789,10 @@
   },
   "ot_beastmojo_harness": {
     "summary": "작은 반려견의 몸에 맞춰 끈 길이를 조절할 수 있는 나일론 하네스입니다. 가슴 앞쪽에는 플리스 패딩이 있고 등에는 손잡이와 리드줄 연결 고리가 있습니다.",
-    "features": [],
+    "features": [
+      "몸에 맞게 조절하는 스트랩",
+      "앞가슴 플리스 패딩과 등 손잡이"
+    ],
     "specifications": [
       "소재 1000D 나일론",
       "가슴둘레 XXS 33–46cm, XS 38–56cm",
@@ -11804,7 +11813,10 @@
   },
   "packt_endeavor_leash_3m": {
     "summary": "미국에서 만든 팩트 엔데버 방수 리드줄입니다. 길이 3m이며 클립으로 목줄이나 하네스에 연결합니다.",
-    "features": [],
+    "features": [
+      "방수 스트랩",
+      "손잡이 옆 링과 리드줄 클립"
+    ],
     "specifications": [
       "길이 3m",
       "제조국 미국"
@@ -11813,9 +11825,9 @@
     "usage": [],
     "care": [],
     "cautions": [],
-    "sourceUrl": "http://www.jskglobalbiz.co.kr/goods/goods_view.php?goodsNo=1000000881",
+    "sourceUrl": "https://cdn-saas-web-223-244.cdn-nhncommerce.com/jsk2015_godomall_com/data/editor/goods/210618/Endevor-Leash_20210618_145146.jpg",
     "sourceTitle": "PACKT Endeavor All-Terrain Waterproof Leash, 3 m",
-    "sourceLabel": "JSK GLOBAL 공급사 상품 정보",
+    "sourceLabel": "JSK GLOBAL 공식 상품 정보",
     "sourceEvidenceSha256": "7aa0300e495a48c0711a5b315fcc44b28dc45621b6de033da53c4c7a640c3f48",
     "visualDetailIndices": []
   }

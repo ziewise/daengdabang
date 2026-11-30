@@ -233,11 +233,11 @@ test('generated contract covers only public metadata and resolver mirrors every 
         }
     }
     for(const folder of currentFolders)assert.ok(document.products[folder],`supplier inventory missing: ${folder}`);
-    assert.equal(Object.keys(document.products).length,220+40);
+    assert.equal(Object.keys(document.products).length,220+40+4);
     // Live observations may change availability, but cannot add or lose an
     // exact selectable combination or change the supplier fulfillment policy.
     assert.equal(observed.current.available,observed.current.supplier_request);
     assert.equal(observed.current.available+observed.current.sold_out+observed.current.unknown,1920);
-    assert.deepEqual(observed.legacy,{available:374,sold_out:59,unknown:117,supplier_request:216});
+    assert.deepEqual(observed.legacy,{available:382,sold_out:62,unknown:119,supplier_request:224});
     assert.doesNotMatch(JSON.stringify(document),/sourceWorkbook|sourceMarker|internalStock|costPrice|[A-Z]:\\/);
 });

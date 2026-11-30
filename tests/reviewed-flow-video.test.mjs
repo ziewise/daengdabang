@@ -41,7 +41,9 @@ test("the reviewed Flow list matches the exact separately approved release snaps
     }
     for (const row of raw.filter((item) => !baselineIds.has(item.no))) {
         assert.equal(baselineFolders.has(row.folder), false, `${row.folder} supplier addition cannot reuse a reviewed product folder`);
-        assert.equal(row.supplierCatalogSource, "jsk_approved_account", `${row.folder} is an approved supplier addition`);
+        const reviewedDistributors = new Map([[477, "soopa_dental_bananapeanut"], [478, "soopa_healthybites_bananapeanut"], [479, "ot_beastmojo_harness"], [480, "packt_endeavor_leash_3m"]]);
+        if (reviewedDistributors.has(row.no)) assert.equal(row.folder, reviewedDistributors.get(row.no));
+        assert.equal(row.supplierCatalogSource, reviewedDistributors.has(row.no) ? "operator_reviewed_distributor" : "jsk_approved_account", `${row.folder} is an approved supplier addition`);
         assert.deepEqual(Object.keys(row).filter((key) => key.startsWith("video")), [], `${row.folder} supplier import cannot create a video approval`);
     }
     for (const [folder, approval] of Object.entries(expected.approvedFlow)) {
