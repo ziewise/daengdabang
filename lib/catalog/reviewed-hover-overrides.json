@@ -19663,10 +19663,11 @@
     },
     "videoReviewSha256": "c1f951c972acd9a9082a67c318d70c0fd3728bc73a492db5c34a31312379a170",
     "videoPlaybackMode": "once_hold_last_frame",
-    "videoDelivery": "same_origin",
+    "videoDelivery": "jsdelivr_commit_cdn",
     "videoGenerationIdentity": null,
     "videoEditIdentity": null,
     "videoReviewClass": null,
-    "videoTrimIdentity": null
+    "videoTrimIdentity": null,
+    "videoDeliveryCommit": "3d19439f2870960bdf2756cc4c5e1774e6591d1a"
   }
 }
