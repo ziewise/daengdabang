@@ -1724,7 +1724,7 @@
     "isWalk": true,
     "isFood": false,
     "isHygiene": false,
-    "name": "러프웨어 마운틴 에베레스트 인슐레이티드 도그 코트 커버 (2025FW)",
+    "name": "러프웨어 마운틴 에베레스트 인슐레이티드 도그 침대 커버 (2025FW)",
     "priceText": "121,000원",
     "priceNum": 121000,
     "categorizeNote": "보온·패딩·니트·스노우 키워드",
@@ -5187,7 +5187,7 @@
     "supplierCatalogSource": "jsk_approved_account",
     "supplierCatalogObservedAt": "2026-09-08T08:42:39.220Z",
     "availability": "sold_out",
-    "recommendable": true,
+    "recommendable": false,
     "operatorReviewedHold": false,
     "gallery": [
       "https://godomall-storage.cdn-nhncommerce.com/4e7351c74dc6924932558247413b69d2/goods/1000001113/image/detail/1000001113_detail_16.jpg",
@@ -5763,7 +5763,7 @@
     "supplierCatalogSource": "jsk_approved_account",
     "supplierCatalogObservedAt": "2026-09-08T08:42:39.220Z",
     "availability": "sold_out",
-    "recommendable": true,
+    "recommendable": false,
     "operatorReviewedHold": false,
     "gallery": [
       "https://godomall-storage.cdn-nhncommerce.com/4e7351c74dc6924932558247413b69d2/goods/1000001124/image/detail/1000001124_detail_138.jpg",
@@ -7558,7 +7558,10 @@
     },
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-photo-20260903-4cc9e72e42f5"
+    "videoJobId": "hover-photo-20260903-4cc9e72e42f5",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 107,
@@ -8900,7 +8903,9 @@
     "detailImage": "/images/products/catalog/canagan_dog_salmon_6kg/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/canagan_dog_salmon_6kg/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 130,
@@ -9169,7 +9174,10 @@
     "detailImage": "/images/products/catalog/hugo_icecream_salmon/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/hugo_icecream_salmon/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 137,
@@ -9267,7 +9275,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/dangcream_strawberry/details/2.webp"
+    "detailImage": "/images/products/catalog/dangcream_strawberry/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 139,
@@ -9393,7 +9403,10 @@
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/bm_kibble_9kg/details/2.webp",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-72738c54aacc"
+    "videoJobId": "hover-static72-20260903-72738c54aacc",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 141,
@@ -9427,7 +9440,10 @@
     "detailImage": "/images/products/catalog/bm_wet_100g_3/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-photo-20260903-9d33aa0f0b0d"
+    "videoJobId": "hover-photo-20260903-9d33aa0f0b0d",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 142,
@@ -10339,7 +10355,10 @@
     "detailImage": "/images/products/catalog/id_treat_sturgeon/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-3e6d4d5914df"
+    "videoJobId": "hover-static72-20260903-3e6d4d5914df",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 152,
@@ -10373,7 +10392,10 @@
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/id_treat_sardine/details/2.webp",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-63e8c990f7a2"
+    "videoJobId": "hover-static72-20260903-63e8c990f7a2",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 153,
@@ -10405,7 +10427,10 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/id_treat_guineafowl/details/2.webp"
+    "detailImage": "/images/products/catalog/id_treat_guineafowl/details/2.webp",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 154,
@@ -11732,7 +11757,10 @@
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/sk_ft_working30_15kg/details/2.webp",
-    "detailImageLabels": {}
+    "detailImageLabels": {},
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 180,
@@ -11765,7 +11793,10 @@
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/sk_ft_working26_15kg/details/2.webp",
-    "detailImageLabels": {}
+    "detailImageLabels": {},
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 181,
@@ -11798,7 +11829,10 @@
     "detailImageLabels": {},
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-ddb6248838ab"
+    "videoJobId": "hover-static72-20260903-ddb6248838ab",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 182,
@@ -11845,7 +11879,10 @@
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/sk_ft_puppy_pate_390g/details/2.webp",
-    "detailImageLabels": {}
+    "detailImageLabels": {},
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 183,
@@ -11878,7 +11915,10 @@
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/sk_ft_maintenance_15kg/details/2.webp",
-    "detailImageLabels": {}
+    "detailImageLabels": {},
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 184,
@@ -11911,7 +11951,10 @@
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/sk_ft_chicken_pate_390g/details/2.webp",
-    "detailImageLabels": {}
+    "detailImageLabels": {},
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 185,
@@ -11944,7 +11987,10 @@
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/sk_ft_chickenrice_15kg/details/2.webp",
-    "detailImageLabels": {}
+    "detailImageLabels": {},
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 186,
@@ -11987,7 +12033,9 @@
       "/images/products/catalog/nd_feelgood_wf/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_wf/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_wf/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 187,
@@ -12030,7 +12078,9 @@
       "/images/products/catalog/nd_feelgood_tc/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_tc/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_tc/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 188,
@@ -12097,7 +12147,9 @@
       "/images/products/catalog/nd_feelgood_sl/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_sl/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_sl/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 189,
@@ -12140,7 +12192,9 @@
       "/images/products/catalog/nd_feelgood_s/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_s/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_s/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 190,
@@ -12183,7 +12237,9 @@
       "/images/products/catalog/nd_feelgood_p/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_p/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_p/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 191,
@@ -12226,7 +12282,9 @@
       "/images/products/catalog/nd_feelgood_c/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_c/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_feelgood_c/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 192,
@@ -12288,7 +12346,10 @@
       "/images/products/catalog/nd_purely_sw/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_purely_sw/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_purely_sw/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 193,
@@ -12350,7 +12411,10 @@
       "/images/products/catalog/nd_purely_bc/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_purely_bc/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/nd_purely_bc/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 194,
@@ -12638,7 +12702,9 @@
     },
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-photo-20260903-facb59633a6b"
+    "videoJobId": "hover-photo-20260903-facb59633a6b",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 199,
@@ -12681,7 +12747,9 @@
     },
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-photo-20260903-84ed4f96816f"
+    "videoJobId": "hover-photo-20260903-84ed4f96816f",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 200,
@@ -14179,7 +14247,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_dental_bananapumpkin/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_dental_bananapumpkin/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 230,
@@ -14218,7 +14288,9 @@
     "detailImage": "/images/products/catalog/soopa_dental_appleblueberry/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/soopa_dental_appleblueberry/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 231,
@@ -14327,7 +14399,9 @@
     "detailImage": "/images/products/catalog/soopa_healthybites_appleblueberry/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/soopa_healthybites_appleblueberry/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 232,
@@ -14811,7 +14885,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_stroller_fs1617/details/2.webp"
+    "detailImage": "/images/products/catalog/iby_stroller_fs1617/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 238,
@@ -14844,7 +14920,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_stroller_fs1616/details/2.webp"
+    "detailImage": "/images/products/catalog/iby_stroller_fs1616/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 239,
@@ -14876,7 +14954,9 @@
     "detailImage": "/images/products/catalog/iby_stroller_fs1670/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-d0e73078e1e5"
+    "videoJobId": "hover-static72-20260903-d0e73078e1e5",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 240,
@@ -14909,7 +14989,9 @@
     "detailImage": "/images/products/catalog/iby_bed_fb2011/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-4d38bcd639f5"
+    "videoJobId": "hover-static72-20260903-4d38bcd639f5",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 241,
@@ -14942,7 +15024,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_bed_fb2292/details/2.webp"
+    "detailImage": "/images/products/catalog/iby_bed_fb2292/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 242,
@@ -14974,7 +15058,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_backpack_fc1752/details/2.webp"
+    "detailImage": "/images/products/catalog/iby_backpack_fc1752/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 243,
@@ -15084,7 +15170,10 @@
     "detailImage": "/images/products/catalog/annapet_wine/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-ad85333475af"
+    "videoJobId": "hover-static72-20260903-ad85333475af",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 246,
@@ -15120,7 +15209,10 @@
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/annapet_soju/details/2.webp",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-4ac4ac0dab97"
+    "videoJobId": "hover-static72-20260903-4ac4ac0dab97",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 247,
@@ -15162,7 +15254,9 @@
     },
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-photo-20260903-a11da77aa287"
+    "videoJobId": "hover-photo-20260903-a11da77aa287",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 248,
@@ -15195,7 +15289,10 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_backpack_fc2131/details/3.webp"
+    "detailImage": "/images/products/catalog/iby_backpack_fc2131/details/3.webp",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 249,
@@ -15236,7 +15333,9 @@
       "/images/products/catalog/iby_backpack_fc2106/details/official-visual-01.webp": "제조사 공식 제품 이미지"
     },
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-photo-20260903-103eb5c5fc80"
+    "videoJobId": "hover-photo-20260903-103eb5c5fc80",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 250,
@@ -15281,7 +15380,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_backpack_fc1705/details/2.webp"
+    "detailImage": "/images/products/catalog/iby_backpack_fc1705/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 251,
@@ -15322,7 +15423,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_trailer_fs2080/details/3.webp"
+    "detailImage": "/images/products/catalog/iby_trailer_fs2080/details/3.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 252,
@@ -15367,7 +15470,9 @@
     "detailImage": "/images/products/catalog/iby_stroller_fs2180/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/iby_stroller_fs2180/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 253,
@@ -15406,7 +15511,9 @@
     "detailImage": "/images/products/catalog/iby_stroller_fs2011/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/iby_stroller_fs2011/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 254,
@@ -15441,7 +15548,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_stroller_fs2191/details/2.webp"
+    "detailImage": "/images/products/catalog/iby_stroller_fs2191/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 255,
@@ -15480,7 +15589,9 @@
     "detailImage": "/images/products/catalog/iby_wagon_fs1880/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/iby_wagon_fs1880/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 256,
@@ -15513,7 +15624,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/iby_stroller_fs2102/details/3.webp"
+    "detailImage": "/images/products/catalog/iby_stroller_fs2102/details/3.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 257,
@@ -15846,7 +15959,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/aff_santa_pocket/details/2.webp"
+    "detailImage": "/images/products/catalog/aff_santa_pocket/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 266,
@@ -15991,7 +16106,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/aff_donut_original_brown/details/2.webp"
+    "detailImage": "/images/products/catalog/aff_donut_original_brown/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 270,
@@ -16026,7 +16143,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/aff_donut_original_pink/details/2.webp"
+    "detailImage": "/images/products/catalog/aff_donut_original_pink/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 271,
@@ -16063,7 +16182,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/aff_donut_original_gray/details/2.webp"
+    "detailImage": "/images/products/catalog/aff_donut_original_gray/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 272,
@@ -16764,7 +16885,10 @@
       "/images/products/catalog/polkadog_haddockskin_453g/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/polkadog_haddockskin_453g/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/polkadog_haddockskin_453g/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 285,
@@ -16807,7 +16931,10 @@
       "/images/products/catalog/polkadog_henpenny_biscuit_142g/details/official-visual-03.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/polkadog_henpenny_biscuit_142g/details/official-visual-04.webp": "제조사 공식 제품 이미지",
       "/images/products/catalog/polkadog_henpenny_biscuit_142g/details/official-visual-05.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 286,
@@ -16843,7 +16970,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_chew_3set/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_chew_3set/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 287,
@@ -16884,7 +17013,9 @@
     "detailImage": "/images/products/catalog/soopa_dental_6set/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-119eec509de3"
+    "videoJobId": "hover-static72-20260903-119eec509de3",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 288,
@@ -16926,7 +17057,9 @@
     "detailImage": "/images/products/catalog/soopa_chew_coconut/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-1b40203068ce"
+    "videoJobId": "hover-static72-20260903-1b40203068ce",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 289,
@@ -16965,7 +17098,9 @@
     "detailImage": "/images/products/catalog/soopa_chew_sweetpotato/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/soopa_chew_sweetpotato/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 290,
@@ -17002,7 +17137,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_chew_papaya/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_chew_papaya/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 291,
@@ -17038,7 +17175,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_dental_kaleapple/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_dental_kaleapple/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 292,
@@ -17077,7 +17216,9 @@
     "detailImage": "/images/products/catalog/soopa_dental_coconutchia/details/2.webp",
     "gallery": [
       "/images/products/catalog/soopa_dental_coconutchia/references/6ea6574da9befdc92eef99d73e850a342fd5329ec75d48ebbb00f7a331449d46.png"
-    ]
+    ],
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 293,
@@ -17114,7 +17255,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_dental_cranberrysweetpotato/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_dental_cranberrysweetpotato/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 294,
@@ -17156,7 +17299,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_dental_carrotpumpkin/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_dental_carrotpumpkin/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 295,
@@ -17193,7 +17338,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_healthybites_cranberrysweetpotato/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_healthybites_cranberrysweetpotato/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 296,
@@ -17235,7 +17382,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_healthybites_carrotpumpkin/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_healthybites_carrotpumpkin/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 297,
@@ -17271,7 +17420,9 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/soopa_healthybites_kaleapple/details/2.webp"
+    "detailImage": "/images/products/catalog/soopa_healthybites_kaleapple/details/2.webp",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 298,
@@ -17310,7 +17461,9 @@
     "detailImage": "/images/products/catalog/soopa_healthybites_coconutchia/details/official-visual-01.webp",
     "detailImageLabels": {
       "/images/products/catalog/soopa_healthybites_coconutchia/details/official-visual-01.webp": "제조사 공식 제품 이미지"
-    }
+    },
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 299,
@@ -17355,7 +17508,9 @@
     "detailImage": "/images/products/catalog/soopa_healthybites_bananapumpkin/details/2.webp",
     "legacyProductIds": [
       "p_300"
-    ]
+    ],
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 301,
@@ -17467,7 +17622,9 @@
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/sweetpet_icecream_strawberry/details/2.webp",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-f3496bb89854"
+    "videoJobId": "hover-static72-20260903-f3496bb89854",
+    "availability": "sold_out",
+    "recommendable": false
   },
   {
     "no": 302,
@@ -18021,7 +18178,10 @@
     },
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-photo-20260903-b61ea015ee6d"
+    "videoJobId": "hover-photo-20260903-b61ea015ee6d",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 316,
@@ -18137,7 +18297,10 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/joaru_perfume_cashmere/details/2.webp"
+    "detailImage": "/images/products/catalog/joaru_perfume_cashmere/details/2.webp",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 318,
@@ -18180,7 +18343,10 @@
     "detailImage": "/images/products/catalog/joaru_perfume_lilac/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-e52e8fe26532"
+    "videoJobId": "hover-static72-20260903-e52e8fe26532",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 319,
@@ -18211,7 +18377,10 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/joaru_perfume_cotton/details/2.webp"
+    "detailImage": "/images/products/catalog/joaru_perfume_cotton/details/2.webp",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 320,
@@ -18271,7 +18440,10 @@
     "detailImage": "/images/products/catalog/joaru_perfume_daisy/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-4a524c515236"
+    "videoJobId": "hover-static72-20260903-4a524c515236",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 321,
@@ -18303,7 +18475,10 @@
     "detailImage": "/images/products/catalog/id_treat_trout/details/2.webp",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-52eb866efe8e"
+    "videoJobId": "hover-static72-20260903-52eb866efe8e",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 322,
@@ -18335,7 +18510,10 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/id_treat_duck/details/2.webp"
+    "detailImage": "/images/products/catalog/id_treat_duck/details/2.webp",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 323,
@@ -18367,7 +18545,10 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/id_treat_turkey/details/2.webp"
+    "detailImage": "/images/products/catalog/id_treat_turkey/details/2.webp",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 324,
@@ -18410,7 +18591,10 @@
     "videoCacheBust": "path_versioned_20260616_1536",
     "videoDelivery": "jsdelivr_commit_cdn",
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
-    "detailImage": "/images/products/catalog/id_treat_chicken/details/2.webp"
+    "detailImage": "/images/products/catalog/id_treat_chicken/details/2.webp",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 325,
@@ -18457,7 +18641,10 @@
     "videoSourceCommit": "bbf89db94b4b11a0889e7a180f25948bb945c1b1",
     "detailImage": "/images/products/catalog/icecream_realcheese/details/2.webp",
     "videoProvider": "ddb_exact_product_renderer",
-    "videoJobId": "hover-static72-20260903-dd77d7b4a921"
+    "videoJobId": "hover-static72-20260903-dd77d7b4a921",
+    "availability": "discontinued",
+    "recommendable": false,
+    "supplierCatalogHistorical": true
   },
   {
     "no": 326,
@@ -23778,8 +23965,8 @@
     "supplierCatalogObservedAt": "2026-09-08T08:42:19.077Z",
     "useMain": "산책/외출",
     "useSub": "리드줄",
-    "availability": "sold_out",
-    "recommendable": true,
+    "availability": "discontinued",
+    "recommendable": false,
     "operatorReviewedHold": false,
     "image": "https://godomall-storage.cdn-nhncommerce.com/4e7351c74dc6924932558247413b69d2/goods/1000000978/image/detail/1000000769_detail_053.jpg",
     "gallery": [
@@ -23831,7 +24018,8 @@
       "https://cdn-saas-web-223-244.cdn-nhncommerce.com/jsk2015_godomall_com/data/editor/goods/220329/2021SS-Roamer-Leash1_2_233010.jpg": "본사 공식 상품 상세",
       "https://cdn-saas-web-223-244.cdn-nhncommerce.com/jsk2015_godomall_com/data/editor/goods/220928/2021SS-Roamer-Leash2_155511.jpg": "본사 공식 상품 상세",
       "https://cdn-saas-web-223-244.cdn-nhncommerce.com/jsk2015_godomall_com/data/editor/goods/220929/91a0a1aa3ec07e1511c76c0c1f321f9f_170044.jpg": "본사 공식 상품 상세"
-    }
+    },
+    "supplierCatalogHistorical": true
   },
   {
     "target": "강아지",
@@ -24772,7 +24960,7 @@
     "useMain": "산책/외출",
     "useSub": "고글/보호용품",
     "availability": "sold_out",
-    "recommendable": true,
+    "recommendable": false,
     "operatorReviewedHold": false,
     "image": "https://godomall-storage.cdn-nhncommerce.com/4e7351c74dc6924932558247413b69d2/goods/1000001106/image/detail/1000001106_detail_042.jpg",
     "gallery": [
