@@ -1386,5 +1386,9 @@
   "wow_shoes_80": {
     "productId": "p_243",
     "sha256": "58ae3678de4abdfe86229ac951b1c04382262595801158c1649babc51de1afaf"
+  },
+  "packt_endeavor_leash_3m": {
+    "productId": "p_480",
+    "sha256": "37ba83cb256d2c77e077f578010c9d84f7c4bbdaff40b623ee2647d4a6452cd5"
   }
 }

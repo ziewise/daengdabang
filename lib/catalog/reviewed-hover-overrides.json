@@ -19579,5 +19579,49 @@
     "videoReviewClass": null,
     "videoTrimIdentity": null,
     "videoDeliveryCommit": "d512ce6ed830a6a8af5b32e1b8c5d9e7972c3949"
+  },
+  "packt_endeavor_leash_3m": {
+    "video": "/images/products/catalog/packt_endeavor_leash_3m/videos/37ba83cb256d2c77e077f578010c9d84f7c4bbdaff40b623ee2647d4a6452cd5/hover.mp4",
+    "videoProvider": "ziewcraft",
+    "videoQuality": "approved_product_interaction",
+    "videoJobId": "cef4a36533df7a367eb645046e50b9e4",
+    "videoZiewcraftIdentity": {
+      "kind": "ziewcraft_owner_delegated_ai.v1",
+      "jobId": "cef4a36533df7a367eb645046e50b9e4",
+      "reviewId": "31c7b8b328d441c57ecb46e82d1e7a7b",
+      "policyId": "ddb-owner-ai-qa-20260911-v1",
+      "finalSha256": "37ba83cb256d2c77e077f578010c9d84f7c4bbdaff40b623ee2647d4a6452cd5",
+      "seconds": 4,
+      "source": {
+        "no": 480,
+        "folder": "packt_endeavor_leash_3m",
+        "name": "팩트(PACKT) 엔데버 올테란 방수 리드줄 3m",
+        "brandEn": "PACKT",
+        "isFood": false,
+        "image": "/images/products/catalog/packt_endeavor_leash_3m/packt_endeavor_leash_3m.webp",
+        "sourceUrl": "http://www.jskglobalbiz.co.kr/goods/goods_view.php?goodsNo=1000000881",
+        "gallery": [],
+        "details": [
+          "/images/products/catalog/packt_endeavor_leash_3m/details/supplier-detail.webp"
+        ]
+      },
+      "artifact": {
+        "artifact_id": "fefcdbd3bf9a77fc40529847ac1ff26f",
+        "sha256": "37ba83cb256d2c77e077f578010c9d84f7c4bbdaff40b623ee2647d4a6452cd5"
+      },
+      "scopeId": "12c33acf91a2e89ebc9dfa6f980f8487388127eed2331286bc3892edf3c7b013",
+      "scopeRegistrationSha256": "ae965efc120bd5a864a0a1f057d4c1bb01a27ab60f799afdc4beb1c4e3388109",
+      "aiEvidenceSha256": "ba1dee6013c31b20f7f7e1fe20d91be9451d1953052027e9ef9dd34b814694a2",
+      "receiptSha256": "652a5f63f322f19d4260f6c3161be4699b6bf5718291b3de11bc74d5f5fcdea9",
+      "eligibilitySha256": "9a63a032e4a7dda2e2a3f4b24b6f3f5522a6b4585762f6e6a0d74d7ed44270f9",
+      "evidenceManifestSha256": "9f2d63a1fefa9ab355a9610f0f08a09bdf6035d14d4424fd29a4ec8a4c745b75"
+    },
+    "videoReviewSha256": "2d9e0c998718d706465e977fd159546c383bfbb77fd03d84806d765c63e109cb",
+    "videoPlaybackMode": "once_hold_last_frame",
+    "videoDelivery": "same_origin",
+    "videoGenerationIdentity": null,
+    "videoEditIdentity": null,
+    "videoReviewClass": null,
+    "videoTrimIdentity": null
   }
 }
