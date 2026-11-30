@@ -64,3 +64,15 @@ test("late play failures and events after disposal cannot restart a removed prod
     f.player.onReady(); f.player.onPlaying(); f.player.onEnded(); f.tick(5000);
     assert.equal(f.video.plays, 1); assert.equal(f.visible(), false);
 });
+
+test("a fallback source keeps an active hover and ignores rejection from the discarded play", async t => {
+    let reject;
+    const f = fixture(t, { play() { this.plays++; return this.plays === 1
+        ? new Promise((_, fail) => { reject = fail; }) : Promise.resolve(); } });
+    f.player.play(); f.player.onSourceChanged();
+    assert.equal(f.video.plays, 2);
+    f.player.onPlaying(); reject(new Error("old source")); await flush();
+    assert.equal(f.visible(), true);
+    f.player.reset(); f.player.onSourceChanged();
+    assert.equal(f.video.plays, 2);
+});

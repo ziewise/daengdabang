@@ -70,7 +70,7 @@ export default function ProductCard({
     const nativeApp = typeof navigator !== "undefined" && /\bDDBNative\//.test(navigator.userAgent);
 
     // ===== 영상 호버 로직 =====
-    const { videoRef, videoActive, activate, deactivate, previewColor, ...videoEvents } = useProductVideo(p.video);
+    const { videoRef, videoActive, activate, deactivate, previewColor, ...videoEvents } = useProductVideo(p.video, true);
     const hasVideo = !!p.video;
     const playOnce = (p.raw?.videoProvider === "ddb_original_video_editor"
         || p.raw?.videoZiewcraftIdentity?.kind === "ziewcraft_human_review_single_4s.v1"

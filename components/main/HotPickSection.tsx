@@ -47,7 +47,7 @@ function Face({ p, rank, back, shown, ghost }: { p: CatalogProduct; rank: number
     // 영상은 지금 보이는 면에만 — 뒤에 숨은 면 · 키 맞춤 면은 영상을 붙이지 않음(뒤집히면 새 면에 다시 붙음)
     const videoSrc = shown && !ghost ? p.video : undefined;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { videoRef, videoActive, activate, deactivate, previewColor, ...videoEvents } = useProductVideo(videoSrc);
+    const { videoRef, videoActive, activate, deactivate, previewColor, ...videoEvents } = useProductVideo(videoSrc, true);
     return (
         <Link
             href={productHref(p)}

@@ -13,11 +13,14 @@ type Entry = {
     preview: boolean;
 };
 
-/** Prepare only the opening frames of a settled desktop row. Hover still owns playback. */
+/** Warm nearby desktop clips in scroll order. Only a real hover starts playback. */
 function desktopPreviewWarmup(win: Window, doc: Document) {
-    const visible = new Set<HTMLVideoElement>();
+    const nearby = new Set<HTMLVideoElement>();
     const loading = new Map<HTMLVideoElement, () => void>();
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let previousY = win.scrollY || 0;
+    let direction = 1;
+    let hasScrolled = false;
 
     function allowed() {
         const connection = (win.navigator as Navigator & {
@@ -28,47 +31,88 @@ function desktopPreviewWarmup(win: Window, doc: Document) {
             && !connection?.saveData && !["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
     }
 
-    function prepare() {
-        if (!allowed()) return;
-        // A wide viewport can contain dozens of tiles. Limit both the row budget
-        // and concurrent reads so the original photos and an actual hover take priority.
-        for (const video of Array.from(visible).slice(0, 4)) {
-            if (loading.size >= 2) break;
-            if (video.preload !== "none" || video.readyState > 0 || !video.getAttribute("src")) continue;
-            const finish = () => {
-                clearTimeout(deadline);
-                for (const event of events) video.removeEventListener(event, finish);
-                loading.delete(video);
-                schedule();
-            };
-            const events = ["loadeddata", "suspend", "error", "emptied"];
-            const deadline = setTimeout(finish, 4000);
-            loading.set(video, finish);
-            for (const event of events) video.addEventListener(event, finish);
-            video.preload = "metadata";
+    function schedule() {
+        // Further intersections must not postpone work already scheduled during a wheel gesture.
+        if (timer === undefined && nearby.size && allowed()) timer = setTimeout(prepare, hasScrolled ? 16 : 80);
+    }
+
+    function stopSpeculation(video: HTMLVideoElement) {
+        const finish = loading.get(video);
+        if (!finish) return;
+        finish();
+        // A hover switches preload to auto. Never interrupt an actual play, or discard a decoded frame.
+        if (video.paused && video.preload === "metadata" && video.readyState < 2) {
+            video.preload = "none";
+            video.load();
         }
     }
 
-    function schedule() {
-        clearTimeout(timer);
-        if (visible.size && allowed()) timer = setTimeout(prepare, 120);
+    function start(video: HTMLVideoElement) {
+        const events = ["loadeddata", "suspend", "error", "emptied"];
+        const finish = () => {
+            clearTimeout(deadline);
+            for (const event of events) video.removeEventListener(event, finish);
+            loading.delete(video);
+            schedule();
+        };
+        const deadline = setTimeout(finish, 5000);
+        loading.set(video, finish);
+        for (const event of events) video.addEventListener(event, finish);
+        video.preload = "metadata";
+    }
+
+    function prepare() {
+        timer = undefined;
+        if (!allowed()) return;
+        const height = win.innerHeight;
+        const ahead = Math.min(1800, height * (hasScrolled ? 1.8 : 0.7));
+        const candidates: { video: HTMLVideoElement; distance: number }[] = [];
+        for (const video of nearby) {
+            if (!loading.has(video) && (video.preload !== "none" || video.readyState > 0)) continue;
+            const rect = video.getBoundingClientRect();
+            if (rect.bottom <= 0 && (direction > 0 || -rect.bottom > ahead)
+                || rect.top >= height && (direction < 0 || rect.top - height > ahead)) {
+                stopSpeculation(video);
+                continue;
+            }
+            if (loading.has(video) || !video.getAttribute("src")) continue;
+            const distance = Math.max(0, rect.top - height, -rect.bottom);
+            candidates.push({ video, distance });
+        }
+        // Fill freed slots from unprepared cards, including the fifth column and later rows.
+        candidates.sort((a, b) => a.distance - b.distance);
+        const slots = (hasScrolled ? 4 : 2) - loading.size;
+        for (const { video } of candidates.slice(0, Math.max(0, slots))) start(video);
+    }
+
+    function forget(element: HTMLElement) {
+        const video = element as HTMLVideoElement;
+        nearby.delete(video);
+        stopSpeculation(video);
+        if (!nearby.size) {
+            clearTimeout(timer);
+            timer = undefined;
+        }
     }
 
     return {
         intersections(changes: IntersectionObserverEntry[]) {
             for (const change of changes) {
-                const video = change.target as HTMLVideoElement;
-                if (change.isIntersecting && change.intersectionRatio >= 0.5) visible.add(video);
-                else visible.delete(video);
+                if (change.isIntersecting) nearby.add(change.target as HTMLVideoElement);
+                else forget(change.target as HTMLElement);
             }
             if (changes.length) schedule();
         },
-        forget(element: HTMLElement) {
-            const video = element as HTMLVideoElement;
-            visible.delete(video);
-            loading.get(video)?.();
-            if (!visible.size) clearTimeout(timer);
+        scroll() {
+            const y = win.scrollY || 0;
+            if (y !== previousY) {
+                direction = y > previousY ? 1 : -1;
+                previousY = y;
+                hasScrolled = true;
+            }
+            schedule();
         },
+        forget,
         schedule,
     };
 }
@@ -135,7 +179,10 @@ export function createProductVideoViewport(win: Window, doc: Document) {
         }, 160);
     };
     const onScroll = () => {
-        if (!isProductVideoTouch(win)) return;
+        if (!isProductVideoTouch(win)) {
+            warmup.scroll();
+            return;
+        }
         scrolling = true;
         for (const entry of entries.values()) entry.preview = false;
         if (native) {
@@ -156,16 +203,31 @@ export function createProductVideoViewport(win: Window, doc: Document) {
         }
     };
     const onVisibility = () => {
+        syncObserver();
         touching = false;
         scrolling = false;
         clearTimeout(timer);
         update(true);
         warmup.schedule();
     };
-    const observer = new IntersectionObserver((changes = []) => {
-        warmup.intersections(changes.filter(change => entries.has(change.target as HTMLElement)));
+    const margin = () => isProductVideoTouch(win) || native ? "0px" : "1800px 0px";
+    let rootMargin = margin();
+    const makeObserver = () => new IntersectionObserver((changes = []) => {
+        if (rootMargin !== "0px") warmup.intersections(changes.filter(change => entries.has(change.target as HTMLElement)));
         update();
-    }, { threshold: [0, 0.5, 1] });
+    }, { threshold: [0, 0.5, 1], rootMargin });
+    let observer = makeObserver();
+    function syncObserver() {
+        if (rootMargin === margin()) return;
+        rootMargin = margin();
+        observer.disconnect();
+        observer = makeObserver();
+        for (const element of entries.keys()) {
+            warmup.forget(element);
+            observer.observe(element);
+        }
+    }
+    const onResize = () => { syncObserver(); onScroll(); };
     const mount = () => {
         if (mounted) return;
         mounted = true;
@@ -174,7 +236,7 @@ export function createProductVideoViewport(win: Window, doc: Document) {
         doc.addEventListener("pointerup", onPointerUp, { passive: true });
         doc.addEventListener("pointercancel", onPointerUp, { passive: true });
         doc.addEventListener("visibilitychange", onVisibility);
-        win.addEventListener("resize", onScroll, { passive: true });
+        win.addEventListener("resize", onResize, { passive: true });
         win.addEventListener("pageshow", onVisibility);
         mobile.addEventListener("change", onVisibility);
     };
@@ -190,7 +252,7 @@ export function createProductVideoViewport(win: Window, doc: Document) {
         doc.removeEventListener("pointerup", onPointerUp);
         doc.removeEventListener("pointercancel", onPointerUp);
         doc.removeEventListener("visibilitychange", onVisibility);
-        win.removeEventListener("resize", onScroll);
+        win.removeEventListener("resize", onResize);
         win.removeEventListener("pageshow", onVisibility);
         mobile.removeEventListener("change", onVisibility);
     };

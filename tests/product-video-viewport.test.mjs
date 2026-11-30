@@ -25,15 +25,16 @@ function setup(t, touch = true, native = false) {
         t.after(() => control.unregister());
         return { rect, events, control };
     };
-    const video = () => {
-        const element = Object.assign(new EventTarget(), { preload: "none", readyState: 0,
-            getAttribute: () => "/preview.mp4",
-            getBoundingClientRect: () => ({ top: 100, bottom: 280, left: 10, right: 190, width: 180, height: 180 }),
+    const video = (top = 100) => {
+        const rect = { top, bottom: top + 180, left: 10, right: 190, width: 180, height: 180 };
+        const element = Object.assign(new EventTarget(), { preload: "none", readyState: 0, paused: true, loads: 0,
+            getAttribute: () => "/preview.mp4", load() { this.loads++; },
+            getBoundingClientRect: () => rect,
         });
         const events = [];
         const control = controller.register(element, action => events.push(action));
         t.after(() => control.unregister());
-        return { element, events, control, intersection: ratio => ({
+        return { element, rect, events, control, intersection: ratio => ({
             target: element, isIntersecting: ratio > 0, intersectionRatio: ratio,
         }) };
     };
@@ -160,27 +161,34 @@ test("native previews covered by the tabbar remain stopped", t => {
     assert.deepEqual(covered.events, []);
 });
 
-test("desktop prepares at most four visible previews, two at a time, without playing them", t => {
+test("desktop drains every visible column before preparing approaching rows, without autoplay", t => {
     const s = setup(t, false);
-    const cards = Array.from({ length: 7 }, () => s.video());
-    s.observe(cards.map((card, i) => card.intersection(i < 6 ? 0.8 : 0.15)));
-    t.mock.timers.tick(119);
-    assert.ok(cards.every(c => c.element.preload === "none"));
-    t.mock.timers.tick(1);
-    assert.deepEqual(cards.map(c => c.element.preload), ["metadata","metadata","none","none","none","none","none"]);
-    cards[0].element.dispatchEvent(new Event("loadeddata"));
-    cards[1].element.dispatchEvent(new Event("suspend"));
-    s.settle();
-    assert.deepEqual(cards.map(c => c.element.preload), ["metadata","metadata","metadata","metadata","none","none","none"]);
-    cards[2].element.dispatchEvent(new Event("error"));
-    cards[3].element.dispatchEvent(new Event("loadeddata"));
-    s.settle();
-    assert.equal(cards[4].element.preload, "none");
-    assert.ok(cards.every(c => c.events.length === 0));
-    s.observe(cards.slice(0, 4).map(c => c.intersection(0)));
-    s.settle();
-    assert.equal(cards[4].element.preload, "metadata");
-    assert.equal(cards[6].element.preload, "none");
+    const cards = [...Array.from({ length: 6 }, () => s.video()), s.video(1050), s.video(2600)];
+    s.observe(cards.map(c => c.intersection(1)));
+    t.mock.timers.tick(80);
+    assert.deepEqual(cards.map(c => c.element.preload), ["metadata","metadata","none","none","none","none","none","none"]);
+    for (const pair of [cards.slice(0, 2), cards.slice(2, 4), cards.slice(4, 6)]) {
+        for (const card of pair) card.element.dispatchEvent(new Event("loadeddata"));
+        t.mock.timers.tick(80);
+    }
+    assert.equal(cards[5].element.preload, "metadata");
+    assert.equal(cards[6].element.preload, "metadata");
+    assert.equal(cards[7].element.preload, "none");
+    assert.ok(cards.every(c => !c.events.length));
+});
+
+test("wheel activity cannot starve the queue and reversing direction releases obsolete reads", t => {
+    const s = setup(t, false), below = s.video(1750), above = s.video(-800), hovered = s.video(1800);
+    s.win.scrollY = 450; s.scroll();
+    const changes = [below, above, hovered].map(c => c.intersection(1));
+    for (let i=0; i<5; i++) { s.observe(changes); t.mock.timers.tick(4); }
+    assert.equal(below.element.preload, "metadata");
+    assert.equal(above.element.preload, "none");
+    hovered.element.preload = "auto";
+    s.win.scrollY = 150; s.scroll(); t.mock.timers.tick(20);
+    assert.equal(below.element.loads, 1);
+    assert.equal(hovered.element.loads, 0);
+    assert.equal(above.element.preload, "metadata");
 });
 
 test("warmup skips fleeting and unmounted tiles, touch devices, background tabs and metered networks", t => {

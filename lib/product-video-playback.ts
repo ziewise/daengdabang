@@ -125,6 +125,13 @@ export function createProductVideoPlayback(video: HTMLVideoElement, showVideo: (
             }
             attempt();
         },
+        onSourceChanged() {
+            // Ignore a stale play rejection from the previous source and resume current hover intent.
+            generation++;
+            pending = false;
+            retries = 0;
+            attempt();
+        },
         onError() { reset(); },
         dispose() { reset(); disposed = true; },
     };
