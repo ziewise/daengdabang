@@ -30,6 +30,7 @@ import { customerApiErrorMessage, ddbApiReady, loadCurrentCustomer, loadPetProfi
 import { safeInternalRedirect } from "@/lib/internal-redirect";
 import { petLensPostAuthDestination } from "@/lib/petlens-routing";
 import { useLiveInventorySnapshot } from "@/lib/catalog/live-inventory";
+import { useStorefrontAccess } from "@/hooks/useStorefrontAccess";
 import { guestOrderEnabled, setGuestCheckoutMode } from "@/lib/guest-order";
 import { useI18n } from "@/lib/i18n";
 import { cartProducts } from "@/lib/shop";
@@ -276,7 +277,8 @@ function CheckoutWays({ checkoutRedirect, signupHref, form }: { checkoutRedirect
     const lines = cartProducts(cart.lines, liveInventory).filter((line) => line.selected);
     const total = lines.reduce((sum, line) => sum + line.subtotal, 0);
     const count = lines.reduce((sum, line) => sum + line.qty, 0);
-    const guestReady = guestOrderEnabled();
+    const access = useStorefrontAccess();
+    const guestReady = access === "public" && guestOrderEnabled();
     // 비회원으로 주문 — 이 탭에 "비회원 주문 중" 표시 후 주문서로(웹과 같은 함수)
     const goGuest = () => {
         haptic("medium");
@@ -341,7 +343,7 @@ function CheckoutWays({ checkoutRedirect, signupHref, form }: { checkoutRedirect
                         <span id="lg-guest-title" className="ah-display block text-[15px]">{labelText("비회원으로 주문")}</span>
                         <span className="ah-light block text-[11px] text-[#8f5e12]">{labelText("가입 없이 이번 주문만 해요")}</span>
                     </span>
-                    {!guestReady ? <span className="ah-display shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] text-[#b07a2a]"><i aria-hidden="true" className="fa-solid fa-plug mr-1 text-[9px]" />{labelText("결제 연동 준비 중")}</span> : null}
+                    {!guestReady ? <span className="ah-display shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] text-[#b07a2a]"><i aria-hidden="true" className="fa-solid fa-plug mr-1 text-[9px]" />{labelText("오픈 준비 중")}</span> : null}
                 </div>
                 <ol className="mt-3 grid grid-cols-2 gap-2">
                     {flow.map(([title, sub], k) => (
@@ -355,17 +357,17 @@ function CheckoutWays({ checkoutRedirect, signupHref, form }: { checkoutRedirect
                     <li><i aria-hidden="true" className="fa-solid fa-key mr-1 text-[9.5px]" />{labelText("주문번호와 주문 조회 비밀번호를 꼭 기억해 주세요.")}</li>
                     <li><i aria-hidden="true" className="fa-solid fa-gift mr-1 text-[9.5px]" />{labelText("코인 적립 · 맞춤 추천 · 저장 배송지는 회원만 쓸 수 있어요.")}</li>
                 </ul>
-                <div className="mt-3.5"><Patch tone="butter" small onClick={goGuest}><i aria-hidden="true" className="fa-solid fa-bag-shopping text-[12px]" />{labelText("비회원으로 주문하기")}</Patch></div>
-                {!guestReady ? <p className="ah-light mt-2 text-center text-[10.5px] text-[#8f5e12]">{labelText("지금은 주문서까지 볼 수 있고, 결제는 회원 로그인 뒤에 열려요. 비회원 결제는 곧 열려요.")}</p> : null}
+                <div className="mt-3.5"><Patch tone="butter" small onClick={goGuest} disabled={!guestReady}><i aria-hidden="true" className="fa-solid fa-bag-shopping text-[12px]" />{labelText("비회원으로 주문하기")}</Patch></div>
+                {!guestReady ? <p className="ah-light mt-2 text-center text-[10.5px] text-[#8f5e12]">{labelText("비회원 결제는 정식 오픈 후 이용할 수 있어요.")}</p> : null}
             </section>
 
             {/* ④ 아래 띠 — 회원가입 20C · 비회원 주문 조회 */}
             <div className="mt-7 grid grid-cols-2 gap-2.5">
-                <Link href={signupHref} onClick={() => haptic("light")} className="lg-strip flex flex-col items-center rounded-[14px] bg-white px-2 pb-2.5 pt-3 text-center" style={{ rotate: "-1deg" }}>
+                {access === "public" && <Link href={signupHref} onClick={() => haptic("light")} className="lg-strip flex flex-col items-center rounded-[14px] bg-white px-2 pb-2.5 pt-3 text-center" style={{ rotate: "-1deg" }}>
                     <Image src="/images/ui/goods-pay-ready-256.webp" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
                     <span className="ah-display mt-1 text-[12.5px]">{labelText("회원가입하고")} {SIGNUP_BONUS_COINS}C</span>
                     <span className="ah-light text-[10px]" style={{ color: TEXT_SOFT }}>{labelText("이메일 인증하면 바로 들어와요")}</span>
-                </Link>
+                </Link>}
                 <Link href="/order-lookup" onClick={() => haptic("light")} className="lg-strip flex flex-col items-center rounded-[14px] bg-white px-2 pb-2.5 pt-3 text-center" style={{ rotate: "1deg" }}>
                     <span className="grid h-10 w-10 place-items-center rounded-full bg-[#e8ddff] text-[15px] text-[#7457d8]"><i aria-hidden="true" className="fa-solid fa-magnifying-glass" /></span>
                     <span className="ah-display mt-1 text-[12.5px]">{labelText("비회원 주문 조회")}</span>

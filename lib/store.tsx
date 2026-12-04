@@ -98,6 +98,7 @@ type Action =
     | { type: "CLEAR_CART" }
     | { type: "TOGGLE_WISHLIST"; productId: string }
     | { type: "LOGIN"; user: User }
+    | { type: "RENEW_MEMBER_TOKEN"; previous: string; token: string }
     | { type: "UPDATE_MEMBER_EMAIL"; email: string }
     | { type: "UPDATE_MEMBER_NAME"; name: string }
     | { type: "LOGOUT" }
@@ -272,6 +273,9 @@ function reducer(state: State, action: Action): State {
         }
         case "LOGIN":
             return { ...withoutMemberData(state), user: action.user };
+        case "RENEW_MEMBER_TOKEN":
+            return state.user?.apiAccessToken === action.previous && state.user
+                ? { ...state, user: { ...state.user, apiAccessToken: action.token } } : state;
         case "UPDATE_MEMBER_EMAIL":
             return state.user ? { ...state, user: { ...state.user, email: action.email } } : state;
         case "UPDATE_MEMBER_NAME":
@@ -324,6 +328,7 @@ type StoreValue = {
     isWished: (productId: string) => boolean;
     login: (user: User) => void;
     updateMemberEmail: (email: string) => void;
+    renewMemberToken: (previous: string, token: string) => boolean;
     updateMemberName: (name: string) => void;
     logout: () => void;
     upsertPet: (pet: PetProfile) => void;
@@ -375,6 +380,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         if (!memberRefreshIdentity) return;
+        const onExpired = (event: Event) => {
+            const rejectedToken = (event as CustomEvent<string>).detail;
+            if (!rejectedToken || rejectedToken !== memberRefreshToken || window.localStorage.getItem(API_TOKEN_KEY) !== rejectedToken) return;
+            clearPersistedMemberSession();
+            dispatch({ type: "LOGOUT" });
+        };
         const onStorage = (event: StorageEvent) => {
             if (event.key !== STORAGE_KEY) return;
             if (event.newValue === null) {
@@ -389,8 +400,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             }
         };
         window.addEventListener("storage", onStorage);
-        return () => window.removeEventListener("storage", onStorage);
-    }, [memberRefreshIdentity]);
+        window.addEventListener("ddb:member-session-expired", onExpired);
+        return () => {
+            window.removeEventListener("storage", onStorage);
+            window.removeEventListener("ddb:member-session-expired", onExpired);
+        };
+    }, [memberRefreshIdentity, memberRefreshToken]);
 
     useEffect(() => {
         if (!hydrated || !memberRefreshIdentity) return;
@@ -400,7 +415,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 if (!cancelled && pets) dispatch({ type: "SET_PETS", pets });
             })
             .catch((error) => {
-                if (!cancelled && error instanceof DdbApiError && error.status === 401) {
+                if (!cancelled && window.localStorage.getItem(API_TOKEN_KEY) === (memberRefreshToken || null)
+                    && error instanceof DdbApiError && error.status === 401) {
                     clearPersistedMemberSession();
                     dispatch({ type: "LOGOUT" });
                 }
@@ -440,6 +456,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 authStorage.set({ provider: user.authProvider ?? "email", ts: Date.now() });
                 dispatch({ type: "LOGIN", user });
             },
+            renewMemberToken: (previous, token) => {
+                if (state.user?.apiAccessToken !== previous || window.localStorage.getItem(API_TOKEN_KEY) !== previous) return false;
+                window.localStorage.setItem(API_TOKEN_KEY, token);
+                dispatch({ type: "RENEW_MEMBER_TOKEN", previous, token });
+                return true;
+            },
             updateMemberEmail: (email) => dispatch({ type: "UPDATE_MEMBER_EMAIL", email }),
             updateMemberName: (name) => dispatch({ type: "UPDATE_MEMBER_NAME", name }),
             logout: () => {
@@ -474,6 +496,7 @@ export function useAuth() {
         user: store.state.user,
         login: store.login,
         updateMemberEmail: store.updateMemberEmail,
+        renewMemberToken: store.renewMemberToken,
         updateMemberName: store.updateMemberName,
         logout: store.logout,
         upsertPet: store.upsertPet,

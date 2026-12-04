@@ -23,6 +23,7 @@
 import { useI18n } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
+import SignupAccess from "@/components/auth/SignupAccess";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { appLoginHref } from "@/components/app-shell/appTabs";
@@ -247,10 +248,14 @@ export function Note({ tone, children }: { tone: "warn" | "error" | "info"; chil
 }
 
 export default function StickerSignup() {
+    const redirect = useSyncExternalStore(subscribeToLocation, getClientRedirect, getServerRedirect);
+    return <SignupAccess loginHref={appLoginHref(redirect)}><SignupForm redirect={redirect} /></SignupAccess>;
+}
+
+function SignupForm({ redirect }: { redirect: string | null }) {
     const { locale, menuLabel: labelText } = useI18n();
     const router = useRouter();
     const { login, updateMemberEmail, user } = useAuth();
-    const redirect = useSyncExternalStore(subscribeToLocation, getClientRedirect, getServerRedirect);
     const back = redirect || APP_HOME;
     const [step, setStep] = useState(0);
     // 쪽 넘김 방향 — 0 = 처음 연 쪽(속지 전체가 이미 넘겨지며 나타나므로 단계 내용은 따로 움직이지 않음)

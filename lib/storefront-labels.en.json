@@ -1,4 +1,12 @@
 {
+  "가입 가능 여부를 확인하고 있어요.": "Checking registration availability.",
+  "신규 회원가입은 정식 오픈 후 이용할 수 있어요.": "Registration will open at launch.",
+  "가입 가능 여부를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.": "We couldn’t check registration availability. Please try again shortly.",
+  "비회원 결제는 정식 오픈 후 이용할 수 있어요.": "Guest checkout will open at launch.",
+  "정식 오픈 전에는 기존 회원만 결제할 수 있어요.": "Before launch, checkout is available to existing members.",
+  "인증 상태 확인 불가": "Verification status unavailable",
+  "로그인 정보가 바뀌었어요. 다시 로그인해 주세요.": "Your session changed. Please sign in again.",
+  "로그인 시간이 끝났어요. 다시 로그인해 주세요.": "Your session has expired. Please sign in again.",
   "% 세트가": "% set",
   "(10C = 분석 1회)": "(10C = 1 analysis)",
   "(선택)": "(Optional)",

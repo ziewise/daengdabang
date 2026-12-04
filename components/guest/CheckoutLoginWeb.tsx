@@ -19,6 +19,7 @@ import "@/app/guest-web.css";
 import SocialAuthButtons from "@/components/auth/SocialAuthButtons";
 import BrandLogo from "@/components/header/BrandLogo";
 import { useLiveInventorySnapshot } from "@/lib/catalog/live-inventory";
+import { useStorefrontAccess } from "@/hooks/useStorefrontAccess";
 import { guestOrderEnabled, setGuestCheckoutMode } from "@/lib/guest-order";
 import { useI18n } from "@/lib/i18n";
 import { cartProducts } from "@/lib/shop";
@@ -51,7 +52,8 @@ export default function CheckoutLoginWeb(props: Props) {
     const lines = cartProducts(cart.lines, liveInventory).filter((line) => line.selected);
     const total = lines.reduce((sum, line) => sum + line.subtotal, 0);
     const count = lines.reduce((sum, line) => sum + line.qty, 0);
-    const guestReady = guestOrderEnabled();
+    const access = useStorefrontAccess();
+    const guestReady = access === "public" && guestOrderEnabled();
 
     const goGuest = () => {
         setGuestCheckoutMode(true);
@@ -144,7 +146,7 @@ export default function CheckoutLoginWeb(props: Props) {
                                 <h2 id="gw-guest-title">{labelText("비회원으로 주문")}</h2>
                                 <small>{labelText("가입 없이 이번 주문만 해요")}</small>
                             </span>
-                            {!guestReady && <em className="gw-tag"><i className="fa-solid fa-plug" aria-hidden="true" />{labelText("결제 연동 준비 중")}</em>}
+                            {!guestReady && <em className="gw-tag"><i className="fa-solid fa-plug" aria-hidden="true" />{labelText("오픈 준비 중")}</em>}
                         </header>
                         <ol className="gw-flow">
                             <li><b>1</b><span><strong>{labelText("주문자 정보")}</strong><small>{labelText("이름 · 휴대폰 · 이메일")}</small></span></li>
@@ -156,21 +158,21 @@ export default function CheckoutLoginWeb(props: Props) {
                             <li><i className="fa-solid fa-key" aria-hidden="true" />{labelText("주문번호와 주문 조회 비밀번호를 꼭 기억해 주세요.")}</li>
                             <li><i className="fa-solid fa-gift" aria-hidden="true" />{labelText("코인 적립 · 맞춤 추천 · 저장 배송지는 회원만 쓸 수 있어요.")}</li>
                         </ul>
-                        <button type="button" className="gw-go is-soft" onClick={goGuest} data-guest-checkout-start>
+                        <button type="button" className="gw-go is-soft" onClick={goGuest} disabled={!guestReady} data-guest-checkout-start>
                             <i className="fa-solid fa-bag-shopping" aria-hidden="true" />{labelText("비회원으로 주문하기")}
                         </button>
-                        {!guestReady && <p className="gw-hint">{labelText("지금은 주문서까지 볼 수 있고, 결제는 회원 로그인 뒤에 열려요. 비회원 결제는 곧 열려요.")}</p>}
+                        {!guestReady && <p className="gw-hint">{labelText("비회원 결제는 정식 오픈 후 이용할 수 있어요.")}</p>}
                     </section>
                 </div>
 
                 {/* 4) 아래 띠 */}
                 <section className="gw-strip" aria-label={labelText("회원가입 · 비회원 주문 조회")}>
-                    <span className="gw-strip-join">
+                    {access === "public" && <span className="gw-strip-join">
                         {/* eslint-disable-next-line @next/next/no-img-element -- 3D 그림 */}
                         <img src={`${UI}goods-pay-ready-256.webp`} alt="" aria-hidden="true" />
                         <span><b>{labelText("1분 회원가입하고 20C 받기")}</b><small>{labelText("가입 후 이메일을 인증하면 코인 20C가 들어와요")}</small></span>
                         <Link href={props.signupHref} className="gw-pill is-lav">{labelText("회원가입")}<i className="fa-solid fa-arrow-right" aria-hidden="true" /></Link>
-                    </span>
+                    </span>}
                     <Link href="/order-lookup" className="gw-strip-lookup">
                         <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
                         <span><b>{labelText("비회원 주문 조회")}</b><small>{labelText("주문번호 · 조회 비밀번호로 확인")}</small></span>

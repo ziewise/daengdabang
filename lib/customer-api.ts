@@ -614,6 +614,7 @@ export function startSocialLogin(
 
 export function customerApiErrorMessage(error: unknown) {
     if (error instanceof DdbApiError) {
+        if (error.apiCode === "signup_prelaunch_closed") return "신규 회원가입은 정식 오픈 후 이용할 수 있어요.";
         if (error.code === "missing_api_base") {
             return "지금은 회원 기능을 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.";
         }
@@ -687,6 +688,15 @@ async function apiJson<T>(
             }
         } catch {
             // Keep the customer-safe fallback.
+        }
+        // Login, password checks and activation grants can also return 401.
+        // Only rejection of the actual member credential expires that session.
+        if (response.status === 401 && accessToken && typeof window !== "undefined"
+            && /^(invalid token(?: subject| purpose| version)?|token is no longer valid|user not available)$/.test(message)) {
+            if (accessToken === getCustomerToken()) {
+                window.dispatchEvent(new CustomEvent("ddb:member-session-expired", { detail: accessToken }));
+            }
+            message = "로그인 시간이 끝났어요. 다시 로그인해 주세요.";
         }
         throw new DdbApiError(message, {
             code: "http_error",
@@ -780,7 +790,7 @@ export async function loginCustomer(payload: { email: string; password: string }
     const token = await apiJson<TokenResponse>("/api/v1/auth/login", {
         method: "POST",
         body: JSON.stringify(payload),
-    }, undefined, { requireBase: true });
+    }, undefined, { requireBase: true, skipAuth: true });
     if (!token) throw new DdbApiError("Login failed.", { code: "http_error" });
     return token;
 }

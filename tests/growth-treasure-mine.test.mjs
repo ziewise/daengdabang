@@ -18,7 +18,7 @@ import {
 const root = new URL("../", import.meta.url);
 const source = (path) => readFile(new URL(path, root), "utf8");
 
-async function loadCustomerApi(fetchImpl) {
+async function loadCustomerApi(fetchImpl, browser = {}) {
     const customerApi = await source("lib/customer-api.ts");
     const compiled = ts.transpileModule(customerApi, {
         compilerOptions: {
@@ -31,6 +31,7 @@ async function loadCustomerApi(fetchImpl) {
         module: moduleRecord,
         exports: moduleRecord.exports,
         fetch: fetchImpl,
+        ...browser,
         Headers,
         URL,
         URLSearchParams,
@@ -171,4 +172,21 @@ test("reward ads have no simulated completion or reward action", async () => {
     assert.match(policy, /isOpen && !wasOpenRef\.current/);
     assert.doesNotMatch(policy, /공식 리워드 광고는 아직 연동 전/);
     assert.doesNotMatch(combined, /watchAd|completeAd|claimAdReward|광고 시청하기|광고 보상 받기/);
+});
+
+test("treasure expires only the credential rejected by the server", async () => {
+    let current = "expired";
+    const expired = [];
+    const api = await loadCustomerApi(async () => Response.json({ detail: "invalid token" }, { status: 401 }), {
+        CustomEvent,
+        window: {
+            localStorage: { getItem: () => current },
+            dispatchEvent: (event) => expired.push(event.detail),
+        },
+    });
+    await assert.rejects(api.loadDaengLabAttendance("expired"), /다시 로그인/);
+    current = "renewed";
+    await assert.rejects(api.loadDaengLabEngagement("expired"), /다시 로그인/);
+    await assert.rejects(api.loginCustomer({ email: "member@example.com", password: "wrong" }));
+    assert.deepEqual(expired, ["expired"]);
 });

@@ -11,6 +11,7 @@ import { useI18n } from "@/lib/i18n";
 import { FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import SignupAccess from "@/components/auth/SignupAccess";
 // 그림 부품 — 이 파일은 브라우저 기본 Image(사진 읽기)도 쓰므로 이름을 NextImage 로
 import NextImage from "next/image";
 import "../../auth-web.css";
@@ -234,10 +235,14 @@ async function buildPetLensViewSheet(views: PetPhotoCaptures) {
 }
 
 export default function SignupPage() {
+    const redirect = useSyncExternalStore(subscribeToLocation, getClientRedirect, getServerRedirect);
+    return <SignupAccess loginHref={redirect ? `/auth/login?redirect=${encodeURIComponent(redirect)}` : "/auth/login"}><SignupForm redirect={redirect} /></SignupAccess>;
+}
+
+function SignupForm({ redirect }: { redirect: string | null }) {
     const { menuLabel: labelText } = useI18n();
     const router = useRouter();
     const { login, updateMemberEmail, user } = useAuth();
-    const redirect = useSyncExternalStore(subscribeToLocation, getClientRedirect, getServerRedirect);
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");

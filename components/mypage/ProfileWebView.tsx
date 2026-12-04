@@ -31,6 +31,7 @@ import {
     DdbApiError,
     getCustomerToken,
     loadCurrentCustomer,
+    loadSignupBonusStatus,
     loadOutboundEmailPreference,
     loginCustomer,
     updateCurrentCustomerName,
@@ -184,6 +185,7 @@ function ReauthGate({ user, token, provider, providerLabel, accountDisplay, isEm
     const { menuLabel: labelText } = useI18n();
     const [password, setPassword] = useState("");
     const [show, setShow] = useState(false);
+    const { renewMemberToken } = useAuth();
     const [checking, setChecking] = useState(false);
     const [error, setError] = useState("");
 
@@ -197,8 +199,11 @@ function ReauthGate({ user, token, provider, providerLabel, accountDisplay, isEm
         setChecking(true);
         setError("");
         try {
-            // 기존 로그인 확인으로 비밀번호를 서버에서 검사(새 토큰은 쓰지 않음)
-            await loginCustomer({ email: user.email, password });
+            const session = await loginCustomer({ email: user.email, password });
+            if (!token || !renewMemberToken(token, session.access_token)) {
+                setError("로그인 정보가 바뀌었어요. 다시 로그인해 주세요.");
+                return;
+            }
             setPassword("");
             saveReauth(user.email);
         } catch (caught) {
@@ -305,13 +310,27 @@ function VerifiedView({ user, token, provider, providerLabel, accountDisplay, is
     const internalEmail = isInternalSocialEmail(user.email);
 
     // 이메일 인증 상태(서버) — 불러오기 전엔 undefined
-    const [verifiedAt, setVerifiedAt] = useState<string | null | undefined>(undefined);
+    const [verification, setVerification] = useState<{
+        token: string;
+        verifiedAt: string | null;
+        canVerify: boolean;
+        unavailable: boolean;
+    } | null>(null);
+    const current = verification?.token === token ? verification : null;
+    const verifiedAt = current?.verifiedAt;
+    const unavailable = !token || current?.unavailable === true;
+    const canVerify = current?.canVerify === true;
     useEffect(() => {
         if (!token) return;
         let alive = true;
-        loadCurrentCustomer(token)
-            .then((me) => { if (alive) setVerifiedAt(me?.email_verified_at || null); })
-            .catch(() => { if (alive) setVerifiedAt(null); });
+        void Promise.allSettled([loadCurrentCustomer(token), loadSignupBonusStatus(token)]).then(([account, bonus]) => {
+            if (!alive) return;
+            const me = account.status === "fulfilled" ? account.value : null;
+            const offer = bonus.status === "fulfilled" ? bonus.value : null;
+            setVerification({ token, verifiedAt: me?.email_verified_at ?? null, unavailable: !me,
+                canVerify: !!me && !me.email_verified_at && !!offer?.providerReady
+                    && offer.emailVerificationRequired && offer.welcomeBonus.status === "pending" });
+        });
         return () => { alive = false; };
     }, [token]);
 
@@ -333,6 +352,8 @@ function VerifiedView({ user, token, provider, providerLabel, accountDisplay, is
                         <span className="pf-provider" data-provider={provider}><ProviderMark provider={provider} />{isEmailAccount ? "이메일 로그인" : `${providerLabel} 로그인`}</span>
                         {internalEmail ? (
                             <Chip tone="warn" icon="fa-at">{labelText("이메일 없음")}</Chip>
+                        ) : unavailable ? (
+                            <Chip>{labelText("인증 상태 확인 불가")}</Chip>
                         ) : verifiedAt === undefined ? (
                             <Chip>{labelText("이메일 확인 중")}</Chip>
                         ) : verifiedAt ? (
@@ -371,12 +392,12 @@ function VerifiedView({ user, token, provider, providerLabel, accountDisplay, is
 
             <section className="pf-panel" role="tabpanel" id={`pf-panel-${tab}`} aria-labelledby={`pf-tab-${tab}`} data-tone={tabs.find((item) => item.id === tab)?.tone}>
                 {tab === "info" && (
-                    <InfoPanel user={user} token={token} accountDisplay={accountDisplay} internalEmail={internalEmail} verifiedAt={verifiedAt} onSavedName={onSavedName} />
+                    <InfoPanel user={user} token={token} accountDisplay={accountDisplay} internalEmail={internalEmail} verifiedAt={verifiedAt} unavailable={unavailable} canVerify={canVerify} onSavedName={onSavedName} />
                 )}
                 {tab === "security" && (
                     <SecurityPanel user={user} token={token} provider={provider} providerLabel={providerLabel} accountDisplay={accountDisplay} isEmailAccount={isEmailAccount} onPasswordChanged={onPasswordChanged} />
                 )}
-                {tab === "notice" && <NoticePanel token={token} internalEmail={internalEmail} />}
+                {tab === "notice" && <NoticePanel token={token} internalEmail={internalEmail} canVerify={canVerify} />}
             </section>
 
             {/* 다른 정보 */}
@@ -411,12 +432,14 @@ function PanelHead({ title, sub }: { title: string; sub: string }) {
 }
 
 /* ═════════ 내 정보 ═════════ */
-function InfoPanel({ user, token, accountDisplay, internalEmail, verifiedAt, onSavedName }: {
+function InfoPanel({ user, token, accountDisplay, internalEmail, verifiedAt, unavailable, canVerify, onSavedName }: {
     user: User;
     token?: string;
     accountDisplay: string;
     internalEmail: boolean;
     verifiedAt: string | null | undefined;
+    unavailable: boolean;
+    canVerify: boolean;
     onSavedName: (name: string) => void;
 }) {
     const { menuLabel: labelText } = useI18n();
@@ -497,6 +520,7 @@ function InfoPanel({ user, token, accountDisplay, internalEmail, verifiedAt, onS
                         <>
                             <b>{internalEmail ? "등록된 이메일이 없어요" : accountDisplay}</b>
                             {internalEmail ? <Chip tone="warn">{labelText("이메일 없음")}</Chip>
+                                : unavailable ? <Chip>{labelText("인증 상태 확인 불가")}</Chip>
                                 : verifiedAt === undefined ? <Chip>{labelText("확인 중")}</Chip>
                                     : verifiedAt ? <Chip tone="ok" icon="fa-check">{labelText("인증됨")}{formatDate(verifiedAt) ? ` · ${formatDate(verifiedAt)}` : ""}</Chip>
                                         : <Chip tone="warn">{labelText("인증 전")}</Chip>}
@@ -508,7 +532,7 @@ function InfoPanel({ user, token, accountDisplay, internalEmail, verifiedAt, onS
                         </MypageInquiryLink>
                     )}
                 />
-                {(internalEmail || verifiedAt === null) && (
+                {canVerify && (
                     <li className="pf-tip">
                         <i className="fa-solid fa-coins" aria-hidden="true" />
                         <span>{labelText(internalEmail ? "이메일을 등록 · 인증하면 주문 안내를 받고 20C도 받아요." : "이메일을 인증하면 가입 혜택 20C가 들어와요.")}</span>
@@ -662,7 +686,7 @@ function SecurityPanel({ user, token, provider, providerLabel, accountDisplay, i
 }
 
 /* ═════════ 알림 수신 ═════════ */
-function NoticePanel({ token, internalEmail }: { token?: string; internalEmail: boolean }) {
+function NoticePanel({ token, internalEmail, canVerify }: { token?: string; internalEmail: boolean; canVerify: boolean }) {
     const { menuLabel: labelText } = useI18n();
     const [state, setState] = useState<"loading" | "on" | "off" | "unknown">(internalEmail || !token ? "unknown" : "loading");
     const [consented, setConsented] = useState(false);
@@ -737,7 +761,7 @@ function NoticePanel({ token, internalEmail }: { token?: string; internalEmail: 
                         <button type="button" className="pf-act" disabled={saving} onClick={unsubscribe}>
                             <i className="fa-solid fa-bell-slash" aria-hidden="true" />{labelText(saving ? "저장하는 중" : "그만 받기")}
                         </button>
-                    ) : internalEmail ? (
+                    ) : internalEmail && canVerify ? (
                         <Link href="/mypage/#daenglab-wallet" className="pf-act"><i className="fa-solid fa-at" aria-hidden="true" />{labelText("이메일 등록")}</Link>
                     ) : undefined}
                 >

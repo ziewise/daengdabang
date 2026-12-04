@@ -20,7 +20,10 @@ for (const relativePage of pages) {
         throw new Error(`${relativePage} rendered the unavailable signup challenge.`);
     }
 
-    if (!/data-signup-bot-challenge(?:=|\s|>)/.test(html)) {
+    // Static signup initially renders the access check. The challenge remains
+    // in the page bundle and mounts only when registration is publicly open.
+    const gatedSignup = relativePage === "auth/signup/index.html" && html.includes("data-signup-access");
+    if (!gatedSignup && !/data-signup-bot-challenge(?:=|\s|>)/.test(html)) {
         throw new Error(`${relativePage} did not render the signup challenge.`);
     }
 

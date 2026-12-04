@@ -48,6 +48,7 @@ import ShippingDetailsSection from "@/components/checkout/ShippingDetailsSection
 import { AddressSearchModal, type PickedAddress } from "@/components/mypage/AddressModal";
 import SavedAddressPickerModal, { type SavedAddressLoadState } from "@/components/checkout/SavedAddressPickerModal";
 // 2026-10-28 정식 오픈 전 결제 잠금 안내 창(주문 · 토스 결제창 없이)
+import { useStorefrontAccess } from "@/hooks/useStorefrontAccess";
 import PrelaunchNoticeModal from "@/components/checkout/PrelaunchNoticeModal";
 import { cartProducts } from "@/lib/shop";
 // 바로 구매 전용 목록(2026-11-11) — 주소에 buy=now 면 장바구니 대신 이 목록만 주문 · 결제
@@ -223,7 +224,8 @@ export default function CheckoutPage() {
     const prefilledAddressRef = useRef("");
     // 웹 비회원 주문 — "비회원으로 주문 중" 표시(이 탭) · 주문자 정보 · 서버 연결 여부(꺼져 있으면 결제는 지금처럼 로그인 뒤)
     const guestMode = useSyncExternalStore(subscribeGuestMode, readGuestMode, () => false);
-    const guestFeature = useSyncExternalStore(subscribeGuestMode, guestOrderEnabled, () => process.env.NEXT_PUBLIC_GUEST_ORDER !== "0");
+    const access = useStorefrontAccess();
+    const guestEnabled = useSyncExternalStore(subscribeGuestMode, guestOrderEnabled, () => process.env.NEXT_PUBLIC_GUEST_ORDER !== "0");
     const [guestBuyer, setGuestBuyer] = useState<GuestBuyer>(emptyGuestBuyer);
     const [guestErrors, setGuestErrors] = useState<GuestBuyerErrors>({});
 
@@ -244,6 +246,7 @@ export default function CheckoutPage() {
     const loginHref = `/auth/login?redirect=${encodeURIComponent(checkoutHref(paymentMethod, naverPayEnabled))}`;
     const signupHref = `/auth/signup?redirect=${encodeURIComponent(checkoutHref(paymentMethod, naverPayEnabled))}`;
     // 비회원 결제 — 로그인 안 했고 · 비회원을 골랐고 · 서버가 연결됐을 때만
+    const guestFeature = access === "public" && guestEnabled;
     const guestCheckout = !signedInForPayment && guestMode && guestFeature;
     const directEasyPay = tossCardOptions(paymentMethod, naverPayEnabled).flowMode === "DIRECT";
     const quoteRequestKey = accessToken
@@ -639,7 +642,7 @@ export default function CheckoutPage() {
                     {/* 웹 전용 — 로그인 안 했으면 회원/비회원 고르기 · 비회원 주문자 정보(앱은 hidden) */}
                     {!signedInForPayment && (
                         <div className="hidden" data-guest-web="checkout">
-                            {guestMode ? (
+                            {guestMode && guestFeature ? (
                                 <GuestBuyerForm
                                     buyer={guestBuyer}
                                     onChange={(next) => {
@@ -653,7 +656,7 @@ export default function CheckoutPage() {
                                     onCopyToDelivery={() => changeDelivery({ ...deliveryDraft, recipientName: guestBuyer.name.trim(), phone: guestBuyer.phone.trim() })}
                                 />
                             ) : (
-                                <GuestChooser loginHref={loginHref} />
+                                <GuestChooser loginHref={loginHref} ready={guestFeature} />
                             )}
                         </div>
                     )}

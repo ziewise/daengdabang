@@ -25,7 +25,7 @@ import {
 const UI = "/images/ui/";
 
 /** 회원 / 비회원 고르기 */
-export function GuestChooser({ loginHref }: { loginHref: string }) {
+export function GuestChooser({ loginHref, ready }: { loginHref: string; ready: boolean }) {
     const { menuLabel: labelText } = useI18n();
     return (
         <div className="gw-choose" role="group" aria-label={labelText("주문 방법")}>
@@ -36,10 +36,10 @@ export function GuestChooser({ loginHref }: { loginHref: string }) {
                 <span><b>{labelText("회원으로 주문")}</b><small>{labelText("로그인하면 저장된 배송지를 불러와요")}</small></span>
                 <i className="fa-solid fa-chevron-right" aria-hidden="true" />
             </Link>
-            <button type="button" onClick={() => setGuestCheckoutMode(true)} data-guest-checkout-start>
+            <button type="button" disabled={!ready} onClick={() => setGuestCheckoutMode(true)} data-guest-checkout-start>
                 {/* eslint-disable-next-line @next/next/no-img-element -- 3D 그림 */}
                 <img src={`${UI}header-cart-128.webp`} alt="" aria-hidden="true" />
-                <span><b>{labelText("비회원으로 계속")}</b><small>{labelText("가입 없이 이번 주문만 해요")}</small></span>
+                <span><b>{labelText("비회원으로 계속")}</b><small>{labelText(ready ? "가입 없이 이번 주문만 해요" : "비회원 결제는 정식 오픈 후 이용할 수 있어요.")}</small></span>
                 <i className="fa-solid fa-chevron-right" aria-hidden="true" />
             </button>
         </div>
@@ -159,13 +159,13 @@ export function GuestPayBox({ ready, loginHref, signupHref, guestMode }: { ready
                 <i className="fa-solid fa-circle-info" aria-hidden="true" />
                 <span>
                     <b>{labelText(guestMode ? "비회원 결제는 준비 중이에요" : "결제는 로그인 뒤에 열려요")}</b>
-                    {labelText(guestMode ? "지금은 주문서까지 볼 수 있어요. 회원으로 로그인하면 바로 결제할 수 있어요." : "회원으로 로그인하거나, 위에서 비회원 주문을 골라 주세요.")}
+                    {labelText(!ready ? "정식 오픈 전에는 기존 회원만 결제할 수 있어요." : guestMode ? "지금은 주문서까지 볼 수 있어요. 회원으로 로그인하면 바로 결제할 수 있어요." : "회원으로 로그인하거나, 위에서 비회원 주문을 골라 주세요.")}
                 </span>
             </p>
             {/* 로그인 · 가입 버튼 줄 — 두 칸 */}
             <span className="gw-paybox-go">
                 <Link href={loginHref} className="gw-pill is-pink"><i className="fa-solid fa-right-to-bracket" aria-hidden="true" />{labelText("로그인")}</Link>
-                <Link href={signupHref} className="gw-pill"><i className="fa-solid fa-user-plus" aria-hidden="true" />{labelText("회원가입")}</Link>
+                {ready && <Link href={signupHref} className="gw-pill"><i className="fa-solid fa-user-plus" aria-hidden="true" />{labelText("회원가입")}</Link>}
             </span>
         </div>
     );

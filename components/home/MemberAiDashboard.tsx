@@ -19,6 +19,7 @@ import Image from "next/image";
 import Link from "next/link";
 import TreasureDial, { type DialSlice } from "@/components/growth/TreasureDial";
 import {
+    DdbApiError,
     claimDaengLabAttendance,
     completeDaengLabCareTask,
     loadDaengLabAttendance,
@@ -27,7 +28,7 @@ import {
     type DaengLabCareTaskId,
     type DaengLabEngagement,
 } from "@/lib/customer-api";
-import { useAuth, type PetProfile } from "@/lib/store";
+import { useAuth, type PetProfile, type User } from "@/lib/store";
 import { petLensProfileHref } from "@/lib/petlens-routing";
 import { getPetBreedVisual, resolvePetBreedId } from "@/lib/pet-companion-breeds";
 
@@ -115,12 +116,18 @@ type Slot =
     | { kind: "task"; taskId: DaengLabCareTaskId; title: string; description: string; xp: number; completed: boolean }
     | { kind: "analysis" };
 
-export default function MemberAiDashboard({ variant = "home" }: Props) {
-    const { menuLabel: labelText } = useI18n();
+const SESSION_EXPIRED = "로그인 시간이 끝났어요. 다시 로그인해 주세요.";
+
+export default function MemberAiDashboard(props: Props) {
     const { hydrated, user } = useAuth();
+    return <Dashboard key={user?.apiAccessToken} {...props} hydrated={hydrated} user={user} />;
+}
+
+function Dashboard({ variant = "home", hydrated, user }: Props & { hydrated: boolean; user: User | null }) {
+    const { menuLabel: labelText } = useI18n();
     const [attendance, setAttendance] = useState<DaengLabAttendance | null>(null);
     const [engagement, setEngagement] = useState<DaengLabEngagement | null>(null);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(Boolean(user?.apiAccessToken));
     const [savingTask, setSavingTask] = useState<DaengLabCareTaskId | null>(null);
     const [error, setError] = useState("");
     const [selectedPetKey, setSelectedPetKey] = useState("");
@@ -143,7 +150,7 @@ export default function MemberAiDashboard({ variant = "home" }: Props) {
             setAttendance(nextAttendance);
             setEngagement(nextEngagement);
         } catch (reason) {
-            setError(reason instanceof Error ? reason.message : "오늘의 AI 대시보드를 불러오지 못했습니다.");
+            setError(reason instanceof DdbApiError && reason.status === 401 ? SESSION_EXPIRED : "오늘의 AI 대시보드를 불러오지 못했습니다.");
         } finally {
             setLoading(false);
         }
@@ -204,7 +211,7 @@ export default function MemberAiDashboard({ variant = "home" }: Props) {
     };
 
     if (!hydrated) return variant === "home" ? null : <DashboardLoading />;
-    if (!user) {
+    if (!user || !accessToken || error === SESSION_EXPIRED) {
         if (variant === "home") return null;
         return (
             <div className="mx-auto w-full max-w-[900px] px-4 py-16 text-center md:px-6">
@@ -229,7 +236,7 @@ export default function MemberAiDashboard({ variant = "home" }: Props) {
             setEngagement(nextEngagement);
             return next.newlyClaimed;
         } catch (reason) {
-            setError(reason instanceof Error ? reason.message : "출근도장을 찍지 못했습니다.");
+            setError(reason instanceof DdbApiError && reason.status === 401 ? SESSION_EXPIRED : "출근도장을 찍지 못했습니다.");
             return false;
         }
     };
@@ -243,7 +250,7 @@ export default function MemberAiDashboard({ variant = "home" }: Props) {
             setEngagement(next);
             return true;
         } catch (reason) {
-            setError(reason instanceof Error ? reason.message : "돌봄 기록을 저장하지 못했습니다.");
+            setError(reason instanceof DdbApiError && reason.status === 401 ? SESSION_EXPIRED : "돌봄 기록을 저장하지 못했습니다.");
             return false;
         } finally {
             setSavingTask(null);
