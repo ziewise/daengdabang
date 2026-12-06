@@ -446,7 +446,7 @@ function SupplierDetailContent({ product: p }: { product: CatalogProduct }) {
                 const alt = metadata?.alt ?? `${p.name} 상세정보 ${index + 1}`;
 
                 return knownDimensions ? (
-                    <NearbyMedia key={src + index} style={{ aspectRatio: width + "/" + height }}>
+                    <NearbyMedia key={`${index}:${src}`} leadPixels={48} style={{ aspectRatio: width + "/" + height }}>
                         <Image
                             src={src}
                             alt={alt}
