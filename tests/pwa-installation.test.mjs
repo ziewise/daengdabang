@@ -56,10 +56,8 @@ test("service worker keeps member and API responses out of caches", () => {
     assert.match(provider, /updateViaCache: "none"/);
     assert.match(provider, /registration\.update\(\)/);
     assert.match(worker, /ddb-shell-v4/);
-    assert.match(worker, /includeUncontrolled: true/);
-    assert.match(worker, /pathname === "\/pwa-refresh"/);
-    assert.match(worker, /pathname === "\/pwa-refresh\.html"/);
-    assert.match(worker, /client\.navigate\(client\.url\)/);
+    assert.match(worker, /await self\.clients\.claim\(\)/);
+    assert.doesNotMatch(worker, /client\.navigate\(/);
     assert.match(worker, /fetch\(request, \{ cache: "no-store" \}\)/);
     assert.match(recovery, /caches\.keys\(\)/);
     assert.match(recovery, /registration\.unregister\(\)/);
