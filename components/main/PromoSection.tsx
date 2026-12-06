@@ -25,6 +25,7 @@
 import { useI18n } from "@/lib/i18n";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import NearbyMedia from "@/components/site/NearbyMedia";
 import { promoCardForSeason, seasonOf, type SeasonKey } from "@/lib/promo-season";
 import Link from "@/components/site/IntentLink";
 import { WEB_PROMO_CARDS, type PromoCard } from "@/lib/menu-data";
@@ -60,7 +61,7 @@ export default function PromoSection({ season: builtSeason = "autumn" }: { seaso
                 {/* 1 featured + 4 small 그리드 — 헤더 드롭다운과 동일한 PROMO_CARDS 사용 */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 auto-rows-[130px] md:auto-rows-[200px] lg:auto-rows-[220px]">
                     {WEB_PROMO_CARDS.map((card) => withSeason(card, season)).map((t, i) => (
-                        <PromoTileCard key={t.href} tile={t} priority={i === 0} index={i} />
+                        <PromoTileCard key={t.href} tile={t} index={i} />
                     ))}
                 </div>
             </div>
@@ -68,7 +69,7 @@ export default function PromoSection({ season: builtSeason = "autumn" }: { seaso
     );
 }
 
-function PromoTileCard({ tile, priority, index }: { tile: PromoCard; priority: boolean; index: number }) {
+function PromoTileCard({ tile, index }: { tile: PromoCard; index: number }) {
     const { menuLabel: labelText } = useI18n();
     const isFeatured = !!tile.featured;
     // 섹션은 긴 제목(titleFull) 우선, 없으면 공용 title
@@ -82,9 +83,11 @@ function PromoTileCard({ tile, priority, index }: { tile: PromoCard; priority: b
         >
             {/* 배경 미디어 — video / images[] / image / (없으면) color+아이콘.
                 사진 틀(data-promo-photo): 앱은 칸 전체 그대로, 웹은 흰 액자 안 사진 자리(아래 글 칸만큼 비움) */}
-            <span data-promo-photo className="absolute inset-0 block">
-                <PromoMedia tile={tile} isFeatured={isFeatured} priority={priority} />
-            </span>
+            <div data-promo-photo className="absolute inset-0 block">
+                <NearbyMedia className="absolute inset-0">
+                    <PromoMedia tile={tile} isFeatured={isFeatured} />
+                </NearbyMedia>
+            </div>
 
             {/* 웹 전용 액자 아래 글(앱은 hidden) — 번호 · 제목 · 설명 · 보러 가기. 웹은 사진 위 글자 없이 여기만 보임 */}
             <span data-promo-cap className="hidden">
@@ -157,11 +160,9 @@ function PromoTileCard({ tile, priority, index }: { tile: PromoCard; priority: b
 function PromoMedia({
     tile,
     isFeatured,
-    priority,
 }: {
     tile: PromoCard;
     isFeatured: boolean;
-    priority: boolean;
 }) {
     const [imageIdx, setImageIdx] = useState(0);
     const sizes = isFeatured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw";
@@ -200,7 +201,6 @@ function PromoMedia({
                         alt={tile.title}
                         fill
                         sizes={sizes}
-                        priority={priority && i === 0}
                         className={`object-cover transition-opacity duration-700 ${i === imageIdx ? "opacity-100" : "opacity-0"}`}
                     />
                 ))}
@@ -216,8 +216,7 @@ function PromoMedia({
                 <img
                     src={tile.image}
                     alt={tile.title}
-                    loading={priority ? "eager" : "lazy"}
-                    fetchPriority={priority ? "high" : undefined}
+                    loading="lazy"
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -231,7 +230,6 @@ function PromoMedia({
                 alt={tile.title}
                 fill
                 sizes={sizes}
-                priority={priority}
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
         );

@@ -12,6 +12,7 @@ import { useI18n } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/site/IntentLink";
 import Image from "next/image";
+import NearbyMedia from "@/components/site/NearbyMedia";
 import styles from "./brand-slider.module.css";
 
 interface BrandSlide {
@@ -105,7 +106,7 @@ export default function BrandSlider() {
 
                 <div className={styles.wrap}>
                     {/* 슬라이드 4장 — fade-cross. 각 슬라이드 내부에 Next.js Image 로 브랜드 사진 */}
-                    {SLIDES.map((s, i) => (
+                    <NearbyMedia className="absolute inset-0">{SLIDES.map((s, i) => (
                         <div
                             key={i}
                             className={`${styles.slide} ${i === idx ? styles.active : ""}`}
@@ -116,11 +117,10 @@ export default function BrandSlider() {
                                 alt={`${s.brandName} - ${menuLabel(s.desc)}`}
                                 fill
                                 sizes="(max-width: 768px) 100vw, 1400px"
-                                priority={i === 0}
                                 className="object-cover"
                             />
                         </div>
-                    ))}
+                    ))}</NearbyMedia>
 
                     {/* 다크 오버레이 — 브랜드별로 어두운 쪽 다름
                         Ruffwear(텍스트 우측) → 우측 어둡게 / Rex Specs(텍스트 좌측) → 좌측 어둡게 */}

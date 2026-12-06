@@ -72,6 +72,7 @@ function renderDetails(product, content, locale = "ko", translation) {
     const { default: ProductTabs } = loadModule("components/products/detail/ProductTabs.tsx", {
         './ProductReviewPanel': () => React.createElement('div', { 'data-review-panel': true }),
         "./ManufacturerProductGuide": guide,
+        "@/components/site/NearbyMedia": "div",
         "@/lib/catalog/manufacturer-guide": { guideDescription },
         "next/image": imageStub,
         "@/lib/catalog/english-detail-sections": englishDetail,

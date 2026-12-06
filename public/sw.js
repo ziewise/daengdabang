@@ -34,21 +34,7 @@ self.addEventListener("activate", (event) => {
                 .map((name) => caches.delete(name)),
         );
         await self.clients.claim();
-        const windowClients = await self.clients.matchAll({
-            type: "window",
-            includeUncontrolled: true,
-        });
-        // Navigation fetches wait for activation to finish. Awaiting them here
-        // deadlocks the first controlled load; let activation finish first.
-        void Promise.all(windowClients.map(async (client) => {
-            try {
-                const pathname = new URL(client.url).pathname.replace(/\/+$/, "") || "/";
-                if (pathname === "/pwa-refresh" || pathname === "/pwa-refresh.html") return;
-                await client.navigate(client.url);
-            } catch {
-                // A closing/backgrounded window may no longer be navigable.
-            }
-        }));
+        // Claim existing tabs in place. The next user navigation gets fresh HTML.
     })());
 });
 

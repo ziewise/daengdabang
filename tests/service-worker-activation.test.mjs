@@ -29,6 +29,6 @@ test('first controlled navigation cannot block service worker activation', async
             new Promise(resolve => setTimeout(() => resolve('blocked'), 100)),
         ]);
         assert.equal(result, 'activated');
-        assert.equal(navigationStarted, true);
+        assert.equal(navigationStarted, false);
     } finally { releaseNavigation(); }
 });

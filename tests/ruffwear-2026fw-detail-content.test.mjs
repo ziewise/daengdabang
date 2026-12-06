@@ -126,6 +126,7 @@ test("all approved JSK details bypass legacy editorial indices and render every 
         require: (id) => {
             if (id === "react") return { ...require("react"), useState: () => [false, () => {}] };
             if (id === "react/jsx-runtime") return require(id);
+            if (id === "@/components/site/NearbyMedia") return "div";
             if (id === "next/image") return "source-image";
             if (id === "next/link") return "a";
             if (id === "./ManufacturerProductGuide") return () => { throw new Error("Supplier originals must render their own images"); };

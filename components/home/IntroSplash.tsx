@@ -163,7 +163,7 @@ export default function IntroSplash() {
         };
     }, [visible]);
 
-    const close = () => {
+    const markSeen = () => {
         try {
             const viewportKey = introMobileRef.current
                 ? `${INTRO_SEEN_KEY}.mobile`
@@ -172,6 +172,10 @@ export default function IntroSplash() {
         } catch {
             // Non-critical; the splash can still close for this render.
         }
+    };
+
+    const close = () => {
+        markSeen();
         setVisible(false);
         setIntroActive(false);
     };
@@ -205,6 +209,7 @@ export default function IntroSplash() {
                     muted
                     playsInline
                     preload="auto"
+                    onPlaying={markSeen}
                     onCanPlay={(event) => {
                         event.currentTarget.defaultPlaybackRate = 1;
                         event.currentTarget.playbackRate = 1;

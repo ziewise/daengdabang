@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link";
 import ProductReviewPanel from "./ProductReviewPanel";
 import Image from "next/image";
+import NearbyMedia from "@/components/site/NearbyMedia";
 import ManufacturerProductGuide from "./ManufacturerProductGuide";
 import { guideDescription } from "@/lib/catalog/manufacturer-guide";
 import type { CatalogProduct } from "@/lib/catalog";
@@ -445,15 +446,16 @@ function SupplierDetailContent({ product: p }: { product: CatalogProduct }) {
                 const alt = metadata?.alt ?? `${p.name} 상세정보 ${index + 1}`;
 
                 return knownDimensions ? (
-                    <Image
-                        key={`${index}:${src}`}
-                        src={src}
-                        alt={alt}
-                        width={width}
-                        height={height}
-                        sizes="(max-width: 860px) 100vw, 860px"
-                        className="block h-auto w-full"
-                    />
+                    <NearbyMedia key={src + index} style={{ aspectRatio: width + "/" + height }}>
+                        <Image
+                            src={src}
+                            alt={alt}
+                            width={width}
+                            height={height}
+                            sizes="(max-width: 860px) 100vw, 860px"
+                            className="block h-auto w-full"
+                        />
+                    </NearbyMedia>
                 ) : (
                     // Unknown source dimensions must use their natural ratio, without invented sizing.
                     // eslint-disable-next-line @next/next/no-img-element
