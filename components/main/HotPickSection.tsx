@@ -20,6 +20,7 @@ import type { CatalogProduct } from "@/lib/catalog";
 import { HOT_PICK_GROUPS, pickHotPickTopThree } from "@/lib/catalog/native-shop-data";
 import { catalogPriceBadgeClass, catalogPriceBadgeLabel } from "@/lib/catalog/price-badge";
 import { productPurchaseState, purchaseStateLabel } from "@/lib/catalog/inventory";
+import NearbyMedia from "@/components/site/NearbyMedia";
 import ProductColorImage from "@/components/products/ProductColorImage";
 import { productHref } from "@/lib/product-url";
 import { productCardImage } from "@/lib/catalog/card-image";
@@ -39,15 +40,40 @@ const RANK_TONE = ["bg-[#f6b73c] text-[#5a3a00]", "bg-[#b9c6d4] text-[#2f3c4a]",
 
 const pickTopThree = pickHotPickTopThree;
 
+function FaceMedia({ p, name, videoSrc }: { p: CatalogProduct; name: string; videoSrc?: string }) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { videoRef, videoActive, activate, deactivate, previewColor, ...videoEvents } = useProductVideo(videoSrc, true);
+    return (
+        <span
+            className="absolute inset-0 block"
+            onMouseEnter={videoSrc ? activate : undefined}
+            onMouseLeave={videoSrc ? deactivate : undefined}
+        >
+            {productCardImage(p) && <ProductColorImage src={productCardImage(p)!} alt={name} sizes="(max-width: 1024px) 46vw, 260px" className={`object-contain p-2 transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:duration-100 ${videoActive ? "opacity-0" : "opacity-100"}`} />}
+            {videoSrc && (
+                <video
+                    ref={videoRef}
+                    src={videoSrc}
+                    style={hoverVideoStyle(videoSrc)}
+                    data-hover-video-fit="cover"
+                    muted
+                    loop={false}
+                    playsInline
+                    preload="none"
+                    {...videoEvents}
+                    className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:duration-100 ${videoActive ? "opacity-100" : "opacity-0"}`}
+                />
+            )}
+            {videoSrc && videoActive && <VideoBrandOverlay src={videoSrc} forceOverlay={hoverVideoFraming(videoSrc)?.restoreBrandOverlay} />}
+        </span>
+    );
+}
+
 // 카드 한 면 — 순위 배지 · 사진 · 브랜드 · 이름 · 가격(공용 상품 카드와 같은 가격 표시)
 function Face({ p, rank, back, shown, ghost }: { p: CatalogProduct; rank: number; back?: boolean; shown: boolean; ghost?: boolean }) {
     const { locale, productName, formatPrice } = useI18n();
     const name = productName(p);
     const purchase = productPurchaseState(p);
-    // 영상은 지금 보이는 면에만 — 뒤에 숨은 면 · 키 맞춤 면은 영상을 붙이지 않음(뒤집히면 새 면에 다시 붙음)
-    const videoSrc = shown && !ghost ? p.video : undefined;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { videoRef, videoActive, activate, deactivate, previewColor, ...videoEvents } = useProductVideo(videoSrc, true);
     return (
         <Link
             href={productHref(p)}
@@ -58,28 +84,11 @@ function Face({ p, rank, back, shown, ghost }: { p: CatalogProduct; rank: number
             className={`ddb-hotpick-face flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ${back ? "ddb-hotpick-back" : ""} ${ghost ? "invisible pointer-events-none" : ""}`}
         >
             {/* 사진 칸 — 마우스를 올리면 상품 영상(있을 때), 내리면 사진으로. 이 동안 섹션은 뒤집기를 멈춰 영상이 끊기지 않음 */}
-            <span
-                className="relative block aspect-square overflow-hidden bg-white"
-                onMouseEnter={videoSrc ? activate : undefined}
-                onMouseLeave={videoSrc ? deactivate : undefined}
-            >
-                {productCardImage(p) && <ProductColorImage src={productCardImage(p)!} alt={name} sizes="(max-width: 1024px) 46vw, 260px" className={`object-contain p-2 transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:duration-100 ${videoActive ? "opacity-0" : "opacity-100"}`} />}
-                {videoSrc && (
-                    <video
-                        ref={videoRef}
-                        src={videoSrc}
-                        style={hoverVideoStyle(videoSrc)}
-                        data-hover-video-fit="cover"
-                        muted
-                        loop={false}
-                        playsInline
-                        preload="none"
-                        {...videoEvents}
-                        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:duration-100 ${videoActive ? "opacity-100" : "opacity-0"}`}
-                    />
-                )}
-                {videoSrc && videoActive && <VideoBrandOverlay src={videoSrc} forceOverlay={hoverVideoFraming(videoSrc)?.restoreBrandOverlay} />}
-            </span>
+            {ghost ? <span className="block aspect-square" /> : (
+                <NearbyMedia as="span" className="relative block aspect-square overflow-hidden bg-white" leadPixels={48}>
+                    <FaceMedia p={p} name={name} videoSrc={shown ? p.video : undefined} />
+                </NearbyMedia>
+            )}
             <span className="block border-t border-neutral-100 p-3 md:p-4">
                 {/* 순위 배지는 사진 밖(사진 왼쪽 위에 브랜드 로고가 찍힌 상품이 많아 가리지 않게) — 브랜드 줄 앞 */}
                 <span className="mb-1.5 flex min-w-0 items-center gap-1.5">
@@ -165,7 +174,7 @@ function MobileRow({ group, items }: { group: (typeof GROUPS)[number]; items: Ca
         <li className="flex items-center gap-2.5 rounded-[22px] bg-white p-2.5 shadow-card">
             {/* 큰 사진 — 누르면 상품 상세 */}
             <Link href={productHref(p)} aria-label={`${rankLabel(shown)} ${name}`} className="relative block h-[88px] w-[88px] shrink-0 overflow-hidden rounded-2xl bg-[#f6efe4]">
-                {image ? <span key={p.id} className="ddb-hp-swap absolute inset-0"><ProductColorImage src={image} alt="" sizes="88px" className="object-contain p-1" /></span> : null}
+                {image ? <NearbyMedia as="span" className="absolute inset-0" leadPixels={48}><span key={p.id} className="ddb-hp-swap absolute inset-0"><ProductColorImage src={image} alt="" sizes="88px" className="object-contain p-1" /></span></NearbyMedia> : null}
                 <span className={`absolute left-1 top-1 z-[1] rounded-full px-1.5 py-px text-[10px] font-black ${RANK_TONE[shown]}`}>{rankLabel(shown)}</span>
             </Link>
             {/* 가운데 — 제품군(누르면 제품군 전체) · 이름 · 가격 */}
@@ -191,7 +200,7 @@ function MobileRow({ group, items }: { group: (typeof GROUPS)[number]; items: Ca
                         aria-label={`${rankLabel(rank)} ${productName(item)} 크게 보기`}
                         className="relative h-[42px] w-[42px] overflow-hidden rounded-xl bg-[#f6efe4] ring-1 ring-neutral-200/70 transition active:scale-95"
                     >
-                        {productCardImage(item) ? <ProductColorImage src={productCardImage(item)!} alt="" sizes="42px" className="object-contain" /> : null}
+                        {productCardImage(item) ? <NearbyMedia as="span" className="absolute inset-0" leadPixels={48}><ProductColorImage src={productCardImage(item)!} alt="" sizes="42px" className="object-contain" /></NearbyMedia> : null}
                         <span className={`absolute -bottom-px -left-px rounded-full px-1 text-[9px] font-black leading-[14px] ${RANK_TONE[rank]}`}>{rank + 1}</span>
                     </button>
                 ))}

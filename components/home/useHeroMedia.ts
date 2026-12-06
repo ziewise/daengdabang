@@ -7,6 +7,13 @@ export function useHeroMedia() {
     const ref = useRef<HTMLElement>(null);
     const introFinished = useSyncExternalStore(subscribeIntro, isIntroFinished, introServerSnapshot);
     const [visible, setVisible] = useState(false);
+    const [painted, setPainted] = useState(false);
+    useEffect(() => {
+        let frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => setPainted(true));
+        });
+        return () => cancelAnimationFrame(frame);
+    }, []);
     useEffect(() => {
         const element = ref.current;
         if (!element) return;
@@ -24,5 +31,5 @@ export function useHeroMedia() {
             reduce.removeEventListener("change", update);
         };
     }, []);
-    return { ref, active: introFinished && visible };
+    return { ref, active: introFinished && visible && painted };
 }

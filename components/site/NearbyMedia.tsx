@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /** Reserve the media box but fetch its contents only as it approaches the reader. */
-export default function NearbyMedia({ children, className, style, leadPixels = 256 }: {
-    children: ReactNode; className?: string; style?: CSSProperties; leadPixels?: number;
+export default function NearbyMedia({ children, className, style, leadPixels = 256, as: Box = "div" }: {
+    children: ReactNode; className?: string; style?: CSSProperties; leadPixels?: number; as?: "div" | "span";
 }) {
-    const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLElement | null>(null);
+    const attach = useCallback((node: HTMLElement | null) => { ref.current = node; }, []);
     const [ready, setReady] = useState(false);
     useEffect(() => {
         if (!ref.current) return;
@@ -24,6 +25,6 @@ export default function NearbyMedia({ children, className, style, leadPixels = 2
             observer.disconnect();
             window.removeEventListener("beforeprint", reveal);
         };
-    }, [leadPixels]);
-    return <div ref={ref} className={className} style={style}>{ready ? children : <noscript>{children}</noscript>}</div>;
+    }, [Box, leadPixels]);
+    return <Box ref={attach} className={className} style={style}>{ready ? children : <noscript>{children}</noscript>}</Box>;
 }

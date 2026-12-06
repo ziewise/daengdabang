@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore, type ChangeEvent } from "react";
-import type { CatalogProduct } from "@/lib/catalog";
 import {
     fallbackHeroWeather,
     getHeroSeason,
@@ -31,10 +30,6 @@ import { readHeroPreview } from "@/lib/site-preview";
 import WatermarkBadge from "./WatermarkBadge";
 // 펫렌즈 모달 런처 — 배지 클릭 시 펫렌즈 실행(Header·FloatingDock 과 동일한 런처)
 import { usePetLensModal } from "@/components/petlens/PetLensModalLauncher";
-
-type Props = {
-    featuredProducts: CatalogProduct[];
-};
 
 const DEFAULT_CONTEXT: HeroContext = {
     weather: "clear",
@@ -131,7 +126,7 @@ function localizedSceneLabel(key: string, fallback: string, locale: "ko" | "en")
     }[base] || "Walk-ready weather";
 }
 
-export default function HeroSection({ featuredProducts: _featuredProducts }: Props) {
+export default function HeroSection() {
     const { ref: heroRef, active: mediaActive } = useHeroMedia();
     // 펫렌즈 모달 열기 — 히어로 배지 클릭 시 실행
     const { open: openPetLens } = usePetLensModal();
@@ -145,6 +140,7 @@ export default function HeroSection({ featuredProducts: _featuredProducts }: Pro
     const weatherRegion = storedWeatherRegion ?? HERO_AUTO_REGION_ID;
     const [context, setContext] = useState<HeroContext>(DEFAULT_CONTEXT);
     const [weatherReport, setWeatherReport] = useState<HeroWeatherReport | null>(null);
+    const [videoRegion, setVideoRegion] = useState<string | null>(null);
     // 교체 전 영상 미리보기 주소(?heroSrc — 없으면 null, 화면 시작 뒤에만 읽어 서버 HTML 과 첫 화면을 맞춤)
     const [previewSrc, setPreviewSrc] = useState<string | null>(null);
     // 모바일(세로) 여부 — 9:16 영상, 데스크탑은 16:9 영상
@@ -162,19 +158,26 @@ export default function HeroSection({ featuredProducts: _featuredProducts }: Pro
         if (!regionReady) return;
 
         let active = true;
+        // Paint the poster and shop controls first. Use a local scene if weather is slow.
+        const fallback = window.setTimeout(() => setVideoRegion(weatherRegion), 1600);
 
         async function refreshWeather() {
             await Promise.resolve();
             if (!active) return;
 
             const manualWeather = readManualHeroWeather();
-            setPreviewSrc(readHeroPreview(window.location.search).src);
+            const preview = readHeroPreview(window.location.search).src;
+            setPreviewSrc(preview);
             setContext(resolveClientContext(manualWeather ?? undefined));
             setWeatherReport(null);
+            if (manualWeather || preview) setVideoRegion(weatherRegion);
             if (manualWeather) return;
 
             const report = await fetchHeroWeatherReport({ regionId: weatherRegion });
-            if (!active || !report) return;
+            if (!active) return;
+            window.clearTimeout(fallback);
+            setVideoRegion(weatherRegion);
+            if (!report) return;
             setWeatherReport(report);
             setContext(resolveClientContext(report.weather, parseOpenMeteoLocalDate(report.localTime)));
         }
@@ -183,6 +186,7 @@ export default function HeroSection({ featuredProducts: _featuredProducts }: Pro
 
         return () => {
             active = false;
+            window.clearTimeout(fallback);
         };
     }, [regionReady, weatherRegion]);
 
@@ -198,6 +202,7 @@ export default function HeroSection({ featuredProducts: _featuredProducts }: Pro
     const heroCandidates = pickHeroVideoCandidates(context, isMobile);
     const heroVideoSource = useHeroVideoSource(previewSrc ? [previewSrc, ...heroCandidates] : heroCandidates);
     const heroVideo = heroVideoSource.src;
+    const playScene = mediaActive && videoRegion === weatherRegion;
     const heroBreed = pickHeroBreed(context.weather, context.timeBucket);
     // 그 영상 속 강아지 견종에 맞는 얼굴 배지 영상 (가을: 아침 맑음·흐림 푸들 · 밤 비 불독, 나머지 기본 견종 / 로그인 펫 견종은 추후)
     const heroBreedVideo = pickHeroBreedVideo(context.weather, context.timeBucket);
@@ -218,7 +223,7 @@ export default function HeroSection({ featuredProducts: _featuredProducts }: Pro
                         PC(16:9)는 협업자 기본 유지(워터마크는 배지가 동적 추적해 가림). */}
                     <video
                         key={heroVideo}
-                        src={mediaActive ? heroVideo : undefined}
+                        src={playScene ? heroVideo : undefined}
                         poster="/images/ui/shop-hero-poster.webp"
                         autoPlay
                         muted
@@ -244,7 +249,7 @@ export default function HeroSection({ featuredProducts: _featuredProducts }: Pro
                     모바일(9:16): 위 video 에서 영상 하단을 잘라내 워터마크가 안 보이므로, 배지는
                     "가림"이 아니라 "재미 요소"다. 잘 보이고 화면 하단에 안 잘리는 우측 중하단(78%)에 둔다. */}
                 <WatermarkBadge
-                    playbackActive={mediaActive}
+                    playbackActive={playScene}
                     src={heroBreedVideo}
                     xRatio={isMobile ? 0.82 : 0.88}
                     yRatio={isMobile ? 0.58 : 0.78}
@@ -323,6 +328,9 @@ export default function HeroSection({ featuredProducts: _featuredProducts }: Pro
                                 {locale === "en" ? "for your dog" : "댕댕이의 일상"}
                             </span>
                         </h1>
+                        <a href="/?intro=1" className="mt-3 hidden w-fit rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-white hover:bg-black/65 focus-visible:outline-2 md:inline-flex">
+                            {locale === "en" ? "Watch intro" : "인트로 보기"}
+                        </a>
                     </div>
                 </div>
             </div>

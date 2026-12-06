@@ -7,7 +7,6 @@
  *   - IntroSplash  : 인트로 스플래시
  *   - HeroSection  : 날씨/시간대/계절/회원상태 반응 동적 히어로
  *                    (lib/hero-assets, lib/hero-weather, Open-Meteo API)
- *                    featuredProducts = getBestProducts(4)
  *
  * [우리 구성 — 메인 섹션]
  *   - RecommendSection  : 로그인 회원 + 등록 펫 기반 맞춤 추천 (비로그인 시 미노출)
@@ -20,7 +19,6 @@
  * 데이터는 모두 협업자 lib/catalog (외부 리뷰·CDN 영상 통합) 에서 가져옴.
  * 각 섹션의 의존성(ProductCard, hooks, lib/recommendations 등)은 호환 확인 완료.
  */
-import { getBestProducts } from "@/lib/catalog";
 import IntroSplash from "@/components/home/IntroSplash";
 import HeroSection from "@/components/home/HeroSection";
 import RecommendSection from "@/components/main/RecommendSection";
@@ -36,15 +34,13 @@ import MobileAppInstallStrip from "@/components/pwa/MobileAppInstallStrip";
 import SitePreviewGuard from "@/components/home/SitePreviewGuard";
 
 export default function HomePage() {
-    // 동적 히어로에 넘길 운영자 검수 추천 상품 4개
-    const heroProducts = getBestProducts(4);
-
     return (
         <>
+            <link rel="preload" as="image" href="/images/ui/shop-hero-poster.webp" fetchPriority="high" />
             {/* 협업자 — 인트로 + 동적 히어로 (날씨/시간/계절 반응) */}
             <SitePreviewGuard />
             <IntroSplash />
-            <HeroSection featuredProducts={heroProducts} />
+            <HeroSection />
 
             {/* 플로팅 FAB(FloatingDock) 등장 기준점 — 히어로를 지나면 펫렌즈/챗봇 버튼 노출 */}
             <div id="fab-reveal-sentinel" aria-hidden="true" />

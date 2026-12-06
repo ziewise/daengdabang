@@ -66,12 +66,21 @@ export default function IntroSplash() {
         };
 
         try {
-            const introMode = new URLSearchParams(window.location.search).get("intro");
+            const params = new URLSearchParams(window.location.search);
+            const introMode = params.get("intro");
             if (introMode === "0") { setIntroActive(false); return; }
             // 앱(앱 틀)에서 쇼핑 탭으로 들어올 때는 인트로 영상 없이 바로 쇼핑 화면 (로컬 시안)
             if (introMode !== "1" && isAppModeNow()) { setIntroActive(false); return; }
             if (introMode === "1") {
                 show();
+                return;
+            }
+            if (readIntroPreviewSrc(window.location.search) || params.get("introVideo")) {
+                show();
+                return;
+            }
+            if (!mobile) {
+                setIntroActive(false);
                 return;
             }
             const viewportKey = mobile
