@@ -315,6 +315,8 @@ html:not(.ddb-app-mode) :is(main[data-pl-page], main[data-search-page]) .xcmp {
 
 /* ═════════ ⑦ 대기 화면 뼈대 — 전체상품 · 제품군 · 검색 페이지 Suspense fallback (2026-10-26) ═════════ */
 html:not(.ddb-app-mode) [data-list-fallback] {
+    width: 100%;
+    min-height: calc(100svh - var(--header-height, 72px));
     padding-top: 32px;
 
     /* 글은 화면 읽기용으로만 남김 */
