@@ -20,7 +20,6 @@ import { loadIntroList, pickFromIntroList } from "@/lib/intro-r2";
 import { readIntroPreviewSrc } from "@/lib/site-preview";
 import { setIntroActive } from "@/lib/intro-state";
 
-const INTRO_SEEN_KEY = "ddb.intro.seen.v2";
 const MIN_INTRO_MS = 2200;
 
 export default function IntroSplash() {
@@ -32,7 +31,6 @@ export default function IntroSplash() {
     const [introVideoSrc, setIntroVideoSrc] = useState("");
     const shownAtRef = useRef(0);
     const introVideoRef = useRef<HTMLVideoElement>(null);
-    const introMobileRef = useRef(false);
     const closeTimerRef = useRef<number | null>(null);
     // 인트로 판 — 뜨는 순간 초점(키보드 Escape 로 바로 건너뛰기)
     const splashRef = useRef<HTMLDivElement>(null);
@@ -41,57 +39,33 @@ export default function IntroSplash() {
     const fellBackRef = useRef(false);
 
     useEffect(() => {
-        // 모바일 여부 1회 판단 (영상 선택 + 인트로 본 기록 키에 공통 사용)
-        const mobile = isMobile;
-        introMobileRef.current = mobile;
+        const params = new URLSearchParams(window.location.search);
+        const mode = params.get("intro");
+        const requested = params.get("introVideo");
+        const preview = readIntroPreviewSrc(window.location.search);
+        const wantsPreview = (preview || requested) && !isAppModeNow();
+        if (mode === "0" || (mode !== "1" && !wantsPreview)) {
+            setIntroActive(false);
+            return;
+        }
 
-        const show = () => {
-            setIntroActive(true);
-            const requested = new URLSearchParams(window.location.search).get("introVideo");
-            requestedIdRef.current = requested;
-            shownAtRef.current = Date.now();
-            setVisible(true);
-            // 미리보기로 고른 영상이 있으면 목록 없이 그것(재생 오류면 아래 onError 가 예전 목록으로)
-            const previewSrc = readIntroPreviewSrc(window.location.search);
-            if (previewSrc) {
-                setIntroVideoSrc(previewSrc);
-                return;
-            }
-            // R2 목록(1.5초 안) → 없으면 예전 코드 목록. 그동안은 인트로 배경만 보임
+        setIntroActive(true);
+        requestedIdRef.current = requested;
+        shownAtRef.current = Date.now();
+        setVisible(true);
+        let cancelled = false;
+        if (preview) {
+            setIntroVideoSrc(preview);
+        } else {
             void loadIntroList().then((list) => {
+                if (cancelled) return;
                 const fromR2 = list ? pickFromIntroList(list, requested) : null;
                 if (!fromR2) fellBackRef.current = true;
                 setIntroVideoSrc(fromR2 ?? pickIntroVideo(requested));
             });
-        };
-
-        try {
-            const params = new URLSearchParams(window.location.search);
-            const introMode = params.get("intro");
-            if (introMode === "0") { setIntroActive(false); return; }
-            // 앱(앱 틀)에서 쇼핑 탭으로 들어올 때는 인트로 영상 없이 바로 쇼핑 화면 (로컬 시안)
-            if (introMode !== "1" && isAppModeNow()) { setIntroActive(false); return; }
-            if (introMode === "1") {
-                show();
-                return;
-            }
-            if (readIntroPreviewSrc(window.location.search) || params.get("introVideo")) {
-                show();
-                return;
-            }
-            if (!mobile) {
-                setIntroActive(false);
-                return;
-            }
-            const viewportKey = mobile
-                ? `${INTRO_SEEN_KEY}.mobile`
-                : `${INTRO_SEEN_KEY}.desktop`;
-            if (window.sessionStorage.getItem(viewportKey)) { setIntroActive(false); return; }
-            show();
-        } catch {
-            show();
         }
-    }, [isMobile]);
+        return () => { cancelled = true; setIntroActive(false); };
+    }, []);
 
     useEffect(() => {
         if (!visible) return;
@@ -172,19 +146,7 @@ export default function IntroSplash() {
         };
     }, [visible]);
 
-    const markSeen = () => {
-        try {
-            const viewportKey = introMobileRef.current
-                ? `${INTRO_SEEN_KEY}.mobile`
-                : `${INTRO_SEEN_KEY}.desktop`;
-            window.sessionStorage.setItem(viewportKey, "1");
-        } catch {
-            // Non-critical; the splash can still close for this render.
-        }
-    };
-
     const close = () => {
-        markSeen();
         setVisible(false);
         setIntroActive(false);
     };
@@ -218,7 +180,6 @@ export default function IntroSplash() {
                     muted
                     playsInline
                     preload="auto"
-                    onPlaying={markSeen}
                     onCanPlay={(event) => {
                         event.currentTarget.defaultPlaybackRate = 1;
                         event.currentTarget.playbackRate = 1;

@@ -328,7 +328,7 @@ export default function HeroSection() {
                                 {locale === "en" ? "for your dog" : "댕댕이의 일상"}
                             </span>
                         </h1>
-                        <a href="/?intro=1" className="mt-3 hidden w-fit rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-white hover:bg-black/65 focus-visible:outline-2 md:inline-flex">
+                        <a href="/?intro=1" className="mt-3 inline-flex min-h-11 w-fit items-center rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-white hover:bg-black/65 focus-visible:outline-2 md:min-h-0">
                             {locale === "en" ? "Watch intro" : "인트로 보기"}
                         </a>
                     </div>
