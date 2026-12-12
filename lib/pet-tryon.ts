@@ -584,6 +584,7 @@ export async function startPetTryOn(
     correctionIssues: PetTryOnCorrectionIssue[] = [],
     confirmPreciseRegeneration = false,
     hybridContext: PetTryOnHybridContext = {},
+    confirmEmailWaitlist?: () => Promise<boolean>,
 ): Promise<PetTryOnApiOutcome<PetTryOnResult>> {
     if (!product.image || !petTryOnReferencePhoto(product, pet) || !pet.apiProfileId) {
         return failure("invalid_request", false);
@@ -595,7 +596,7 @@ export async function startPetTryOn(
 
     try {
         const capabilities = probeOnDeviceCapabilities();
-        const response = await fetchWithTimeout(`${base}/api/v1/pet-tryon/render`, {
+        const submit = (joinEmailWaitlist: boolean) => fetchWithTimeout(`${base}/api/v1/pet-tryon/render`, {
             method: "POST",
             headers,
             body: JSON.stringify({
@@ -620,8 +621,17 @@ export async function startPetTryOn(
                 ),
                 ...(correctionIssues.length > 0 ? { correction_issues: correctionIssues } : {}),
                 ...(confirmPreciseRegeneration ? { confirm_precise_regeneration: true } : {}),
+                ...(joinEmailWaitlist ? { join_email_waitlist: true } : {}),
             }),
         }, signal, START_REQUEST_TIMEOUT_MS);
+        let response = await submit(false);
+        if (response.status === 429 && confirmEmailWaitlist && !signal?.aborted) {
+            const problem = await response.json().catch(() => null);
+            if (problem?.detail?.code === "smart_fit_email_waitlist_available") {
+                if (!await confirmEmailWaitlist() || signal?.aborted) return failure("aborted", false);
+                response = await submit(true);
+            }
+        }
         if (!response.ok) return responseFailure(response);
         const result = parseResult(await response.json());
         return result.jobId

@@ -465,6 +465,60 @@ function formatElapsed(seconds: number) {
     return `${String(minutes).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+type WaitlistOffer = {
+    task: BackgroundPetTryOnTask;
+    answer: (accepted: boolean) => void;
+};
+
+function SmartFitWaitlistDialog({ offer, registered }: { offer: WaitlistOffer; registered: boolean }) {
+    const { locale } = useI18n();
+    const en = locale === "en";
+    const dialog = useRef<HTMLDialogElement>(null);
+    const title = useId();
+    const description = useId();
+    useLayoutEffect(() => {
+        const element = dialog.current!;
+        element.showModal();
+        return () => element.close();
+    }, []);
+    return (
+        <dialog
+            ref={dialog}
+            aria-labelledby={title}
+            aria-describedby={description}
+            onCancel={(event) => { event.preventDefault(); offer.answer(false); }}
+            className="fixed inset-0 m-auto w-[min(380px,calc(100vw-32px))] rounded-3xl bg-white p-6 text-left text-neutral-900 shadow-2xl backdrop:bg-black/45"
+        >
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold text-indigo-700">
+                <i aria-hidden="true" className="fa-solid fa-envelope" />
+                <span className="truncate">Smart Fit · {offer.task.productName}</span>
+            </div>
+            <h2 id={title} className="break-keep text-lg font-black leading-snug">
+                {en ? "Would you like the result by email?" : "완성되면 이메일로 보내드릴까요?"}
+            </h2>
+            <p id={description} className="mt-2 break-keep text-sm font-medium leading-6 text-neutral-700">
+                {en
+                    ? "Smart Fit is busier than usual. We can save your place while you keep shopping."
+                    : "지금은 입혀보기 요청이 많아 평소보다 오래 걸려요."}
+                {" "}
+                {registered
+                    ? en ? "We'll use your registered email." : "대기를 신청하시면 등록된 이메일로 사진을 보내드려요. 창을 닫고 쇼핑을 계속하셔도 돼요."
+                    : en ? "After joining, verify an email address for this result." : "대기 신청 후 사진을 받을 이메일 주소를 인증해 주세요."}
+            </p>
+            <button type="button" onClick={() => offer.answer(true)}
+                className="mt-5 min-h-12 w-full rounded-xl bg-indigo-600 px-3 text-sm font-bold text-white hover:bg-indigo-700">
+                {registered
+                    ? en ? "Join the waitlist and email me" : "대기 신청하고 이메일로 받기"
+                    : en ? "Join and verify email" : "대기 신청하고 이메일 인증하기"}
+            </button>
+            <button type="button" onClick={() => offer.answer(false)}
+                className="mt-1 min-h-11 w-full rounded-xl text-sm font-bold text-neutral-600 hover:bg-neutral-100">
+                {en ? "I'll try later" : "다음에 할게요"}
+            </button>
+        </dialog>
+    );
+}
+
 export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
     const { locale } = useI18n();
     const { state: { user }, hydrated } = useStore();
@@ -478,6 +532,8 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
         ? identityFingerprint(user.apiAccessToken)
         : "";
     const [tasks, setTasks] = useState<BackgroundPetTryOnTask[]>([]);
+    const [offers, setOffers] = useState<WaitlistOffer[]>([]);
+    const scheduleAfterAdmission = useRef<PetTryOnTaskContextValue["scheduleResultEmail"] | null>(null);
     const [selectedTaskKey, setSelectedTaskKey] = useState("");
     const [panelOpen, setPanelOpen] = useState(false);
     const [notificationEnabled, setNotificationEnabled] = useState(false);
@@ -849,6 +905,24 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
         submitAborts.current.get(key)?.abort();
         const submitController = new AbortController();
         submitAborts.current.set(key, submitController);
+        let emailRequested = false;
+        const confirmWaitlist = () => new Promise<boolean>((resolve) => {
+            const { signal } = submitController;
+            if (signal.aborted || accountKeyRef.current !== accountKey) return resolve(false);
+            let answered = false;
+            const cancel = () => answer(false);
+            const answer = (accepted: boolean) => {
+                if (answered) return;
+                answered = true;
+                signal.removeEventListener("abort", cancel);
+                setOffers((items) => items.filter((item) => item.answer !== answer));
+                emailRequested = accepted && !signal.aborted && accountKeyRef.current === accountKey
+                    && tasksRef.current.some((task) => task.taskKey === key && task.submitting);
+                resolve(emailRequested);
+            };
+            signal.addEventListener("abort", cancel, { once: true });
+            setOffers((items) => [...items, { task: baseTask, answer }]);
+        });
         const first = await startPetTryOn(
             product,
             pet,
@@ -856,6 +930,7 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
             correctionIssues,
             confirmPreciseRegeneration,
             hybridContext,
+            confirmWaitlist,
         );
         if (submitAborts.current.get(key) === submitController) submitAborts.current.delete(key);
         if (
@@ -864,6 +939,11 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
             || !tasksRef.current.some((item) => item.taskKey === baseTask.taskKey)
         ) return { status: "error", error: localApiError("aborted", false) };
         if (!first.ok) {
+            if (first.error.code === "aborted") {
+                if (existing) replaceTask(existing);
+                else removeTask(key);
+                return { status: "error", error: first.error };
+            }
             if (first.error.code === "already_running") {
                 const activeExisting = tasksRef.current.find((item) => (
                     item.taskKey !== baseTask.taskKey && isActive(item)
@@ -898,6 +978,9 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
             apiErrorCode: undefined,
         };
         replaceTask(started);
+        if (emailRequested && firstResult.status !== "failed") {
+            void scheduleAfterAdmission.current?.(started);
+        }
         if (firstResult.status === "ready") {
             announceReady(started);
         } else if (ACTIVE_STATUSES.has(firstResult.status)) {
@@ -1137,6 +1220,10 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
             }
         }
     }, [locale, replaceTask]);
+
+    useLayoutEffect(() => {
+        scheduleAfterAdmission.current = scheduleResultEmail;
+    }, [scheduleResultEmail]);
 
     useEffect(() => {
         for (const task of tasks) {
@@ -1444,6 +1531,9 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
     return (
         <PetTryOnTaskContext.Provider value={value}>
             {children}
+            {offers[0]?.task.accountKey === accountKey && (
+                <SmartFitWaitlistDialog key={offers[0].task.taskKey} offer={offers[0]} registered={value.registeredEmailAvailable} />
+            )}
             {authNotice && !visibleTask && !hideFloating && (
                 <div className="pointer-events-none fixed bottom-24 right-3 z-[2350] w-[min(360px,calc(100vw-24px))] sm:bottom-6 sm:right-6">
                     <section
@@ -1530,7 +1620,7 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
                                                     <span className="block truncate text-xs font-black text-neutral-900">{item.productName}</span>
                                                     <span className="block truncate text-[10px] font-bold text-neutral-500">
                                                         {queuePosition > 0
-                                                            ? locale === "en" ? `Waiting #${queuePosition}` : `대기 ${queuePosition}번`
+                                                            ? locale === "en" ? `My queue #${queuePosition}` : `내 대기 ${queuePosition}번`
                                                             : stageLabel(itemStage, locale)}
                                                     </span>
                                                 </span>
@@ -1573,8 +1663,8 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
                                         <div className="flex items-center justify-between text-xs font-black text-neutral-700">
                                             <span>
                                                 {result?.queuePosition
-                                                    ? locale === "en" ? `Queue position ${result.queuePosition}` : `대기 순번 ${result.queuePosition}번`
-                                                    : locale === "en" ? "Average 1–2 minutes" : "평균 1~2분"}
+                                                    ? locale === "en" ? `My queue position ${result.queuePosition}` : `내 대기 순번 ${result.queuePosition}번`
+                                                    : locale === "en" ? "Elapsed time" : "경과 시간"}
                                             </span>
                                             <span className="font-mono text-indigo-700">{formatElapsed(elapsed)}</span>
                                         </div>
@@ -1582,7 +1672,7 @@ export function PetTryOnTaskProvider({ children }: { children: ReactNode }) {
                                             <div className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-fuchsia-500 transition-[width] duration-500" style={{ width: `${progress}%` }} />
                                         </div>
                                         <p className="mt-3 rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold leading-5 text-indigo-950">{tip}</p>
-                                        {elapsed >= 120 && (
+                                        {elapsed >= 120 && stage === "finalizing" && (
                                             <p className="mt-2 text-xs font-bold leading-5 text-neutral-500">
                                                 {locale === "en"
                                                     ? "The final quality pass is taking longer. You can keep shopping; the result stays here."
@@ -1755,7 +1845,7 @@ export function PetTryOnEmailDeliveryControls({
     if (
         !task?.result?.jobId
         || task.result.status === "failed"
-        || (!isActive(task) && !task.emailDeliveryStatus)
+        || (!isActive(task) && !task.emailDeliveryStatus && !task.emailRecipientRequired && !task.emailError && !task.emailScheduling)
     ) return null;
     return (
         <PetTryOnEmailDeliverySession
@@ -1986,7 +2076,7 @@ function PetTryOnEmailDeliverySession({
                                 : "이메일 발송 여부를 확정할 수 없어요. 중복 방지를 위해 자동 재발송하지 않았습니다."
                             : locale === "en"
                                 ? "Email is scheduled. We are checking the delivery status."
-                                : "이메일 발송이 예약되어 현재 상태를 확인하고 있어요."}
+                                : "이메일 발송을 예약했어요. 이 창을 닫아도 완성된 사진을 보내드려요."}
                 </p>
                 {(isUncertain || task.emailError) && task.emailDeliveryId && (
                     <button

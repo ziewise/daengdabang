@@ -1174,7 +1174,7 @@ export default function PetTryOnPreview({
                                             <div className="shrink-0 text-right">
                                                 <p className="text-xs font-black text-neutral-500">
                                                     {result?.queuePosition
-                                                        ? locale === "en" ? `Waiting #${result.queuePosition}` : `대기 ${result.queuePosition}번`
+                                                        ? locale === "en" ? `My queue #${result.queuePosition}` : `내 대기 ${result.queuePosition}번`
                                                         : locale === "en" ? "May take a few minutes" : "완료까지 몇 분 걸릴 수 있어요"}
                                                 </p>
                                                 <p className="mt-0.5 font-mono text-sm font-black text-indigo-700">{formatElapsed(elapsed)}</p>
@@ -1219,7 +1219,7 @@ export default function PetTryOnPreview({
                                             <i className="fa-solid fa-lightbulb mr-2 text-amber-500" />
                                             {waitTip}
                                         </p>
-                                        {elapsed >= 120 && (
+                                        {elapsed >= 120 && stage === "finalizing" && (
                                             <p className="mt-2 text-xs font-bold leading-5 text-neutral-500">
                                                 {locale === "en"
                                                     ? "The final quality pass is taking longer. You can keep shopping; the result stays in Smart Fit."
