@@ -278,7 +278,7 @@ function CheckoutWays({ checkoutRedirect, signupHref, form }: { checkoutRedirect
     const total = lines.reduce((sum, line) => sum + line.subtotal, 0);
     const count = lines.reduce((sum, line) => sum + line.qty, 0);
     const access = useStorefrontAccess();
-    const guestReady = access === "public" && guestOrderEnabled();
+    const guestReady = access.guest === "public" && guestOrderEnabled();
     // 비회원으로 주문 — 이 탭에 "비회원 주문 중" 표시 후 주문서로(웹과 같은 함수)
     const goGuest = () => {
         haptic("medium");
@@ -363,7 +363,7 @@ function CheckoutWays({ checkoutRedirect, signupHref, form }: { checkoutRedirect
 
             {/* ④ 아래 띠 — 회원가입 20C · 비회원 주문 조회 */}
             <div className="mt-7 grid grid-cols-2 gap-2.5">
-                {access === "public" && <Link href={signupHref} onClick={() => haptic("light")} className="lg-strip flex flex-col items-center rounded-[14px] bg-white px-2 pb-2.5 pt-3 text-center" style={{ rotate: "-1deg" }}>
+                {access.signup === "public" && <Link href={signupHref} onClick={() => haptic("light")} className="lg-strip flex flex-col items-center rounded-[14px] bg-white px-2 pb-2.5 pt-3 text-center" style={{ rotate: "-1deg" }}>
                     <Image src="/images/ui/goods-pay-ready-256.webp" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
                     <span className="ah-display mt-1 text-[12.5px]">{labelText("회원가입하고")} {SIGNUP_BONUS_COINS}C</span>
                     <span className="ah-light text-[10px]" style={{ color: TEXT_SOFT }}>{labelText("이메일 인증하면 바로 들어와요")}</span>

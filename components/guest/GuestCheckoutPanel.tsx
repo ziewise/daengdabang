@@ -144,7 +144,7 @@ export function GuestBuyerForm({ buyer, onChange, errors, loginHref, onCopyToDel
 }
 
 /** 주문 요약 옆 — 비회원 결제 안내 */
-export function GuestPayBox({ ready, loginHref, signupHref, guestMode }: { ready: boolean; loginHref: string; signupHref: string; guestMode: boolean }) {
+export function GuestPayBox({ ready, signupOpen, loginHref, signupHref, guestMode }: { ready: boolean; signupOpen: boolean; loginHref: string; signupHref: string; guestMode: boolean }) {
     const { menuLabel: labelText } = useI18n();
     if (guestMode && ready) {
         return (
@@ -165,7 +165,7 @@ export function GuestPayBox({ ready, loginHref, signupHref, guestMode }: { ready
             {/* 로그인 · 가입 버튼 줄 — 두 칸 */}
             <span className="gw-paybox-go">
                 <Link href={loginHref} className="gw-pill is-pink"><i className="fa-solid fa-right-to-bracket" aria-hidden="true" />{labelText("로그인")}</Link>
-                {ready && <Link href={signupHref} className="gw-pill"><i className="fa-solid fa-user-plus" aria-hidden="true" />{labelText("회원가입")}</Link>}
+                {signupOpen && <Link href={signupHref} className="gw-pill"><i className="fa-solid fa-user-plus" aria-hidden="true" />{labelText("회원가입")}</Link>}
             </span>
         </div>
     );

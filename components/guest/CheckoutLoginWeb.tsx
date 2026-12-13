@@ -53,7 +53,7 @@ export default function CheckoutLoginWeb(props: Props) {
     const total = lines.reduce((sum, line) => sum + line.subtotal, 0);
     const count = lines.reduce((sum, line) => sum + line.qty, 0);
     const access = useStorefrontAccess();
-    const guestReady = access === "public" && guestOrderEnabled();
+    const guestReady = access.guest === "public" && guestOrderEnabled();
 
     const goGuest = () => {
         setGuestCheckoutMode(true);
@@ -167,7 +167,7 @@ export default function CheckoutLoginWeb(props: Props) {
 
                 {/* 4) 아래 띠 */}
                 <section className="gw-strip" aria-label={labelText("회원가입 · 비회원 주문 조회")}>
-                    {access === "public" && <span className="gw-strip-join">
+                    {access.signup === "public" && <span className="gw-strip-join">
                         {/* eslint-disable-next-line @next/next/no-img-element -- 3D 그림 */}
                         <img src={`${UI}goods-pay-ready-256.webp`} alt="" aria-hidden="true" />
                         <span><b>{labelText("1분 회원가입하고 20C 받기")}</b><small>{labelText("가입 후 이메일을 인증하면 코인 20C가 들어와요")}</small></span>

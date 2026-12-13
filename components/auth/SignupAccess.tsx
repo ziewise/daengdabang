@@ -6,7 +6,7 @@ import { useStorefrontAccess } from "@/hooks/useStorefrontAccess";
 import { useI18n } from "@/lib/i18n";
 
 export default function SignupAccess({ children, loginHref }: { children: ReactNode; loginHref: string }) {
-    const access = useStorefrontAccess();
+    const { signup: access } = useStorefrontAccess();
     const { menuLabel: labelText } = useI18n();
     if (access === "public") return children;
     return (

@@ -246,7 +246,7 @@ export default function CheckoutPage() {
     const loginHref = `/auth/login?redirect=${encodeURIComponent(checkoutHref(paymentMethod, naverPayEnabled))}`;
     const signupHref = `/auth/signup?redirect=${encodeURIComponent(checkoutHref(paymentMethod, naverPayEnabled))}`;
     // 비회원 결제 — 로그인 안 했고 · 비회원을 골랐고 · 서버가 연결됐을 때만
-    const guestFeature = access === "public" && guestEnabled;
+    const guestFeature = access.guest === "public" && guestEnabled;
     const guestCheckout = !signedInForPayment && guestMode && guestFeature;
     const directEasyPay = tossCardOptions(paymentMethod, naverPayEnabled).flowMode === "DIRECT";
     const quoteRequestKey = accessToken
@@ -901,7 +901,7 @@ export default function CheckoutPage() {
                     )}
                     {!signedInForPayment && (
                         <div className="hidden" data-guest-web="paybox-wrap">
-                            <GuestPayBox ready={guestFeature} guestMode={guestMode} loginHref={loginHref} signupHref={signupHref} />
+                            <GuestPayBox ready={guestFeature} signupOpen={access.signup === "public"} guestMode={guestMode} loginHref={loginHref} signupHref={signupHref} />
                         </div>
                     )}
                     {!signedInForPayment && (
