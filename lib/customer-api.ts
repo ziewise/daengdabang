@@ -739,6 +739,7 @@ export async function cancelTossTestOrder(orderId: string, token?: string) {
 }
 
 export async function loadTossTestDeliveryQuote(input: {
+    productIds?: string;
     subtotal: number;
     deliveryZone: "mainland" | "jeju" | "island";
 }, token?: string) {
@@ -746,6 +747,7 @@ export async function loadTossTestDeliveryQuote(input: {
         subtotal: String(input.subtotal),
         delivery_zone: input.deliveryZone,
     });
+    if (input.productIds) query.set("product_ids", input.productIds);
     const quote = await apiJson<TossDeliveryQuote>(`/api/v1/payments/toss/delivery-quote?${query.toString()}`, {
         method: "GET",
     }, token, { requireBase: true });

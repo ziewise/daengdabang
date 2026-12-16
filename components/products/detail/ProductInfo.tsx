@@ -1,5 +1,6 @@
 "use client";
 
+import { isRuffwearOrderItem, ruffwearDeliveryNote } from "@/lib/shipping-policy";
 import { reviewSellerLabel } from "@/lib/catalog/review-groups";
 
 /**
@@ -61,6 +62,7 @@ export default function ProductInfo({ product, colorIdx = null, onColorChange, o
     const daengLabCoins = daengLabCoinsForUnitPrice(p.price);
     const displayName = productName(p);
     const purchaseState = productPurchaseState(p);
+    const ruffwear = isRuffwearOrderItem(p) && purchaseState.purchasable;
     const hasSupplierRequest = p.inventory?.options.some(option => option.availability === "available" && option.fulfillment === "supplier_request");
     const canTryOn = getPetTryOnEligibility(p).eligible;
     const priceBadgeLabel = catalogPriceBadgeLabel(p.priceBadgeKind, locale);
@@ -251,10 +253,15 @@ export default function ProductInfo({ product, colorIdx = null, onColorChange, o
                                 </b>
                             </p>
                             <p className="mt-1 break-keep text-xs font-bold leading-5 text-neutral-500">
-                                {hasSupplierRequest ? (locale === "en" ? "Jeju +3,000 · other islands +5,000" : "제주 +3,000원 · 그 외 도서 +5,000원") : locale === "en"
+                                {hasSupplierRequest || ruffwear ? (locale === "en" ? "Jeju +3,000 · other islands +5,000" : "제주 +3,000원 · 그 외 도서 +5,000원") : locale === "en"
                                     ? "Jeju +3,000 · other islands +5,000 · ships in 1-2 business days · arrives within 7 days"
                                     : "제주 +3,000원 · 그 외 도서 +5,000원 · 1~2영업일 내 출고 · 결제 후 최대 7일 내 도착"}
                             </p>
+                            {ruffwear && (
+                                <p data-ruffwear-delivery className="mt-1 break-keep text-xs font-bold leading-5 text-indigo-700">
+                                    {ruffwearDeliveryNote(locale)}
+                                </p>
+                            )}
                             <p className="break-keep text-xs font-bold leading-5 text-neutral-500">
                                 {locale === "en" ? "CJ Logistics" : "CJ대한통운"}
                                 {locale === "en" ? (

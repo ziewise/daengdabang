@@ -30,7 +30,7 @@ import { useI18n } from "@/lib/i18n";
 import { daengLabCoinsForLines } from "@/lib/daenglab-rewards";
 import { checkoutHref, type QuickPaymentMethod } from "@/lib/payment-methods";
 import DaengLabCoinMark from "@/components/petlens/DaengLabCoinMark";
-import { baseShippingFee, FREE_SHIPPING_THRESHOLD_KRW } from "@/lib/shipping-policy";
+import { baseShippingFee, FREE_SHIPPING_THRESHOLD_KRW, isRuffwearOrderItem, ruffwearDeliveryNote } from "@/lib/shipping-policy";
 import { CrayonGrainFilter, PawTrail } from "@/components/daily/CrayonArt";
 import "../daily-web.css";
 import "../cart-web.css";
@@ -271,9 +271,11 @@ export default function CartPage() {
                                     {/* 배송 안내 묶음(휴대폰 웹에서는 카드 전체 폭) */}
                                     <div className="cart-meta">
                                     {/* 도착 예정일 — 1~2영업일 출고 기준 */}
-                                    {(!purchaseState.purchasable || !purchaseState.supplierRequest) && <p className="cart-arrival mt-1.5 text-xs font-black text-emerald-600">
+                                    {(!purchaseState.purchasable || !purchaseState.supplierRequest || isRuffwearOrderItem(product)) && <p className="cart-arrival mt-1.5 text-xs font-black text-emerald-600">
                                         <i className="fa-solid fa-truck-fast mr-1 text-[10px]" />
-                                        {purchaseState.purchasable && !purchaseState.supplierRequest ? arrival : purchaseStateLabel(purchaseState, locale)}
+                                        {purchaseState.purchasable && isRuffwearOrderItem(product)
+                                            ? ruffwearDeliveryNote(locale, true)
+                                            : purchaseState.purchasable && !purchaseState.supplierRequest ? arrival : purchaseStateLabel(purchaseState, locale)}
                                     </p>}
                                     </div>
                                     <div className="cart-pet mt-2.5 rounded-lg border border-indigo-100 bg-indigo-50/60 px-3 py-2">

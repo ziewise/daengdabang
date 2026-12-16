@@ -21,6 +21,7 @@
  *  정식 오픈 전 잠금: 결제 단추를 누르면 서버 확인(availability) 뒤 잠겨 있으면 주문 없이 안내 창(PrelaunchNoticeModal),
  *  주문 만들기 403 PAYMENT_PRELAUNCH_LOCKED 도 같은 창. 회원 · 비회원 모두.
  */
+import { isRuffwearOrderItem, ruffwearDeliveryNote } from "@/lib/shipping-policy";
 import { FormEvent, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -249,8 +250,11 @@ export default function CheckoutPage() {
     const guestFeature = access.guest === "public" && guestEnabled;
     const guestCheckout = !signedInForPayment && guestMode && guestFeature;
     const directEasyPay = tossCardOptions(paymentMethod, naverPayEnabled).flowMode === "DIRECT";
-    const quoteRequestKey = accessToken
-        ? `${accessToken}:${total}:${deliveryDraft.deliveryZone}:${quoteRefresh}`
+    const includesRuffwear = lines.some(({product}) => isRuffwearOrderItem(product));
+    const productIds = includesRuffwear && lines.every(({product}) => isRuffwearOrderItem(product))
+        ? Array.from(new Set(lines.map(({product}) => product.id))).sort().join(",") : "";
+    const quoteRequestKey = accessToken || (guestCheckout && includesRuffwear)
+        ? `${accessToken}:${total}:${deliveryDraft.deliveryZone}:${productIds}:${quoteRefresh}`
         : "";
 
     useEffect(() => {
@@ -332,12 +336,31 @@ export default function CheckoutPage() {
     };
 
     useEffect(() => {
-        if (!accessToken || !quoteRequestKey) return;
+        if (!productIds || (!accessToken && !guestCheckout)) return;
+        // Refresh after 14:00 KST, including on return from a sleeping tab.
+        // Only the server's confirmed payment timestamp determines the batch.
+        const windowId = () => Math.floor((Date.now() - 5 * 3600000 - 1) / 86400000);
+        let last = windowId();
+        const refresh = () => {
+            const current = windowId();
+            if (last !== current) {
+                last = current;
+                setQuoteRefresh(value => value + 1);
+            }
+        };
+        const timer = window.setInterval(refresh, 10000);
+        window.addEventListener("focus", refresh);
+        return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+    }, [accessToken, guestCheckout, productIds]);
+
+    useEffect(() => {
+        if (!quoteRequestKey) return;
         let cancelled = false;
         loadTossTestDeliveryQuote({
             subtotal: total,
             deliveryZone: deliveryDraft.deliveryZone,
-        }, accessToken)
+            productIds,
+        }, accessToken || undefined)
             .then((quote) => {
                 if (cancelled) return;
                 if (!isCheckoutDeliveryQuote(quote) || tossQuoteMode(quote) === null) {
@@ -359,11 +382,11 @@ export default function CheckoutPage() {
         return () => {
             cancelled = true;
         };
-    }, [accessToken, deliveryDraft.deliveryZone, locale, quoteRequestKey, total]);
+    }, [accessToken, deliveryDraft.deliveryZone, locale, productIds, quoteRequestKey, total]);
 
     const deliveryQuote = quoteResult?.requestKey === quoteRequestKey ? quoteResult.quote : null;
     const quoteError = quoteResult?.requestKey === quoteRequestKey ? quoteResult.error : "";
-    const quoteLoading = Boolean(accessToken && quoteResult?.requestKey !== quoteRequestKey);
+    const quoteLoading = Boolean(quoteRequestKey && quoteResult?.requestKey !== quoteRequestKey);
     // 서버가 배송 견적으로 알려 준 결제 모드 — 견적 전(로그인 전 · 불러오기 실패)은 null. 문구가 아니라 주문 모드 짝 검사에만 씀
     const paymentMode: TossPaymentMode | null = deliveryQuote ? tossQuoteMode(deliveryQuote) : null;
 
@@ -716,6 +739,11 @@ export default function CheckoutPage() {
                             </div>
                         </div>
                         <div className="p-4 sm:p-5" aria-live="polite">
+                            {includesRuffwear && (
+                                <p data-ruffwear-delivery className="mb-2 break-keep text-xs font-bold leading-5 text-indigo-700">
+                                    {ruffwearDeliveryNote(locale)}
+                                </p>
+                            )}
                             {quoteLoading ? (
                                 <p className="text-sm font-black text-neutral-600">
                                     <i className="co-spin fa-solid fa-spinner fa-spin mr-2 text-indigo-600" aria-hidden="true" />
