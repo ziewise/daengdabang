@@ -41,6 +41,7 @@ function mount({ geometryVerified = true, localPreview, serverPreview, hasMaster
     const localCalls = [];
     const serverCalls = [];
     const generationCalls = [];
+    const transportCalls = [];
     const masterImage = "data:image/webp;base64,MASTER";
     const product = {
         id: "exact-harness", folder: "exact-harness", name: "Exact harness", subcategory: "harness",
@@ -93,6 +94,7 @@ function mount({ geometryVerified = true, localPreview, serverPreview, hasMaster
     hooks.useLayoutEffect = hooks.useEffect;
     const noProductKind = () => false;
     const petTryOn = {
+        primePetTryOnTransport: (...args) => { transportCalls.push(args); },
         getLatestPetTryOnMaster: async () => ({ status: "missing" }),
         getPetTryOnJob: async () => { throw new Error("Unexpected master retrieval"); },
         isPetTryOnFootwearProduct: noProductKind,
@@ -185,7 +187,7 @@ function mount({ geometryVerified = true, localPreview, serverPreview, hasMaster
         return value == null || typeof value === "boolean" ? "" : String(value);
     }
     return {
-        localCalls, serverCalls, generationCalls, masterImage, product,
+        localCalls, serverCalls, generationCalls, transportCalls, masterImage, product,
         async flush() {
             for (let pass = 0; pass < 16; pass += 1) {
                 if (dirty) render();
@@ -344,6 +346,7 @@ test("a quality-blocked local full fitting never starts a server job automatical
     const ui = mount({ hasMaster: false });
     t.after(() => ui.unmount());
     await ui.flush();
+    assert.deepEqual(ui.transportCalls, [[]]);
     assert.equal(ui.localCalls.length, 0);
     assert.equal(ui.serverCalls.length, 0);
     assert.equal(ui.generationCalls.length, 0);
