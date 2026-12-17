@@ -6,6 +6,7 @@ import Image from "next/image";
 import type { CatalogProduct } from "@/lib/catalog";
 import {
     getLatestPetTryOnMaster,
+    primePetTryOnTransport,
     getPetTryOnJob,
     isPetTryOnFootwearProduct,
     isPetTryOnHarnessJacketProduct,
@@ -589,6 +590,7 @@ export default function PetTryOnPreview({
             setFitMasterRestorePending(false);
             return;
         }
+        primePetTryOnTransport();
         const lookup = readPetTryOnFitMasterWithLegacy(fitMasterIdentity, petReferenceImage);
         const approvedImages = new Set<string>([
             product.image,

@@ -577,6 +577,31 @@ function parseResult(data: Record<string, unknown>): PetTryOnResult {
     };
 }
 
+// The cross-origin preflight cache is scoped to the exact request URL and
+// header names. A bodyless, non-mutating HEAD starts it while the dialog
+// retrieves its master. No token, member ID, image or POST is sent here.
+let primedRenderUrl = "";
+let primedUntil = 0;
+export function primePetTryOnTransport(): void {
+    const base = apiBase().replace(/\/$/, "");
+    if (!base || typeof window === "undefined" || !getCustomerToken()) return;
+    const url = `${base}/api/v1/pet-tryon/render`;
+    if (url === primedRenderUrl && performance.now() < primedUntil) return;
+    primedRenderUrl = url;
+    primedUntil = performance.now() + 4_000;
+    void fetchWithTimeout(url, {
+        method: "HEAD",
+        headers: { authorization: "", "content-type": "application/json" },
+        credentials: "omit",
+        redirect: "error",
+        cache: "no-store",
+    }, undefined, 3_500).then((response) => {
+        if (response.status === 204 && url === primedRenderUrl) {
+            primedUntil = performance.now() + 240_000;
+        }
+    }).catch(() => { /* The real submission always performs its own authentication. */ });
+}
+
 export async function startPetTryOn(
     product: CatalogProduct,
     pet: PetProfile,
