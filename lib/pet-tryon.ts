@@ -594,7 +594,8 @@ export function primePetTryOnTransport(): void {
         headers: { authorization: "", "content-type": "application/json" },
         credentials: "omit",
         redirect: "error",
-        cache: "no-store",
+        // The empty HEAD response is no-store on the server. Leave the
+        // request cache mode at default so the OPTIONS grant is reusable.
     }, undefined, 3_500).then((response) => {
         if (response.status === 204 && url === primedRenderUrl) {
             primedUntil = performance.now() + 240_000;
